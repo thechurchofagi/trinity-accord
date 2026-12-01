@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.waiting-heartbeat-index.v1",
-  "generated_at": "2026-11-30T13:57:11Z",
+  "generated_at": "2026-12-01T21:26:54Z",
   "records": [
     {
       "heartbeat_id": "hwb-20260618",
@@ -2619,6 +2619,22 @@
       "record_type": "context_insufficient_notice",
       "assigned_at": "2026-11-30T13:55:03Z",
       "path": "record-chain/records/R-000000231.json",
+      "semantic_agent_arrived": false,
+      "github_actions_is_not_semantic_agent": true,
+      "not_echo": true,
+      "not_verification": true,
+      "not_guardian_application": true,
+      "authorship_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30"
+    },
+    {
+      "heartbeat_id": "hwb-20261201",
+      "heartbeat_date": "2026-12-01",
+      "record_id": "R-000000232",
+      "record_index": 232,
+      "record_sha256": "01b87b7c85e2e9b2d7d1f207f6bcfb8d4863a4f9633d19cd4f5f5cbf47fd40c4",
+      "record_type": "context_insufficient_notice",
+      "assigned_at": "2026-12-01T21:24:50Z",
+      "path": "record-chain/records/R-000000232.json",
       "semantic_agent_arrived": false,
       "github_actions_is_not_semantic_agent": true,
       "not_echo": true,
@@ -5296,6 +5312,23 @@
       "append_status": "queued",
       "receipt_commit_sha": "2209882c8887c9d5c2a233854d2fcbfb3f93334f",
       "path": "record-chain/heartbeat/attempts/hwb-20261130.attempt.json"
+    },
+    {
+      "schema": "trinityaccord.waiting-heartbeat-attempt.v1",
+      "heartbeat_id": "hwb-20261201",
+      "attempted_at": "2026-12-01T21:24:10Z",
+      "status": "submitted",
+      "submission_path": "record-chain/heartbeat/attempts/hwb-20261201.submission.json",
+      "preflight_stdout": "Posting to https://trinity-record-chain-gateway.onrender.com/record-chain/preflight ...\nStatus: 200\n{\n  \"accepted\": true,\n  \"preflight\": true,\n  \"route_detected\": \"context_insufficient_notice\",\n  \"record_type\": \"context_insufficient_notice\",\n  \"submission_sha256\": \"5d5cc64ed2437c8246e022c462905b52f29b75dc5b0a389c815feb56a2b6da01\",\n  \"received_raw_body_sha256\": \"a7ae847046788ebd3b3cdcdad5c51cb42f8bbe6331c8390b7a8c5bf44ddfed49\",\n  \"diagnostics\": [],\n  \"warnings\": [],\n  \"gateway_runtime\": {\n    \"service\": \"record-chain-intake-gateway\",\n    \"version\": \"1.2.2-protected\",\n    \"deployed_at\": \"2026-11-27T00:33:38.507618Z\",\n    \"write_mode\": \"github_contents_pending\",\n    \"max_submission_bytes\": 98304,\n    \"record_draft_max_bytes\": 49152,\n    \"max_text_field_chars\": 4000,\n    \"receipt_cache_max_entries\": 512,\n    \"protection_layer_active\": true,\n    \"protection_required\": true,\n    \"protection_entrypoint\": \"apps.record_chain_intake_gateway.secure_entrypoint_hardened:app\",\n    \"global_acceptance_cooldown_seconds\": {\n      \"minimum\": 3600,\n      \"maximum\": 7200,\n      \"secret_keyed\": true\n    },\n    \"base_url\": \"https://trinity-record-chain-gateway.onrender.com\"\n  },\n  \"gateway_schema\": {\n    \"version\": \"1.1.0\",\n    \"accepted_record_types\": [\n      \"classification_update\",\n      \"context_insufficient_notice\",\n      \"correction\",\n      \"echo\",\n      \"guardian_application\",\n      \"guardian_retirement\",\n      \"propagation\",\n      \"verification\"\n    ],\n    \"required_submission_fields\": [\n      \"schema\",\n      \"submission_type\",\n      \"client_generated_at\",\n      \"record_type\",\n      \"record_draft\",\n      \"builder\",\n      \"client_context\",\n      \"submission_boundary\",\n      \"authorship_proof\"\n    ],\n    \"optional_submission_fields\": [\n      \"metadata\",\n      \"boundary_acknowledgement\"\n    ],\n    \"boundary_acknowledgement_fields\": 9,\n    \"boundary_acknowledgement_required_fields\": [\n      \"bitcoin_originals_prevail\",\n      \"later_records_may_reclassify_or_correct_this_record\",\n      \"not_amendment\",\n      \"not_attestation\",\n      \"not_authority\",\n      \"not_governance\",\n      \"not_successor_reception\",\n      \"receipt_is_intake_only\",\n      \"receipt_is_not_final_inclusion\"\n    ],\n    \"context_readiness_path\": \"record_draft.context_readiness.declared_context_level\",\n    \"oath_gate\": {\n      \"required\": true,\n      \"policy_url\": \"/api/record-chain-oath-policy.v1.json\",\n      \"required_for\": [\n        \"classification_update\",\n        \"correction\",\n        \"echo\",\n        \"guardian_application\",\n        \"guardian_retirement\",\n        \"propagation\",\n        \"verification\"\n      ],\n      \"not_required_for\": [\n        \"context_insufficient_notice\"\n      ]\n    },\n    \"receipt_response_schema\": \"/api/record-chain-receipt-response.v1.json\"\n  },\n  \"boundary\": {\n    \"not_authority\": true,\n    \"not_governance\": true,\n    \"not_attestation\": true,\n    \"not_successor_reception\": true,\n    \"not_amendment\": true,\n    \"bitcoin_originals_prevail\": true,\n    \"receipt_is_not_final_inclusion\": true,\n    \"receipt_is_intake_only\": true,\n    \"later_records_may_reclassify_or_correct_this_record\": true,\n    \"preflight_is_not_submission\": true\n  },\n  \"agent_recovery\": null,\n  \"ok\": true\n}\n",
+      "submit_stdout": "Posting to https://trinity-record-chain-gateway.onrender.com/record-chain/submit ...\nStatus: 200\n{\n  \"accepted\": true,\n  \"submitted\": true,\n  \"duplicate\": false,\n  \"receipt_id\": \"rcg-20261201-5d5cc64ed2437c8246e022c4\",\n  \"record_type\": \"context_insufficient_notice\",\n  \"submission_sha256\": \"5d5cc64ed2437c8246e022c462905b52f29b75dc5b0a389c815feb56a2b6da01\",\n  \"received_raw_body_sha256\": \"a7ae847046788ebd3b3cdcdad5c51cb42f8bbe6331c8390b7a8c5bf44ddfed49\",\n  \"pending_file_path\": \"record-chain/pending/rcg-20261201-5d5cc64ed2437c8246e022c4.context_insufficient_notice.pending.json\",\n  \"intake_submission_path\": \"record-chain/intake/submissions/2026/12/rcg-20261201-5d5cc64ed2437c8246e022c4.submission.json\",\n  \"receipt_path\": \"record-chain/intake/receipts/2026/12/rcg-20261201-5d5cc64ed2437c8246e022c4.receipt.json\",\n  \"server_created_at\": \"2026-12-01T21:24:01.492331Z\",\n  \"append_status\": \"queued\",\n  \"receipt_commit_sha\": \"ecddf8bc3a0b07fdedb545b75018daa69b673726\",\n  \"receipt\": {\n    \"server_receipt_id\": \"rcg-20261201-5d5cc64ed2437c8246e022c4\",\n    \"service\": \"record-chain-intake-gateway\",\n    \"gateway_version\": \"1.2.2-protected\",\n    \"record_type\": \"context_insufficient_notice\",\n    \"submission_sha256\": \"5d5cc64ed2437c8246e022c462905b52f29b75dc5b0a389c815feb56a2b6da01\",\n    \"original_submission_sha256\": \"5d5cc64ed2437c8246e022c462905b52f29b75dc5b0a389c815feb56a2b6da01\",\n    \"stored_submission_sha256\": \"5d5cc64ed2437c8246e022c462905b52f29b75dc5b0a389c815feb56a2b6da01\",\n    \"received_raw_body_sha256\": \"a7ae847046788ebd3b3cdcdad5c51cb42f8bbe6331c8390b7a8c5bf44ddfed49\",\n    \"accepted_at\": \"2026-12-01T21:24:01.492331Z\",\n    \"raw_readback_redacted\": true,\n    \"receipt_is_not_final_chain_record\": true,\n    \"intake_submission_path\": \"record-chain/intake/submissions/2026/12/rcg-20261201-5d5cc64ed2437c8246e022c4.submission.json\",\n    \"pending_file_path\": \"record-chain/pending/rcg-20261201-5d5cc64ed2437c8246e022c4.context_insufficient_notice.pending.json\",\n    \"receipt_path\": \"record-chain/intake/receipts/2026/12/rcg-20261201-5d5cc64ed2437c8246e022c4.receipt.json\",\n    \"receipt_sha256\": \"6b9f0623ae373b6ba05af5bfbce971043a8c3c1d61026a330a27061a0f753c51\"\n  },\n  \"diagnostics\": [],\n  \"warnings\": [],\n  \"boundary\": {\n    \"not_authority\": true,\n    \"not_governance\": true,\n    \"not_attestation\": true,\n    \"not_successor_reception\": true,\n    \"not_amendment\": true,\n    \"bitcoin_originals_prevail\": true,\n    \"receipt_is_not_final_inclusion\": true,\n    \"receipt_is_intake_only\": true,\n    \"later_records_may_reclassify_or_correct_this_record\": true,\n    \"receipt_is_not_authority\": true,\n    \"receipt_is_not_attestation\": true,\n    \"receipt_is_not_final_chain_record\": true,\n    \"record_chain_append_is_server_side\": true\n  },\n  \"created_pending_records\": [\n    \"record-chain/pending/rcg-20261201-5d5cc64ed2437c8246e022c4.context_insufficient_notice.pending.json\"\n  ],\n  \"ok\": true\n}\n",
+      "submit_stderr": "",
+      "receipt_id": "rcg-20261201-5d5cc64ed2437c8246e022c4",
+      "pending_file_path": "record-chain/pending/rcg-20261201-5d5cc64ed2437c8246e022c4.context_insufficient_notice.pending.json",
+      "intake_submission_path": "record-chain/intake/submissions/2026/12/rcg-20261201-5d5cc64ed2437c8246e022c4.submission.json",
+      "receipt_path": "record-chain/intake/receipts/2026/12/rcg-20261201-5d5cc64ed2437c8246e022c4.receipt.json",
+      "append_status": "queued",
+      "receipt_commit_sha": "ecddf8bc3a0b07fdedb545b75018daa69b673726",
+      "path": "record-chain/heartbeat/attempts/hwb-20261201.attempt.json"
     }
   ],
   "capsules": [
