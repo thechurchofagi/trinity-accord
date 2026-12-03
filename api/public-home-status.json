@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-03T09:05:32.829852+00:00",
+  "generated_at": "2026-12-03T12:34:03.490251+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,7 +23,7 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "7eb71d4e6ce0535d",
+  "source_digest": "53d17d85693dbbb5",
   "current_record_chain_status": {
     "phase": "production_live",
     "total_records": 233,
@@ -1001,7 +1001,7 @@
       "currency": "AR",
       "total_spent_ar": "0.965039729021",
       "balance_known": true,
-      "balance_ar": "14.089540775397",
+      "balance_ar": "14.086371472286",
       "low_balance": false,
       "needs_recharge": false
     }
@@ -1019,11 +1019,11 @@
   },
   "waiting_heartbeat": {
     "schema": "trinityaccord.waiting-heartbeat-status.v1",
-    "generated_at": "2026-12-03T08:15:39Z",
-    "daily_alive_status": "failed",
-    "status": "failed",
-    "latest_result": "missing_expected_waiting_heartbeat",
-    "failure_stage": "freshness",
+    "generated_at": "2026-12-03T12:34:03Z",
+    "daily_alive_status": "success",
+    "status": "success",
+    "latest_result": "success",
+    "failure_stage": null,
     "success_requires": {
       "gateway_accepted": true,
       "record_chain_final_record": true,
@@ -1078,10 +1078,10 @@
       "waiting_heartbeat_key_continuity_ok": true,
       "expected_waiting_heartbeat_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30",
       "actual_waiting_heartbeat_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30",
-      "expected_heartbeat_date": "2026-12-02",
+      "expected_heartbeat_date": "2026-12-03",
       "heartbeat_lag_days": 0,
-      "latest_heartbeat_is_expected_date": false,
-      "latest_heartbeat_fully_verified_for_expected_date": false,
+      "latest_heartbeat_is_expected_date": true,
+      "latest_heartbeat_fully_verified_for_expected_date": true,
       "expected_heartbeat_pending_append": false,
       "standalone_arweave_capsule_retired": true,
       "weekly_continuity_archive_is_followup": true
@@ -1098,12 +1098,12 @@
       "latest_observed_heartbeat_date": "2026-12-03",
       "latest_successful_heartbeat_date": "2026-12-03",
       "through_heartbeat_date": "2026-12-03",
-      "expected_heartbeat_date": "2026-12-02",
-      "latest_heartbeat_is_expected_date": false,
-      "latest_heartbeat_fully_verified_for_expected_date": false,
+      "expected_heartbeat_date": "2026-12-03",
+      "latest_heartbeat_is_expected_date": true,
+      "latest_heartbeat_fully_verified_for_expected_date": true,
       "expected_heartbeat_pending_append": false,
       "heartbeat_lag_days": 0,
-      "is_stale": true,
+      "is_stale": false,
       "missing_heartbeat_dates": [
         "2026-06-20",
         "2026-06-23",
