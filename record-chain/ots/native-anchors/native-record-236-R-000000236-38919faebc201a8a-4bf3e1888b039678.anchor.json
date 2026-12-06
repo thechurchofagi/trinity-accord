@@ -1,0 +1,74 @@
+{
+  "anchored_file": "record-chain/ots/native-anchors/native-record-236-R-000000236-38919faebc201a8a-4bf3e1888b039678.native-record-chain-head-commitment.json",
+  "anchored_file_semantics": "stable native record-chain head commitment; generated_at excluded",
+  "anchored_file_sha256": "4bf3e1888b0396785176d7dcb6da2a7903e0fd0f2a81bb1f413300182869e96d",
+  "bitcoin_attestation": null,
+  "bitcoin_pending": true,
+  "bitcoin_verified": false,
+  "chain_id": "trinity-accord-public-reception-ledger",
+  "chain_version": 1,
+  "created_at": "2026-12-06T12:09:58Z",
+  "latest_batch_id": "batch-000009",
+  "latest_batch_manifest_sha256": "64e52bd6fd2eec0ddeab8bac4e52342da7a1f624fcd900c6b3042f41898d7444",
+  "latest_record_id": "R-000000236",
+  "latest_record_index": 236,
+  "latest_record_sha256": "38919faebc201a8a03bdd5572ca84bf0acd3a2d24d69b87325cd8ae89f1eb4c4",
+  "legacy_main_chain_jsonl_is_not_source": true,
+  "native_record_count": 236,
+  "ots_command": [
+    "ots",
+    "stamp",
+    "record-chain/ots/native-anchors/native-record-236-R-000000236-38919faebc201a8a-4bf3e1888b039678.native-record-chain-head-commitment.json"
+  ],
+  "ots_exit_code": 0,
+  "ots_file": "record-chain/ots/native-anchors/native-record-236-R-000000236-38919faebc201a8a-4bf3e1888b039678.native-record-chain-head-commitment.json.ots",
+  "ots_file_exists": true,
+  "ots_file_sha256": "cae7578d385d37584a849ab514dbb106818af422c5a10c44d9692511b65a511d",
+  "ots_status": "pending",
+  "ots_stderr": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com\n",
+  "ots_stdout": "",
+  "record_coverage": {
+    "first_record_id": "R-000000001",
+    "last_record_id": "R-000000236",
+    "record_count": 236,
+    "record_ids_sha256": "b43807d69e524483efa860c02d394e6c3f525bf817b6c309fffab3d331f88384",
+    "record_sha256s_sha256": "31fff90f149846759ed8110f0a4c6c40f9e696f98e229f469c4360d7f77a274d",
+    "source": "record-chain/indexes/record-index.json"
+  },
+  "schema": "trinityaccord.native-record-chain-ots-anchor.v1",
+  "semantics": "Native OTS anchor for current record-chain head; does not modify chain entries.",
+  "source_files": {
+    "batch_index": {
+      "bytes": 2466,
+      "path": "record-chain/indexes/batch-index.json",
+      "sha256": "8a439f275d977a540ecd8546420eb5f96f6e11895d05b22e71ec521cd0e5f6cd"
+    },
+    "chain_tip": {
+      "bytes": 533,
+      "path": "record-chain/chain-tip.json",
+      "sha256": "5cdc8ca3e811d1ba38ddd42b606458d7a4068dc1494206eaf88e13fb2391faf3"
+    },
+    "guardian_state": {
+      "bytes": 31575,
+      "path": "record-chain/indexes/guardian-state.json",
+      "sha256": "73a140093c9b6377c1ed6825cec21e3a1c4df7c507a5f15872a631dbbe237eda"
+    },
+    "latest_record": {
+      "bytes": 7428,
+      "path": "record-chain/records/R-000000236.json",
+      "sha256": "c54e9af33c4ea9a1628be80873c6537a66b01b366c805e9e3f59c9cfee9352c9"
+    },
+    "record_index": {
+      "bytes": 46595,
+      "path": "record-chain/indexes/record-index.json",
+      "sha256": "ea43d4ff9667de03bc7e78b7c8ff1b6efe02ff6511999b5a556cadca42666d46"
+    },
+    "statistics": {
+      "bytes": 728,
+      "path": "record-chain/indexes/statistics.json",
+      "sha256": "25dabe2d9da5973842b46661aa475a42482e84c215ad99234eb960c3ffb25283"
+    }
+  },
+  "source_semantics": "native_chain_tip_records_indexes_batches.v1",
+  "verified_at": null
+}
