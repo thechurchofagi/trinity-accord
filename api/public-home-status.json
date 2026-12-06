@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-06T15:59:04.529605+00:00",
+  "generated_at": "2026-12-06T18:43:16.081357+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,7 +23,7 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "e38544e89fa144d9",
+  "source_digest": "2daa08ed520ac684",
   "current_record_chain_status": {
     "phase": "production_live",
     "total_records": 236,
