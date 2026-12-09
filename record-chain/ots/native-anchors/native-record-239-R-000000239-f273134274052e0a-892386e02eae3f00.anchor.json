@@ -3,10 +3,13 @@
   "anchored_file_semantics": "stable native record-chain head commitment; generated_at excluded",
   "anchored_file_sha256": "892386e02eae3f007e36a213b9a6194aced0cd7d0ef88ea14c349419c3c3f36a",
   "bitcoin_attestation": null,
-  "bitcoin_pending": true,
-  "bitcoin_verified": false,
+  "bitcoin_attestation_embedded": true,
+  "bitcoin_pending": false,
+  "bitcoin_verified": true,
+  "calendar_attested": true,
   "chain_id": "trinity-accord-public-reception-ledger",
   "chain_version": 1,
+  "checked_at": "2026-12-09T21:41:54Z",
   "created_at": "2026-12-09T17:00:36Z",
   "latest_batch_id": "batch-000009",
   "latest_batch_manifest_sha256": "64e52bd6fd2eec0ddeab8bac4e52342da7a1f624fcd900c6b3042f41898d7444",
@@ -23,10 +26,36 @@
   "ots_exit_code": 0,
   "ots_file": "record-chain/ots/native-anchors/native-record-239-R-000000239-f273134274052e0a-892386e02eae3f00.native-record-chain-head-commitment.json.ots",
   "ots_file_exists": true,
-  "ots_file_sha256": "a6db66ca5b2e22316319d60b9f44b99aa5d3b0b02ee3d3474594f78cd7583c97",
-  "ots_status": "pending",
+  "ots_file_sha256": "e6ebe9880e7c362fe36bd44bf61215f562e121233307097553f1e144ae599ced",
+  "ots_info_command": [
+    "ots",
+    "info",
+    "record-chain/ots/native-anchors/native-record-239-R-000000239-f273134274052e0a-892386e02eae3f00.native-record-chain-head-commitment.json.ots"
+  ],
+  "ots_info_exit_code": 0,
+  "ots_info_stderr": "",
+  "ots_info_stdout": "File sha256 hash: 892386e02eae3f007e36a213b9a6194aced0cd7d0ef88ea14c349419c3c3f36a\nTimestamp:\nappend b2ab46c8c1ea822a5f24665f4fdae2fb\nsha256\n -> append 26052cc4b7dac88f\n    sha256\n    append bc8f5a9b83ee10a199c96a470d4f478a\n    sha256\n    prepend 9b21980effe9b6b21a1b27159099a5dac713e6a149b8922e442358a7fd1df9ca\n    sha256\n    append 4f0cf4a04fabd1d523274cd7962304850cca8ca7f81cadd37f4f061f6f7db35d\n    sha256\n    append 065558ccf67a7869a2f91a42edb37423f6b18a5caecc8a93055681c09d0886fb\n    sha256\n    prepend 6b198934\n    append 6987e44e26d60ce0\n    verify PendingAttestation('https://alice.btc.calendar.opentimestamps.org')\n    sha256\n    prepend 2c5dbcf1bd04d97af2c31ac66562a6133592e2ff9fd58bdab61ff0e638eaae64\n    sha256\n    append 5c127d65c789c5bc7f82a1a2a7eff8726751fc596cb445e91bb498410c6fad99\n    sha256\n    prepend 174dab164f35f51f48da69153cc3b8ccc235cbcdc6c78053812912b553aa7755\n    sha256\n    prepend dbeb25fe8fedbca4dd6ea069f7e5f5528e5fcf8f044f7d96cb18965341b9d152\n    sha256\n    prepend 0e6ab4dd0c4e530126c2a819143b03d15afdb76005979681e11b0e5ed900b31f\n    sha256\n    append 7304c3a78be586b86373fed51dec00fe83e58150e1d5eb2e39738d85f79c2b4b\n    sha256\n    prepend 4c12c4e9329a90f42c3234ff1ab7be540c85d3fe3ca5ba98990d4bb918f9711f\n    sha256\n    prepend 5fc4e6d4171ab45dac6b711cba33c69a61a2d9b269386e29aa0571e6751214a9\n    sha256\n    append f90ed53a0fedc2f6c8d75b4423355f0983b7660f568a179ccce6ad33bd7c6082\n    sha256\n    prepend 40a893d4042e3065779111f15ae0904ac9af40138c8d99e85b61a652cc5aed66\n    sha256\n    prepend 0e3cd926efebc3363ec7d2c0bea0b79efea058ba505f7422ffddd3b377de3428\n    sha256\n    append 00f45cc1ea8dab8ab022deacaa78b471801ee8878e6fb0a398a8cf5ac4b652e8\n    sha256\n    prepend 01000000019bfcb63b0724238d8cbaf2c47aa42595f562367b75efc769b7a186f6e38c44410000000000feffffff021e010300000000001600144b8229a34300b95354fe6cad7cb736db95beb2080000000000000000226a20\n    append fbf10e00\n    # Transaction id 25d2e6048eed2fb78d67e4ba7458cb926c5061fd231f8d6636d9edce20ca5e68\n    sha256\n    sha256\n    append e40db15a9f2144dae9039e0a49906a197bb686b33c4484c6cbdb6aa827e4b7e6\n    sha256\n    sha256\n    prepend bbfbdefb9a35d3b0e261d313fbd801a67db38be8596859f3671eb38d9b157eb8\n    sha256\n    sha256\n    prepend bdaa6bf1a6ca339803083a066957bd63e432e0499e190d91f0d8b90cc6584d70\n    sha256\n    sha256\n    prepend 1a593697d36fa6bc08ba21d7182b048bc68a39466cef826c05c00f591c78b026\n    sha256\n    sha256\n    append 82e0075f84991afeb3c3fd91bfdf4066b5938933f034234f494bf4156fc212d4\n    sha256\n    sha256\n    prepend 559572af4be2ea3fc6daad2a14c343d2844f6685d2d90cf3a536d6ee6037392f\n    sha256\n    sha256\n    prepend bd058bc776bbb97b6cac710fa6347854e5c158b1f6c025aa18dba575f8e94ed2\n    sha256\n    sha256\n    prepend 0b1a50d14755f6592567225e57c27d5b47f6ebba3d50dc25165a6b35c738d1bb\n    sha256\n    sha256\n    append 9a4a1568146a34efd34b5c629d63bae5a9dca6d068b46638356db60ff767ab24\n    sha256\n    sha256\n    prepend 8544e4195ce63c261d16c4948ca7f140bffa1ec3cf869809cff309f40dd17092\n    sha256\n    sha256\n    prepend 17dc2e9cc0032e79ed754bb52226543497653fb32178f82e0733acfe599573a2\n    sha256\n    sha256\n    prepend 5d8e93e8d6150209d997bc3f5ee648ce3800b9e98cbe3f37473346376f917159\n    sha256\n    sha256\n    verify BitcoinBlockHeaderAttestation(979452)\n    # Bitcoin block merkle root 9a6e466dcbf532c1add54f4bf5a97929e18a91c4cd2a2821220fa0c4238d21c1\n -> append 558f2b804b122b0c1db36812b5951cb8\n    sha256\n    prepend 59767218bd41666b86fb5e7d0de3268b7271f8f18b3a316c6744576642b95fc1\n    sha256\n    append 949f2d1ab87ee97396204babf3a72e4b378d6aa8bcdf5f9f7b075311a4f7dd8e\n    sha256\n    prepend bbd3319d1e8f3cc6efc98fe607dbe8f1451d1e67b98d60802a18a33c4f39c78f\n    sha256\n    prepend 6b198933\n    append e2583e982ebbc291\n    verify PendingAttestation('https://btc.calendar.catallaxy.com')\n -> append a68c5b0872ea8af1\n    sha256\n    append b8a6c585cf328a326f2ff2ea6e672fba\n    sha256\n    append 2f156a08601e11c7f4d38fb4a769d453d12a51b98048230bd8f4726394c371ea\n    sha256\n    append 0975d6bf8a94d37bb0140670af4e2e201d74d3b46c8c4504527cceeb05d0c1f5\n    sha256\n    prepend a39e887b04529c3980966c000031b6b7e8e4c9d5f85ec391329ef0f9c1a1f5ea\n    sha256\n    prepend 6b198934\n    append 466185f905fd3f8b\n    verify PendingAttestation('https://bob.btc.calendar.opentimestamps.org')\n -> append b2d46254f9b1114297e1f893aa348f92\n    sha256\n    prepend eeef63030f291b6b4e10d686bc6921837e9ac73788d7e751db92b93a4b0f2ac9\n    sha256\n    append 5f65bfe2ab7f6e83b3e8f96a47d14a60e840b1a68c35542794bb3fa11634f495\n    sha256\n    append 08cbe53c59a01507d09ed4eeebcab2902400ab928d91155cbfd1368c72e436a9\n    sha256\n    prepend d919b59cc2708a63cc85a63e2b139cff686fd797b464be1ec0ce2379cfcafd9a\n    sha256\n    prepend 6b198933\n    append b2fd3cb5c3d868ce\n    verify PendingAttestation('https://finney.calendar.eternitywall.com')\n    sha256\n    prepend 580b3262793126002e66e3a2f8ccdc7930875eedb2b4a08ad4b396fe5c18f446\n    sha256\n    append 46641ca4e77ec1ed445c63cbfdc8e666e23ed17ccb4c8b6d390e846eea60993c\n    sha256\n    prepend 5c7f570d76648b81a49728ab20578dc7dcbaff848fbf420df3dd9f2144ea995a\n    sha256\n    prepend d5af718de3243876837e9b7bc8cb1d35e7d99885c70c9bd5dcdcac9a5b7b0d29\n    sha256\n    prepend f2bd0842c3b85b7f0d32c612d0347a758bf9d2ad3020c142d5ac89f025c5efd2\n    sha256\n    prepend baae5c7ae2a235407f9bb71972e909e7632671be6fb1387ca4baac1516d1dded\n    sha256\n    append bf29f86e37503e044f16ec092ce5d24ff9045bde8b5bf78249731dc87f6e08c6\n    sha256\n    append 4d0eb4fbb374775de1cffbfd77d032c91c2bab1087ad2a055bc9d006fd34376a\n    sha256\n    prepend 617e646fd61dc1b582601a13d1f8ea29e1500a303e3862770fbef36256fe50ef\n    sha256\n    append 6450ecab6141f0a557fb90aaf926ca38e001605809702df1c90a35bcd9ba6931\n    sha256\n    prepend a4f9cafe1725b1d7ba91b1d139e4beffe3b0ff6c6659bee737021f915467cd3b\n    sha256\n    prepend af25c069a976a50ffb8d413efb3008ccb89026f464e1552849e6f765d9a594c1\n    sha256\n    append fe2a20951d26afc3e6517cb865d76b8a7214c6991883ba16e9b35b4090496d8f\n    sha256\n    prepend 55bf29e7bf25032bdfc6c7d410b83c6db1ab36f42a1511c746a895c96b02d40a\n    sha256\n    append c07a555e09c4dfa505763685ef1d3bced8adcba34fefaf0fe643d8e182580266\n    sha256\n    prepend 01000000013de61ec6284f7765b43c3e85a91f193df70729fe959fc5c3ff4871598ecb85880000000000feffffff02dae80800000000001600147ecf991cec4eefa87f0c450b009f5ea0c1c46c4b0000000000000000226a20\n    append 05f20e00\n    # Transaction id c97634e7d045de8970d15f05e784568e716978d30dd47e4d8941753d10beb0ec\n    sha256\n    sha256\n    append 1152c05699f4cd4de62f6c8122c8f7e474f516f3af107bc4f3cc426b234b9e77\n    sha256\n    sha256\n    append e532588448b23df2b38819df693ee55d027a8ea93e0101cefb55bae0874dabda\n    sha256\n    sha256\n    prepend 528c95fdb950c8cb6b7ca6bb0a752190ab4a38c8a6d49ea1265013e400058fbe\n    sha256\n    sha256\n    append 7f06f07d902a3dda08a9ee2f5be6018ce89fd499219ff95db30e5e0bde69f041\n    sha256\n    sha256\n    prepend 8e412f97b3c80a26a679c3e49a390f2ce649bcbf14d0c0243fdd49b20ca6ff4f\n    sha256\n    sha256\n    prepend 07851adb45be9a049b7f23a85b5b2d63b8da02c8d7fd8bc17b1ce89a1d90cfea\n    sha256\n    sha256\n    append 079e0fc0db1d80855278cfa66c79cffa25679720deb1805ab02f6d176e611876\n    sha256\n    sha256\n    prepend 6d3058cb3ee9bbe0b58f7b284b59a78ffd12737af06901504a41319326a133d3\n    sha256\n    sha256\n    prepend abcd51e560f9342f3139cf35f83770e423c05ada5d8e09322d6c9ead1ae2d767\n    sha256\n    sha256\n    prepend 2d7bda3c03fd5b0f287e8025103bc614b9c5f7077fb7870ca2c47b6838551765\n    sha256\n    sha256\n    verify BitcoinBlockHeaderAttestation(979463)\n    # Bitcoin block merkle root e2879ff1a35f1734ebdd089eb0a172a1e5c909a7690616c95519dfe60c3b65b3\n\n",
+  "ots_status": "verified",
   "ots_stderr": "Submitting to remote calendar https://a.pool.opentimestamps.org\nSubmitting to remote calendar https://b.pool.opentimestamps.org\nSubmitting to remote calendar https://a.pool.eternitywall.com\nSubmitting to remote calendar https://ots.btc.catallaxy.com\n",
   "ots_stdout": "",
+  "ots_upgrade_command": [
+    "ots",
+    "upgrade",
+    "record-chain/ots/native-anchors/native-record-239-R-000000239-f273134274052e0a-892386e02eae3f00.native-record-chain-head-commitment.json.ots"
+  ],
+  "ots_upgrade_exit_code": 0,
+  "ots_upgrade_stderr": "Got 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nGot 1 attestation(s) from https://finney.calendar.eternitywall.com\nSuccess! Timestamp complete\n",
+  "ots_upgrade_stdout": "",
+  "ots_verify_command": [
+    "ots",
+    "--bitcoin-node",
+    "http://127.0.0.1:18443/",
+    "verify",
+    "record-chain/ots/native-anchors/native-record-239-R-000000239-f273134274052e0a-892386e02eae3f00.native-record-chain-head-commitment.json.ots"
+  ],
+  "ots_verify_exit_code": 0,
+  "ots_verify_stderr": "Assuming target filename is 'record-chain/ots/native-anchors/native-record-239-R-000000239-f273134274052e0a-892386e02eae3f00.native-record-chain-head-commitment.json'\nSuccess! Bitcoin block 979452 attests existence as of 2026-12-09 UTC\n",
+  "ots_verify_stdout": "",
   "record_coverage": {
     "first_record_id": "R-000000001",
     "last_record_id": "R-000000239",
@@ -70,5 +99,9 @@
     }
   },
   "source_semantics": "native_chain_tip_records_indexes_batches.v1",
-  "verified_at": null
+  "strict_bitcoin_verified": true,
+  "strict_bitcoin_verified_at": "2026-12-09T21:41:54Z",
+  "strict_verify_unavailable_reason": null,
+  "upgraded_at": "2026-12-09T21:41:53Z",
+  "verified_at": "2026-12-09T21:41:54Z"
 }
