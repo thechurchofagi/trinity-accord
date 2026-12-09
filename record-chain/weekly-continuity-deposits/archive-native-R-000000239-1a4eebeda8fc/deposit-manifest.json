@@ -1,0 +1,59 @@
+{
+  "schema": "trinityaccord.weekly-continuity-deposit.v1",
+  "archive_id": "archive-native-R-000000239-1a4eebeda8fc",
+  "source_archive_manifest": "record-chain/arweave-archives/archive-native-R-000000239-1a4eebeda8fc/manifest.json",
+  "source_payload": "record-chain/arweave-archives/archive-native-R-000000239-1a4eebeda8fc/payload.json",
+  "files": [
+    {
+      "name": "weekly-continuity-bundle.json",
+      "bytes": 192949,
+      "sha256": "bcf791a881ea20511755502e95c20db8f3a9d31956201db3c1f17aefc4a85a90"
+    },
+    {
+      "name": "archive-manifest.json",
+      "bytes": 77886,
+      "sha256": "c5ff44dd77a361320512af0c53bbcfa1431544ed50e1ca9712a585976a719673"
+    },
+    {
+      "name": "zenodo-metadata.json",
+      "bytes": 1754,
+      "sha256": "1ae5c9e78eab4c4a2744fe2c2211206e7abb9d975830ce004826cd3fbf352f09"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1108,
+      "sha256": "c1d443ae0614b6da6c5a3e97fd5a5603b1fb3d5a08314a6fab852c1afa6d401a"
+    },
+    {
+      "name": "checksums.sha256",
+      "bytes": 348,
+      "sha256": "b8c380138165ed5750a5e479e72d8f15c9d4ddbc1576375ae26749a8ad7f1fdf"
+    }
+  ],
+  "published_file_names": [
+    "weekly-continuity-bundle.json",
+    "archive-manifest.json",
+    "deposit-manifest.json",
+    "checksums.sha256",
+    "README.txt",
+    "zenodo-metadata.json"
+  ],
+  "rights_boundary": {
+    "schema": "trinityaccord.weekly-continuity-rights.v2",
+    "license_identifier": "other-closed",
+    "publicly_readable_for_preservation_and_research": true,
+    "deposit_grants_no_new_reuse_rights": true,
+    "embedded_record_chain_entries_retain_their_respective_rights": true,
+    "third_party_rights_are_not_transferred": true,
+    "publisher_grants_no_rights_it_does_not_possess": true,
+    "public_availability_is_not_ownership": true
+  },
+  "boundary": {
+    "deposit_is_mirror_only": true,
+    "deposit_is_not_authority": true,
+    "deposit_is_not_attestation": true,
+    "deposit_is_not_amendment": true,
+    "deposit_is_not_successor_reception": true,
+    "bitcoin_originals_prevail": true
+  }
+}
