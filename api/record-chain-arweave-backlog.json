@@ -1,15 +1,29 @@
 {
   "schema": "trinityaccord.record-chain-arweave-backlog.v1",
-  "updated_at": "2026-12-09T21:41:59Z",
-  "items": [],
+  "updated_at": "2026-12-10T23:30:59Z",
+  "items": [
+    {
+      "key": "5f51fe50947fe7b7eff97f33424f4ceb00ddfa1861ec89ad2758285ff1f99b70",
+      "kind": "record_chain_arweave",
+      "archive_status": "pending_upload",
+      "latest_record_id": "R-000000240",
+      "latest_record_sha256": "9bbdfa0fe2b9545fe3395651bfab91cede59df60ce07c8a476046f0038bf5b0f",
+      "native_record_count": 240,
+      "tx_id": null,
+      "retry_count": 0,
+      "last_attempt_at": null,
+      "last_error": null,
+      "next_action": "upload_record_chain_archive"
+    }
+  ],
   "summary": {
-    "pending_upload_count": 0,
+    "pending_upload_count": 1,
     "failed_upload_count": 0,
     "readback_failed_count": 0,
     "waiting_for_key_count": 0,
     "waiting_for_ots_upgrade_count": 0,
     "archived_count": 0,
-    "backlog_current": true
+    "backlog_current": false
   },
   "boundary": {
     "arweave_archive_is_mirror_only": true,
