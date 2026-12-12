@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.native-ots-backlog.v1",
-  "updated_at": "2026-12-11T23:54:59Z",
+  "updated_at": "2026-12-12T00:26:35Z",
   "items": [
     {
       "key": "9500673381367a9c586dcac6cc6994383dca1993e92d9ae11cf9f183c8878b22",
@@ -2147,7 +2147,7 @@
       "next_action": "upload_native_ots_bundle"
     },
     {
-      "key": "299e610c40a8d8ef1f5df9cd57b6ae7de0b96c7c3974efba117010694945741b",
+      "key": "a770e8c6f2eeffaf0796c3c92e85119e294b69aa137c1c3f4cfa8dfe5703f64b",
       "kind": "native_ots_bundle",
       "record_index": 241,
       "archive_status": "pending_upload",
@@ -2155,7 +2155,7 @@
       "ots_status": "verified",
       "anchor_file": "record-chain/ots/native-anchors/native-record-241-R-000000241-1ea7229c9f59a8a4-312334d32b1f7667.anchor.json",
       "bundle_file": "record-chain/ots/native-arweave-bundles/native-record-241-R-000000241-1ea7229c9f59a8a4-312334d32b1f7667.anchor.verified.arweave-bundle.json",
-      "bundle_sha256": "6a25093a7d842f97d2b7bec8a4b3c02b286c790670f3f9da846f17cffb979d10",
+      "bundle_sha256": "d1018cae551d3365e574191a6a8b4d6c1caa8d3c4ad3ec4c7aca12bea8985835",
       "tx_id": null,
       "retry_count": 0,
       "last_attempt_at": null,
@@ -2181,7 +2181,7 @@
     "native_anchor_upgraded_count": 106,
     "native_anchor_verified_count": 103,
     "native_anchor_upgraded_or_verified_count": 209,
-    "upgrade_completed_prefix_record_index": 106,
+    "upgrade_completed_prefix_record_index": 241,
     "arweave_archive_completed_prefix_record_index": 106
   },
   "boundary": {
