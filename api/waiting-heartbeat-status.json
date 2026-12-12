@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.waiting-heartbeat-status.v1",
-  "generated_at": "2026-12-12T00:13:55Z",
+  "generated_at": "2026-12-12T05:30:10Z",
   "daily_alive_status": "success",
   "status": "success",
   "latest_result": "success",
@@ -40,13 +40,13 @@
     "authorship_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30"
   },
   "latest_ots": {
-    "latest_record_id": "R-000000241",
-    "latest_record_sha256": "1ea7229c9f59a8a4001f1045dea77d5e39b9c0ae3f053097a7f4250f5224d58a",
-    "native_record_count": 241,
-    "ots_status": "verified",
-    "bitcoin_pending": false,
-    "bitcoin_verified": true,
-    "strict_bitcoin_verified": true,
+    "latest_record_id": "R-000000242",
+    "latest_record_sha256": "095040f794ad07a7d0ed0cb213cedd11f9395e5cd22ef8ca3f0305da39568f7c",
+    "native_record_count": 242,
+    "ots_status": "pending",
+    "bitcoin_pending": true,
+    "bitcoin_verified": false,
+    "strict_bitcoin_verified": null,
     "covers_latest_waiting_heartbeat": true
   },
   "latest_arweave_capsule": null,
