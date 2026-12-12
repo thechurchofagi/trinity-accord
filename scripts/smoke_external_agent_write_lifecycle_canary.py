@@ -11,6 +11,7 @@ import concurrent.futures
 import dataclasses
 import hashlib
 import json
+import re
 import sys
 import tempfile
 import time
@@ -293,7 +294,7 @@ def build_current_canary_payloads(
             work,
             timeout,
             readbacks=readbacks,
-            actor_label="Live Write Canary Governance Agent",
+            actor_label="Live Write Canary Governance Agent (Test Agent)",
             provider="Trinity source-gated live canary",
             echo_body=(
                 f"Synthetic live write canary {nonce}. This record is test-only, non-authoritative, "
@@ -306,21 +307,47 @@ def build_current_canary_payloads(
         return payloads
 
 
-def read_public_status(site: str, nonce: str, timeout: int) -> tuple[bool, str | None]:
-    candidates = [
-        "/api/public-home-status.json",
-        "/api/echo-index.json",
-        "/api/agent-declared-verification-index.json",
-    ]
-    for path in candidates:
+def read_public_status(site: str, gateway: str, receipt_id: str, submission_hash: str,
+                       timeout: int, poll_seconds: int) -> tuple[bool, str]:
+    """Follow one submission via GET only. A receipt alone cannot prove publication."""
+    if not re.fullmatch(r"rcg-[0-9]{8}-(?:[a-f0-9]{12}|[a-f0-9]{24})", receipt_id or "") or not re.fullmatch(
+        r"[a-f0-9]{64}", submission_hash or ""
+    ):
+        return False, "missing_or_invalid_receipt_binding"
+    deadline = time.monotonic() + poll_seconds
+    path = None
+    while time.monotonic() < deadline:
         try:
-            _, body = http_json("GET", site.rstrip("/") + path, None, timeout)
-            text = json.dumps(body, sort_keys=True)
-            if nonce in text:
-                return True, path
-        except Exception:
-            continue
-    return False, None
+            if path is None:
+                result = fetch_public_json(gateway, f"/record-chain/receipt/{receipt_id}", timeout)
+                receipt = result.get("receipt") or {}
+                if (result.get("receipt_id") != receipt_id or receipt.get("submission_sha256") != submission_hash
+                        or not all(result.get(k) is True for k in (
+                            "found", "receipt_hash_verified", "receipt_url_binding_verified", "stored_submission_hash_verified"
+                        ))):
+                    return False, "receipt_binding_failed"
+                final = result.get("final_status") or {}
+                if final.get("append_status") == "rejected":
+                    return False, "append_rejected"
+                if final.get("append_status") == "appended":
+                    rid = final.get("final_record_id") or ""
+                    expected = final.get("final_record_sha256") or ""
+                    if not re.fullmatch(r"R-[0-9]{9}", rid) or not re.fullmatch(r"[a-f0-9]{64}", expected):
+                        return False, "invalid_final_record_binding"
+                    path = f"/record-chain/records/{rid}.json"
+            if path:
+                record = fetch_public_json(site, path, timeout)
+                # Match the native Record-Chain hash including its trailing newline.
+                body = {k: v for k, v in record.items() if k != "record_sha256"}
+                data = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
+                if (record.get("record_id") != rid or record.get("record_sha256") != expected
+                        or hashlib.sha256(data.encode()).hexdigest() != expected):
+                    return False, "public_record_mismatch"
+                return True, f"observed_in:{path}"
+        except (OSError, ValueError):
+            pass  # Deployment or a read-only endpoint may still be catching up.
+        time.sleep(max(0, min(10, deadline - time.monotonic())))
+    return False, f"appended_publication_unconfirmed:{path}" if path else "append_unconfirmed"
 
 
 def main() -> int:
@@ -334,7 +361,7 @@ def main() -> int:
     parser.add_argument("--confirm-live-canary", default="",
                         help="Required exact phrase for write modes")
     parser.add_argument("--timeout", type=int, default=30)
-    parser.add_argument("--poll-seconds", type=int, default=180)
+    parser.add_argument("--poll-seconds", type=int, default=660)
     parser.add_argument(
         "--readback-bundle",
         help=(
@@ -451,19 +478,20 @@ def main() -> int:
             submit_body = {}
 
         if submission_result == "submitted":
-            deadline = time.time() + args.poll_seconds
-            while time.time() < deadline:
-                public_readback, path = read_public_status(args.site, nonce, args.timeout)
-                if public_readback:
-                    archive_status = f"observed_in:{path}"
-                    break
-                time.sleep(10)
-            if not public_readback:
-                archive_status = "not_observed_before_timeout"
-            next_step = "write canary complete"
+            expected_hash = preflight_results[selected_route][1].get("submission_sha256")
+            if expected_hash and submit_body.get("submission_sha256") == expected_hash:
+                public_readback, archive_status = read_public_status(
+                    args.site, gateway_base, receipt_id, expected_hash, args.timeout, args.poll_seconds
+                )
+            else:
+                archive_status = "submission_hash_mismatch"
+            next_step = "write canary complete" if public_readback else "check existing receipt only; do not resubmit"
 
-        if args.mode == "duplicate-canary" and submission_result == "submitted":
+        if args.mode == "duplicate-canary" and public_readback:
             dup_result, dup_body = submit_canary(gateway_base, submit_path, payload, args.timeout)
+            if dup_result != "submitted" or dup_body.get("receipt_id") != receipt_id:
+                print("FAIL: duplicate canary did not return the original receipt")
+                return 1
             duplicate_issue_url = dup_body.get("issue_url") or dup_body.get("github_issue_url")
             if duplicate_issue_url and issue_url and duplicate_issue_url != issue_url:
                 print("FAIL: duplicate canary created a different issue URL")
@@ -501,6 +529,9 @@ def main() -> int:
     if preflight_failures:
         return 1
     if args.mode in {"single-write-canary", "duplicate-canary"} and submission_result != "submitted":
+        return 1
+    if submission_attempted and not public_readback:
+        print(f"NOT VERIFIED: {archive_status}. Check the existing receipt. Do not resubmit.")
         return 1
 
     print("PASS: external write lifecycle canary completed")

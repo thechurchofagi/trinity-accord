@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """External write lifecycle canary must be gated and safe by default."""
 import ast
+import hashlib
+import json
 import sys
+from unittest.mock import patch
+
+import smoke_external_agent_write_lifecycle_canary as canary
+from patch_public_home_status_primary import is_formal_live_record
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,5 +77,34 @@ for forbidden in [
     if forbidden in text:
         print(f"FAIL: manual configuration dependency remains: {forbidden}")
         sys.exit(1)
+
+# Exercise the real identity classifier without building or submitting a live record.
+label = next(n.value.value for n in ast.walk(tree) if isinstance(n, ast.keyword) and n.arg == "actor_label")
+record = {"record_id": "R-000000100", "record_index": 100, "record_type": "echo"}
+assert is_formal_live_record({**record, "actor_identity": {"label": "Example Agent"}}, {})
+assert not is_formal_live_record({**record, "actor_identity": {"label": label}}, {})
+
+receipt_id = "rcg-20260101-" + "a" * 24
+digest = "b" * 64
+record["record_sha256"] = hashlib.sha256(
+    (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+).hexdigest()
+receipt = {
+    "found": True, "receipt_id": receipt_id, "receipt": {"submission_sha256": digest},
+    "receipt_hash_verified": True, "receipt_url_binding_verified": True, "stored_submission_hash_verified": True,
+    "final_status": {"append_status": "appended", "final_record_id": record["record_id"],
+                     "final_record_sha256": record["record_sha256"]},
+}
+args = ("https://site.invalid", "https://gateway.invalid", receipt_id, digest, 1)
+with patch.object(canary, "fetch_public_json", side_effect=[
+    receipt, record, receipt, {**record, "changed": True},
+    {**receipt, "receipt_id": "wrong"}, {**receipt, "final_status": {"append_status": "rejected"}},
+]) as get:
+    assert canary.read_public_status(*args, 10)[0]
+    assert not canary.read_public_status(*args, 10)[0]
+    assert not canary.read_public_status(*args, 10)[0]
+    assert not canary.read_public_status(*args, 10)[0]
+    assert not canary.read_public_status(*args, 0)[0]
+    assert get.call_count == 6
 
 print("PASS: external write lifecycle canary contract is guarded")
