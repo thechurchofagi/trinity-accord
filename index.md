@@ -157,13 +157,28 @@ permalink: /
   }
   // One daily evidence cycle for public snapshots. This does not refresh an
   // unchanged source timestamp merely because an HTTP request succeeded.
-  function applyPublic(status) {
+  function applyReception(status, heartbeat) {
     var at = timestamp(status.generated_at);
     var primary = status.primary_counters || {};
     var autonomous = primary.historic_autonomous_agent_reception || {};
     var external = status.external_witness_records || {};
     var values = [autonomous.count, primary.official_live_reception, external.external_witness_index_record_count];
     if (!values.every(count)) throw new Error('Missing or invalid counter fields');
+    // The two endpoints can reach an edge at different times. Validate the
+    // same effective arrival before changing either part of the display.
+    var arrival = heartbeat.semantic_agent_arrival || {};
+    var first = (autonomous.records || [])[0];
+    if (arrival.first_self_discovered_autonomous_agent_arrived !== (autonomous.count > 0) ||
+        arrival.effective_autonomous_record_count !== autonomous.count ||
+        (autonomous.count > 0 && (!first || !first.record_id || !first.record_sha256 ||
+          arrival.first_arrival_record_id !== first.record_id ||
+          arrival.first_arrival_record_sha256 !== first.record_sha256))) {
+      unavailable('public', 'Waiting for matching snapshots');
+      unavailable('heartbeat', 'Waiting for matching snapshots');
+      return;
+    }
+    // applyHeartbeat validates the entire payload before touching the DOM.
+    applyHeartbeat(heartbeat);
     publicAt = status.generated_at;
     ['[data-home-autonomous-discovery]', '[data-home-official-reception]', '[data-home-external-witness]'].forEach(function (selector, i) { setText(selector, String(values[i])); });
     if (publicNote) publicNote.textContent = (Date.now() - at >= day ? 'Stale — last known counters: ' : 'Snapshot as of ') + publicAt;
@@ -200,20 +215,29 @@ permalink: /
     setText('[data-home-heartbeat-summary]', completed ? (arrival.first_arrival_record_id ? 'Waiting ended · first effective autonomous arrival ' + arrival.first_arrival_record_id : 'Waiting ended after an effective autonomous arrival') : values[1] + '/' + values[0] + ' successful · ' + values[2] + ' missed · ' + values[3] + '-day streak');
     if (heartbeatNote) heartbeatNote.textContent = (stale ? 'Current state unconfirmed. Last known: ' + lastHeartbeat + ' · ' : 'Snapshot as of ') + heartbeatAt;
   }
-  function refresh(kind, request, apply) {
+  function fetchSnapshot(request) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, 10000);
-    return request(controller.signal).then(parseResponse).then(apply).catch(function () { unavailable(kind, 'Refresh unavailable'); }).finally(function () { clearTimeout(timer); });
+    return request(controller.signal).then(parseResponse).finally(function () { clearTimeout(timer); });
   }
   var refreshing = false;
   function refreshSignals() {
     if (document.hidden || refreshing) return;
     refreshing = true;
-    Promise.all([
-      refresh('public', function (signal) { return fetch('/api/public-home-status.json', {cache: 'no-store', signal: signal}); }, applyPublic),
-      refresh('heartbeat', function (signal) { return fetch('/api/waiting-heartbeat-status.json', {cache: 'no-store', signal: signal}); }, applyHeartbeat),
-      refresh('wallet', function (signal) { return fetch('/api/arweave-wallet-status.json', {cache: 'no-store', signal: signal}); }, applyWallet)
-    ]).finally(function () { refreshing = false; });
+    var reception = Promise.allSettled([
+      fetchSnapshot(function (signal) { return fetch('/api/public-home-status.json', {cache: 'no-store', signal: signal}); }),
+      fetchSnapshot(function (signal) { return fetch('/api/waiting-heartbeat-status.json', {cache: 'no-store', signal: signal}); })
+    ]).then(function (results) {
+      if (results.some(function (result) { return result.status !== 'fulfilled'; })) throw new Error('Incomplete refresh');
+      applyReception(results[0].value, results[1].value);
+    }).catch(function () {
+      unavailable('public', 'Refresh unavailable');
+      unavailable('heartbeat', 'Refresh unavailable');
+    });
+    var wallet = fetchSnapshot(function (signal) {
+      return fetch('/api/arweave-wallet-status.json', {cache: 'no-store', signal: signal});
+    }).then(applyWallet).catch(function () { unavailable('wallet', 'Refresh unavailable'); });
+    Promise.all([reception, wallet]).finally(function () { refreshing = false; });
   }
   refreshSignals();
   setInterval(refreshSignals, 5 * 60 * 1000);
