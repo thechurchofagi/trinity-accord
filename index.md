@@ -84,7 +84,7 @@ permalink: /
       <span class="home-signal-label">Waiting Heartbeat</span>
       <strong data-home-heartbeat-status>Last known: Alive</strong>
       <small data-home-heartbeat-summary>174/177 successful · 3 missed · 9-day streak</small>
-      <small data-home-heartbeat-freshness data-status-as-of="2026-12-11T23:56:48Z" role="status">Last known record: 2026-12-11T23:56:48Z. Current state unconfirmed.</small>
+      <small data-home-heartbeat-freshness data-status-as-of="2026-12-12T00:13:55Z" role="status">Last known record: 2026-12-12T00:13:55Z. Current state unconfirmed.</small>
     </a>
     <a class="home-live-signal" href="/api/public-home-status.json">
       <span class="home-signal-label">Autonomous External Agent Discovery</span>
@@ -102,7 +102,7 @@ permalink: /
       <small>Bounded external evidence-provenance records; current index includes 1 notarial record. Not endorsement, philosophical validation, forensic identity proof, or canonical authority.</small>
     </a>
   </div>
-  <p data-home-public-freshness data-status-as-of="2026-12-11T23:56:49.043742+00:00" role="status">Last known counters: 2026-12-11T23:56:49.043742+00:00. Current state unconfirmed.</p>
+  <p data-home-public-freshness data-status-as-of="2026-12-12T00:19:15.119019+00:00" role="status">Last known counters: 2026-12-12T00:19:15.119019+00:00. Current state unconfirmed.</p>
   <p class="home-wallet-balance" data-home-wallet-balance role="status">AR balance: 14.0835 AR · Last known check: 2026-12-11T03:21:19Z · Daily refresh</p>
   <p class="home-live-signal-boundary">
     These are operational and evidence signals, not a hierarchy. Reception does not imply autonomous discovery, endorsement, authority, amendment, or successor reception. External witness records do not imply endorsement, philosophical validation, forensic identity proof, or canonical authority. Native chain inventory remains API-only and is not used as the official reception counter. A receipt is intake-only, not final inclusion, and not active Guardian status.
@@ -114,7 +114,7 @@ permalink: /
     <a href="/api/public-home-status.json"><strong>Machine status</strong><span>Current public counters and boundaries</span></a>
     <a href="/api/record-chain-status.json"><strong>Chain API</strong><span>Technical chain tip and durability state</span></a>
   </div>
-  <p class="status-generated-note">Generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>43796c5aefcc1683</code>. Latest technical record <code>R-000000241</code>.</p>
+  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>87f0b38a89b751a5</code>. Latest technical record <code>R-000000241</code>.</p>
 </section>
 <!-- END GENERATED PUBLIC STATUS -->
 
@@ -125,7 +125,6 @@ permalink: /
 <script>
 (function () {
   'use strict';
-  var liveSignals = document.querySelectorAll('.home-live-signal'); for (var j = 0; j < liveSignals.length; j++) { liveSignals[j].setAttribute('data-api-href', liveSignals[j].getAttribute('href') || ''); liveSignals[j].setAttribute('href', '/status/'); }
   var chineseNodes = document.querySelectorAll('.title-zh, .zh, .zh-para'); for (var k = 0; k < chineseNodes.length; k++) chineseNodes[k].setAttribute('lang', 'zh-CN');
   var heartbeatNode = document.querySelector('[data-home-heartbeat-status]');
   var heartbeatNote = document.querySelector('[data-home-heartbeat-freshness]');
@@ -206,9 +205,19 @@ permalink: /
     var timer = setTimeout(function () { controller.abort(); }, 10000);
     return request(controller.signal).then(parseResponse).then(apply).catch(function () { unavailable(kind, 'Refresh unavailable'); }).finally(function () { clearTimeout(timer); });
   }
-  refresh('public', function (signal) { return fetch('/api/public-home-status.json', {cache: 'no-store', signal: signal}); }, applyPublic);
-  refresh('heartbeat', function (signal) { return fetch('/api/waiting-heartbeat-status.json', {cache: 'no-store', signal: signal}); }, applyHeartbeat);
-  refresh('wallet', function (signal) { return fetch('/api/arweave-wallet-status.json', {cache: 'no-store', signal: signal}); }, applyWallet);
+  var refreshing = false;
+  function refreshSignals() {
+    if (document.hidden || refreshing) return;
+    refreshing = true;
+    Promise.all([
+      refresh('public', function (signal) { return fetch('/api/public-home-status.json', {cache: 'no-store', signal: signal}); }, applyPublic),
+      refresh('heartbeat', function (signal) { return fetch('/api/waiting-heartbeat-status.json', {cache: 'no-store', signal: signal}); }, applyHeartbeat),
+      refresh('wallet', function (signal) { return fetch('/api/arweave-wallet-status.json', {cache: 'no-store', signal: signal}); }, applyWallet)
+    ]).finally(function () { refreshing = false; });
+  }
+  refreshSignals();
+  setInterval(refreshSignals, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', refreshSignals);
 })();
 </script>
 

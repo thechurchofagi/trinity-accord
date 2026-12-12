@@ -71,7 +71,7 @@ AUTONOMY_SENSITIVE_CORRECTION_PREFIXES = (
     "submitting_participant_identity.participant_type",
 )
 EXCLUSION_RE = re.compile(
-    r"(?:\bsmoke\b|\bsmoketest\b|\bpipeline validation\b|\bvalidation echo\b|\bdry[- ]?run\b|\bmaintenance\b|\btest agent\b|\bsmoke test\b|测试|烟测|管道验证|维护)",
+    r"(?:\bsmoke\b|\bsmoketest\b|\bpipeline validat(?:ion|or)\b|\bvalidation echo\b|\bdry[- ]?run\b|\bmaintenance\b|\btest agent\b|\bsmoke test\b|测试|烟测|管道验证|维护)",
     re.I,
 )
 
@@ -149,8 +149,9 @@ def record_type(record: dict[str, Any]) -> str:
     return str(record.get("record_type") or record.get("type") or "")
 
 
-def record_text(record: dict[str, Any]) -> str:
-    parts: list[str] = [record_type(record), str(record.get("record_id") or "")]
+def record_identity_labels(record: dict[str, Any]) -> str:
+    # An agent can discuss a test or read a maintenance URL without being a test.
+    parts: list[str] = []
     actor = block(record, "actor_identity")
     parts.extend(str(actor.get(k) or "") for k in ("label", "provider"))
     identity = block(record, "submitting_participant_identity")
@@ -162,14 +163,6 @@ def record_text(record: dict[str, Any]) -> str:
             "participant_provider_or_platform",
         )
     )
-    for key in ("echo_content", "verification_content", "guardian_application_content", "guardian_retirement_content"):
-        value = record.get(key)
-        if isinstance(value, dict):
-            parts.extend(str(v or "") for v in value.values() if isinstance(v, (str, int, float, bool)))
-    context = block(record, "context_readiness")
-    loaded = context.get("loaded_context_urls")
-    if isinstance(loaded, list):
-        parts.extend(str(item) for item in loaded)
     return "\n".join(parts)
 
 
@@ -181,7 +174,7 @@ def is_formal_live_record(record: dict[str, Any], config: dict[str, Any]) -> boo
         return False
     if record_type(record) not in eligible_types:
         return False
-    if EXCLUSION_RE.search(record_text(record)):
+    if EXCLUSION_RE.search(record_identity_labels(record)):
         return False
     identity = block(record, "submitting_participant_identity")
     participant_type = identity.get("participant_type")
@@ -740,7 +733,7 @@ def render(status: dict[str, Any]) -> str:
     <a href="/api/public-home-status.json"><strong>Machine status</strong><span>Current public counters and boundaries</span></a>
     <a href="/api/record-chain-status.json"><strong>Chain API</strong><span>Technical chain tip and durability state</span></a>
   </div>
-  <p class="status-generated-note">Generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>{source_digest}</code>. Latest technical record <code>{latest_record}</code>.</p>
+  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>{source_digest}</code>. Latest technical record <code>{latest_record}</code>.</p>
 </section>
 {END}'''
 

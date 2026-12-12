@@ -295,15 +295,22 @@ def native_ots_scan_checkpoint(
         if isinstance(item.get("record_index"), int)
     }
 
-    completed_prefix = None
-    archive_prefix = None
-    for idx in known_indices:
-        if idx in open_indices:
-            break
-        completed_prefix = idx
-    # archive_prefix tracks the same completed prefix as above.
-    # TODO: separate arweave-specific tracking when arweave archive lag is monitored.
-    archive_prefix = completed_prefix
+    # An outstanding mirror upload does not undo an OTS upgrade.
+    immature = {
+        idx for _path, data, idx in anchors
+        if data.get("ots_status") not in {"upgraded", "verified"}
+    }
+
+    def completed_prefix(blocked: set) -> int | None:
+        last = None
+        for idx in known_indices:
+            if idx in blocked:
+                break
+            last = idx
+        return last
+
+    upgrade_prefix = completed_prefix(immature)
+    archive_prefix = completed_prefix(immature | open_indices)
     pending = sum(1 for _path, data, _idx in anchors if data.get("ots_status") == "pending")
     upgraded = sum(1 for _path, data, _idx in anchors if data.get("ots_status") == "upgraded")
     verified = sum(1 for _path, data, _idx in anchors if data.get("ots_status") == "verified")
@@ -315,7 +322,7 @@ def native_ots_scan_checkpoint(
         "native_anchor_upgraded_count": upgraded,
         "native_anchor_verified_count": verified,
         "native_anchor_upgraded_or_verified_count": upgraded + verified,
-        "upgrade_completed_prefix_record_index": completed_prefix,
+        "upgrade_completed_prefix_record_index": upgrade_prefix,
         "arweave_archive_completed_prefix_record_index": archive_prefix,
     }
 

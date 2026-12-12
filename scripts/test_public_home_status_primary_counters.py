@@ -22,6 +22,13 @@ def main() -> int:
     assert data["primary_counters"]["classification_rule"]["native_chain_length_is_not_primary_counter"] is True
     assert "technical_health" in data
     assert data["technical_health"]["not_primary_counter"] is True
+    pipeline = json.loads((ROOT / "api/record-chain-status.json").read_text())["pipeline_status"]
+    assert data["pipeline_status"] == pipeline
+    from patch_public_home_status_primary import technical_health
+    for key in ("ots_archivable_for_arweave", "arweave_archive_needed"):
+        assert data["technical_health"][key] is pipeline[key]
+        for value in (True, False):
+            assert technical_health({"pipeline_status": {key: value}})[key] is value
     assert "technical_chain_length" in data["technical_health"]
     assert "latest_record" in data["technical_health"]
     historic = data["primary_counters"].get("historic_autonomous_agent_reception")

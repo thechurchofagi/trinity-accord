@@ -237,6 +237,62 @@ def latest_native_ots_proof_bundle_archive(
     }
 
 
+def weekly_ots_summary(backlog: dict[str, Any], arweave: dict[str, Any], tip: dict[str, Any]) -> dict[str, int]:
+    """Project the standalone queue onto the weekly, single-head archive policy.
+
+    Keep the raw queue intact. A later chain head does not prove that earlier
+    individual timestamp bundles were embedded in any verified upload.
+    """
+    pending = backlog.get("summary", {}).get("pending_upload_count", 0)
+    items = [item for item in backlog.get("items", []) if item.get("archive_status") == "pending_upload"]
+    candidates = {item.get("anchor_file") for item in items if item.get("anchor_file")}
+    embedded = set()
+    failed = set()
+    for entry in arweave.get("archives", []):
+        proof = entry.get("native_ots_latest") or {}
+        anchor = proof.get("latest_anchor_file")
+        if anchor not in candidates or not entry.get("manifest_path"):
+            continue
+        manifest = read_json_if_exists(entry["manifest_path"]) or {}
+        weekly = manifest.get("weekly_continuity") or {}
+        if not (
+            weekly.get("native_ots_embedded") is True
+            and entry.get("archive_manifest_sha256")
+            and manifest.get("archive_manifest_sha256") == entry["archive_manifest_sha256"]
+            and manifest.get("archive_id") == entry.get("archive_id")
+            and manifest.get("source", {}).get("native_ots_latest", {}).get("latest_anchor_file") == anchor
+            and proof.get("latest_record_id") and proof.get("latest_record_sha256")
+            and weekly.get("native_ots_record_id") == proof["latest_record_id"] == entry.get("native_latest_record_id")
+            and weekly.get("native_ots_record_sha256") == proof["latest_record_sha256"] == entry.get("native_latest_record_sha256")
+        ):
+            continue
+        key = (entry.get("native_record_count"), anchor)
+        if is_verified_live_archive(entry):
+            embedded.add(key)
+        elif entry.get("mode") == "live" and entry.get("archive_status") == "readback_failed":
+            failed.add(key)
+
+    verified = deferred = readback_failed = 0
+    for item in items:
+        index = item.get("record_index")
+        key = (index, item.get("anchor_file"))
+        if key in embedded:
+            verified += 1
+        elif key in failed:
+            readback_failed += 1
+        elif (isinstance(index, int) and index < tip["latest_record_index"]
+              and item.get("ots_status") in {"verified", "upgraded"}
+              and item.get("anchor_file") and not item.get("last_error")):
+            deferred += 1
+    return {
+        "native_ots_standalone_pending": pending,
+        "native_ots_weekly_embedded": verified,
+        "native_ots_weekly_readback_failed": readback_failed,
+        "native_ots_deferred_by_policy": deferred,
+        "native_ots_arweave_pending": max(0, pending - verified - deferred - readback_failed),
+    }
+
+
 def build_expected(existing: dict[str, Any]) -> dict[str, Any]:
     status = copy.deepcopy(existing)
 
@@ -324,15 +380,23 @@ def build_expected(existing: dict[str, Any]) -> dict[str, Any]:
 
     rc_backlog_summary = record_chain_backlog.get("summary", {})
     ots_backlog_summary = native_ots_backlog.get("summary", {})
+    weekly_ots = weekly_ots_summary(native_ots_backlog, arweave, tip)
+    ots_current = not any((
+        weekly_ots["native_ots_arweave_pending"], weekly_ots["native_ots_weekly_readback_failed"],
+        *(ots_backlog_summary.get(key, 0) for key in (
+            "waiting_for_upgrade_count", "upgrade_due_count", "upgrade_failed_count",
+            "failed_upload_count", "readback_failed_count", "waiting_for_key_count",
+        )),
+    ))
     status["archive_backlog"] = {
         "record_chain_arweave_pending": rc_backlog_summary.get("pending_upload_count", 0),
         "record_chain_arweave_failed": rc_backlog_summary.get("failed_upload_count", 0) + rc_backlog_summary.get("readback_failed_count", 0),
         "record_chain_arweave_waiting_for_key": rc_backlog_summary.get("waiting_for_key_count", 0),
         "native_ots_upgrade_pending": ots_backlog_summary.get("waiting_for_upgrade_count", 0),
-        "native_ots_arweave_pending": ots_backlog_summary.get("pending_upload_count", 0),
+        **weekly_ots,
         "native_ots_arweave_failed": ots_backlog_summary.get("failed_upload_count", 0) + ots_backlog_summary.get("readback_failed_count", 0),
         "native_ots_waiting_for_key": ots_backlog_summary.get("waiting_for_key_count", 0),
-        "backlog_current": bool(rc_backlog_summary.get("backlog_current", True) and ots_backlog_summary.get("backlog_current", True)),
+        "backlog_current": bool(rc_backlog_summary.get("backlog_current", True) and ots_current),
     }
 
     status.setdefault("legacy_compatibility", {})

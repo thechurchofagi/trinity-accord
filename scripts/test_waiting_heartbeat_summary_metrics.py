@@ -270,6 +270,8 @@ def test_summary_extends_to_expected_date_when_latest_observed_is_stale() -> Non
     require(summary["is_stale"] is True, "summary should mark stale heartbeat data")
     require(summary["expected_heartbeat_pending_append"] is False, "missing expected heartbeat should not be pending append")
     require("2026-06-23" in summary["missing_heartbeat_dates"], "expected missing date should be listed")
+    require(summary["missing_without_attempt_dates"] == ["2026-06-23"], "missing day without an attempt")
+    require(summary["finalized_without_attempt_dates"] == ["2026-06-22"], "missing log must not erase final evidence")
 
 
 def test_current_expected_record_is_alive_while_arweave_capsule_is_pending() -> None:

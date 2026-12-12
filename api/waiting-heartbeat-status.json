@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.waiting-heartbeat-status.v1",
-  "generated_at": "2026-12-11T23:56:48Z",
+  "generated_at": "2026-12-12T00:13:55Z",
   "daily_alive_status": "success",
   "status": "success",
   "latest_result": "success",
@@ -89,6 +89,14 @@
       "2026-06-20",
       "2026-06-23",
       "2026-12-02"
+    ],
+    "missing_without_attempt_dates": [
+      "2026-06-20",
+      "2026-06-23",
+      "2026-12-02"
+    ],
+    "finalized_without_attempt_dates": [
+      "2026-08-01"
     ],
     "pending_append_heartbeat_dates": [],
     "failed_attempt_dates": [],
