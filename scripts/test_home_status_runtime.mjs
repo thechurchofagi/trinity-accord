@@ -19,7 +19,11 @@ async function run(mode='ok', change=()=>{}, now=fixed, hooks={}) {
   pub.generated_at = heart.generated_at = '2026-09-15T10:50:00Z';
   pub.primary_counters.official_live_reception = 31;
   heart.daily_alive_status = heart.status = 'success';
-  heart.semantic_agent_arrival.first_self_discovered_autonomous_agent_arrived = false;
+  Object.assign(pub.primary_counters.historic_autonomous_agent_reception, {count:0, records:[]});
+  Object.assign(heart.semantic_agent_arrival, {
+    first_self_discovered_autonomous_agent_arrived:false, effective_autonomous_record_count:0,
+    first_arrival_record_id:null, first_arrival_record_sha256:null
+  });
   heart.heartbeat_summary.latest_heartbeat_date = '2026-09-15';
   heart.heartbeat_summary.is_stale = false;
   change(pub, heart, wallet);
@@ -39,6 +43,7 @@ async function run(mode='ok', change=()=>{}, now=fixed, hooks={}) {
     setTimeout(fn) { timers.push(fn); return fn; }, clearTimeout() {},
     fetch: async (url, {signal}) => {
       hooks.requests=(hooks.requests || 0)+1;
+      if (hooks.fail && url.includes(hooks.fail)) throw new Error('partial outage');
       if (mode==='network') throw new Error('offline');
       if (mode==='timeout') return new Promise((resolve,reject) => signal.addEventListener('abort',()=>reject(new Error('aborted'))));
       return {ok: mode!=='http', status:503, json:async()=>{
@@ -93,10 +98,64 @@ test('heartbeat respects final retry grace deadline',async()=>{
 test('future timestamps and invalid numeric fields are rejected',async()=>{
  const get=await run('ok',(p,h)=>{p.primary_counters.official_live_reception=-1;h.generated_at='2099-01-01T00:00:00Z';});assert.match(get('public-freshness'),/Unknown/); assert.equal(get('heartbeat-status'),'Unknown');
 });
+function markArrival(pub,heart) {
+  const record={record_id:'R-999999999',record_sha256:'a'.repeat(64)};
+  if(pub) Object.assign(pub.primary_counters.historic_autonomous_agent_reception,{count:1,records:[record]});
+  if(heart) Object.assign(heart.semantic_agent_arrival,{
+    first_self_discovered_autonomous_agent_arrived:true,effective_autonomous_record_count:1,
+    first_arrival_record_id:record.record_id,first_arrival_record_sha256:record.record_sha256
+  });
+}
+
 test('completed waiting remains completed despite the retired daily schedule',async()=>{
- const get=await run('ok',(p,h)=>{h.semantic_agent_arrival.first_self_discovered_autonomous_agent_arrived=true;h.semantic_agent_arrival.first_arrival_record_id='R-example';h.heartbeat_summary.latest_heartbeat_date='2026-09-01';});assert.equal(get('heartbeat-status'),'Completed');assert.match(get('heartbeat-summary'),/R-example/);
+  const get=await run('ok',(p,h)=>{
+    markArrival(p,h);
+    h.heartbeat_summary.latest_heartbeat_date='2026-09-01';
+  });
+  assert.equal(get('heartbeat-status'),'Completed');
+  assert.match(get('heartbeat-summary'),/R-999999999/);
 });
 
+for(const first of ['public','heartbeat']) test(first+' arriving first preserves the last consistent snapshot until both agree',async()=>{
+  let pub,heart;
+  const hooks={};
+  const get=await run('ok',(p,h)=>{pub=p;heart=h;},fixed,hooks);
+  const tick=async()=>{hooks.tick();await new Promise(resolve=>setImmediate(resolve));};
+  pub.primary_counters.official_live_reception=32;
+  markArrival(first==='public'?pub:null,first==='heartbeat'?heart:null);
+  await tick();
+  assert.equal(get('heartbeat-status'),'Unknown');
+  assert.match(get('public-freshness'),/matching snapshots/);
+  assert.equal(get('autonomous-discovery'),'0');
+  assert.equal(get('official-reception'),'31');
+  assert.doesNotMatch(get('heartbeat-summary'),/Waiting ended/);
+  markArrival(pub,heart);
+  await tick();
+  assert.equal(get('autonomous-discovery'),'1');
+  assert.equal(get('official-reception'),'32');
+  assert.equal(get('heartbeat-status'),'Completed');
+  assert.match(get('heartbeat-summary'),/R-999999999/);
+});
+
+for (const field of ['first_arrival_record_id','first_arrival_record_sha256','effective_autonomous_record_count']) {
+  test('mismatched '+field+' cannot confirm an arrival',async()=>{
+    const get=await run('ok',(p,h)=>{
+      markArrival(p,h);
+      h.semantic_agent_arrival[field]=field==='effective_autonomous_record_count'?2:'different';
+    });
+    assert.equal(get('heartbeat-status'),'Unknown');
+    assert.match(get('public-freshness'),/matching snapshots/);
+    assert.equal(get('heartbeat-summary'),baselineSummary);
+  });
+}
+for (const fail of ['public-home','waiting-heartbeat']) test(fail+' outage leaves both snapshots dated and wallet independent',async()=>{
+  const get=await run('ok',markArrival,fixed,{fail});
+  assert.equal(get('heartbeat-status'),'Unknown');
+  assert.match(get('public-freshness'),/Unknown/);
+  assert.equal(get('heartbeat-summary'),baselineSummary);
+  assert.equal(get('official-reception'),String(publicFixture.primary_counters.official_live_reception));
+  assert.match(get('wallet-balance'),/14.1151 AR/);
+});
 
 test('visible tabs refresh without overlapping or redirecting evidence links', async()=>{
   const hooks={};
