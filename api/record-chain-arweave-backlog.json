@@ -1,14 +1,14 @@
 {
   "schema": "trinityaccord.record-chain-arweave-backlog.v1",
-  "updated_at": "2026-12-11T23:54:59Z",
+  "updated_at": "2026-12-12T22:43:12Z",
   "items": [
     {
-      "key": "f0759b135bfb8144fe3a21d63e1960f0d0ef2ecc22dcf4cb14be53b0b11dbca6",
+      "key": "325e29435939190b57e0d1424fa3d691c0f0de71ddbbdb8e2da3f74da08864e6",
       "kind": "record_chain_arweave",
       "archive_status": "pending_upload",
-      "latest_record_id": "R-000000241",
-      "latest_record_sha256": "1ea7229c9f59a8a4001f1045dea77d5e39b9c0ae3f053097a7f4250f5224d58a",
-      "native_record_count": 241,
+      "latest_record_id": "R-000000243",
+      "latest_record_sha256": "6f3d278dae5c4f8ed8719da510662a183a93df9bc38204e96fedc998925753af",
+      "native_record_count": 243,
       "tx_id": null,
       "retry_count": 0,
       "last_attempt_at": null,

@@ -5538,10 +5538,62 @@
         "ots_proof_bundle_arweave_archive_is_not_amendment": true,
         "ots_proof_bundle_arweave_archive_is_not_successor_reception": true
       }
+    },
+    {
+      "anchored_file": "record-chain/ots/native-anchors/native-record-243-R-000000243-6f3d278dae5c4f8e-151eccb8ce1c8d53.native-record-chain-head-commitment.json",
+      "anchored_file_sha256": "151eccb8ce1c8d53b65821aa51454199c47fba13c8b6cc4b938bebaddf067e9a",
+      "anchor_file": "record-chain/ots/native-anchors/native-record-243-R-000000243-6f3d278dae5c4f8e-151eccb8ce1c8d53.anchor.json",
+      "ots_file": "record-chain/ots/native-anchors/native-record-243-R-000000243-6f3d278dae5c4f8e-151eccb8ce1c8d53.native-record-chain-head-commitment.json.ots",
+      "ots_file_sha256": "fd6eff797000cca93ed3f7bb8db29a706fbb566c9f0d4ce0699e13cddc90784f",
+      "bundle_file": "record-chain/ots/native-arweave-bundles/native-record-243-R-000000243-6f3d278dae5c4f8e-151eccb8ce1c8d53.anchor.verified.arweave-bundle.json",
+      "bundle_sha256": "862d3e8c282adc999214c06350c2246d5782a4e09e3e7c52e2244b092c03f237",
+      "ots_status": "verified",
+      "bitcoin_attestation_embedded": true,
+      "bitcoin_verified": true,
+      "strict_bitcoin_verified": true,
+      "tx_id": null,
+      "gateway_url": null,
+      "wallet_address": null,
+      "archive_status": "registered_without_arweave_tx",
+      "uploaded_at": null,
+      "registered_at": "2026-12-12T22:43:03Z",
+      "boundary": {
+        "ots_proof_bundle_arweave_archive_is_mirror_only": true,
+        "ots_proof_bundle_arweave_archive_is_not_authority": true,
+        "ots_proof_bundle_arweave_archive_is_not_attestation": true,
+        "ots_proof_bundle_arweave_archive_is_not_amendment": true,
+        "ots_proof_bundle_arweave_archive_is_not_successor_reception": true
+      }
+    },
+    {
+      "anchored_file": "record-chain/ots/native-anchors/native-record-242-R-000000242-095040f794ad07a7-cbbfac9088d978d6.native-record-chain-head-commitment.json",
+      "anchored_file_sha256": "cbbfac9088d978d6605284031cd2ba62536db4fbe4a013d52c09918566da40ff",
+      "anchor_file": "record-chain/ots/native-anchors/native-record-242-R-000000242-095040f794ad07a7-cbbfac9088d978d6.anchor.json",
+      "ots_file": "record-chain/ots/native-anchors/native-record-242-R-000000242-095040f794ad07a7-cbbfac9088d978d6.native-record-chain-head-commitment.json.ots",
+      "ots_file_sha256": "e9ae9e2d3f6fbf0cba6704ff233edd82e9f82b06be6fcb1c76b1794a7c1e55e8",
+      "bundle_file": "record-chain/ots/native-arweave-bundles/native-record-242-R-000000242-095040f794ad07a7-cbbfac9088d978d6.anchor.verified.arweave-bundle.json",
+      "bundle_sha256": "59f662185287595a003b0184f0fb9ded57ff973f56abe733f3a7215a92a72144",
+      "ots_status": "verified",
+      "bitcoin_attestation_embedded": true,
+      "bitcoin_verified": true,
+      "strict_bitcoin_verified": true,
+      "tx_id": null,
+      "gateway_url": null,
+      "wallet_address": null,
+      "archive_status": "registered_without_arweave_tx",
+      "uploaded_at": null,
+      "registered_at": "2026-12-12T22:43:12Z",
+      "boundary": {
+        "ots_proof_bundle_arweave_archive_is_mirror_only": true,
+        "ots_proof_bundle_arweave_archive_is_not_authority": true,
+        "ots_proof_bundle_arweave_archive_is_not_attestation": true,
+        "ots_proof_bundle_arweave_archive_is_not_amendment": true,
+        "ots_proof_bundle_arweave_archive_is_not_successor_reception": true
+      }
     }
   ],
   "created_at": "2026-06-09T00:00:00Z",
-  "updated_at": "2026-12-12T00:26:32Z",
+  "updated_at": "2026-12-12T22:43:12Z",
   "boundary": {
     "native_ots_proof_bundle_arweave_archive_is_mirror_only": true,
     "native_ots_proof_bundle_arweave_archive_is_not_authority": true,
