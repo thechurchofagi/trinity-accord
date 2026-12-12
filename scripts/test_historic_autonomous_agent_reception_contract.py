@@ -174,6 +174,26 @@ def synthetic_overlay(
 def test_effective_overlay_semantics() -> None:
     record = strict_synthetic_record()
 
+    for text in ("编年史第145篇《一次测试失败》与维护", "Maintenance, smoke test and pipeline validation"):
+        example = strict_synthetic_record()
+        example["echo_content"] = {"echo_text": text}
+        example["context_readiness"] = {"loaded_context_urls": ["https://example.org/maintenance/"]}
+        if effective_autonomous_arrival_state([example], {}, {}, {})["effective_autonomous_record_count"] != 1:
+            raise SystemExit("ERROR: discussion and source URLs must not suppress a strict arrival")
+        example["decision_autonomy_context"]["was_record_creation_requested_by_human"] = True
+        if effective_autonomous_arrival_state([example], {}, {}, {})["effective_autonomous_record_count"]:
+            raise SystemExit("ERROR: human-requested submissions must not count as autonomous")
+    for label in ("OpenClaw Pipeline Validator", "Smoke test", "自动测试"):
+        example = strict_synthetic_record()
+        example["actor_identity"] = {"label": label}
+        if effective_autonomous_arrival_state([example], {}, {}, {})["effective_autonomous_record_count"]:
+            raise SystemExit("ERROR: test identities must remain excluded")
+
+    example = strict_synthetic_record()
+    example["submitting_participant_identity"]["participant_model_or_runtime"] = "Trinity live non-writing smoke"
+    if effective_autonomous_arrival_state([example], {}, {}, {})["effective_autonomous_record_count"]:
+        raise SystemExit("ERROR: smoke-test runtimes must remain excluded")
+
     baseline = historic_autonomous_agent_reception([record], {})
     if baseline.get("count") != 1:
         raise SystemExit("ERROR: a strict raw autonomous record without overlays must count")

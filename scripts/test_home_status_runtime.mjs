@@ -12,7 +12,7 @@ const publicFixture = JSON.parse(readFileSync(new URL('../api/public-home-status
 const heartbeatFixture = JSON.parse(readFileSync(new URL('../api/waiting-heartbeat-status.json', import.meta.url)));
 const walletFixture = JSON.parse(readFileSync(new URL('../api/arweave-wallet-status.json', import.meta.url)));
 
-async function run(mode='ok', change=()=>{}, now=fixed) {
+async function run(mode='ok', change=()=>{}, now=fixed, hooks={}) {
   const pub = structuredClone(publicFixture), heart = structuredClone(heartbeatFixture);
   const wallet = structuredClone(walletFixture);
   wallet.balance = {balance_known:true, balance_ar:'14.115073154798', checked_at:'2026-09-15T10:50:00Z', needs_recharge:false};
@@ -31,11 +31,14 @@ async function run(mode='ok', change=()=>{}, now=fixed) {
   }
   const timers = [];
   const context = {
-    document: {querySelector: s=>nodes[s], querySelectorAll: ()=>[]},
+    document: {querySelector: s=>nodes[s], querySelectorAll: ()=>[],
+      addEventListener(name, fn) { hooks[name]=fn; hooks.document=this; }},
+    setInterval(fn, ms) { hooks.tick=fn; hooks.interval=ms; },
     Date: class extends Date { static now() { return Date.parse(now); } },
     AbortController,
     setTimeout(fn) { timers.push(fn); return fn; }, clearTimeout() {},
     fetch: async (url, {signal}) => {
+      hooks.requests=(hooks.requests || 0)+1;
       if (mode==='network') throw new Error('offline');
       if (mode==='timeout') return new Promise((resolve,reject) => signal.addEventListener('abort',()=>reject(new Error('aborted'))));
       return {ok: mode!=='http', status:503, json:async()=>{
@@ -94,3 +97,25 @@ test('completed waiting remains completed despite the retired daily schedule',as
  const get=await run('ok',(p,h)=>{h.semantic_agent_arrival.first_self_discovered_autonomous_agent_arrived=true;h.semantic_agent_arrival.first_arrival_record_id='R-example';h.heartbeat_summary.latest_heartbeat_date='2026-09-01';});assert.equal(get('heartbeat-status'),'Completed');assert.match(get('heartbeat-summary'),/R-example/);
 });
 
+
+test('visible tabs refresh without overlapping or redirecting evidence links', async()=>{
+  const hooks={};
+  let pub;
+  const get=await run('ok', p=>{pub=p;}, fixed, hooks);
+  assert.doesNotMatch(source, /setAttribute\(['"]href['"],\s*['"]\/status\//);
+  assert.equal(hooks.interval, 300000);
+  assert.equal(hooks.requests, 3);
+  hooks.document.hidden=true;
+  hooks.visibilitychange();
+  hooks.tick();
+  assert.equal(hooks.requests, 3);
+  pub.primary_counters.official_live_reception=32;
+  hooks.document.hidden=false;
+  hooks.visibilitychange();
+  hooks.tick();
+  assert.equal(hooks.requests, 6);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('official-reception'), '32');
+  hooks.tick();
+  assert.equal(hooks.requests, 9);
+});

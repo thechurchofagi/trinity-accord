@@ -567,6 +567,7 @@ def compute_status() -> dict[str, Any]:
     patcher_idx = patcher_visibility_index(patcher_config)
     raw_status_for_patcher = {
         "current_record_chain_status": current_status,
+        "pipeline_status": record_chain_status.get("pipeline_status", {}),
         "technical_health": {"archive_backlog": current_status.get("anchoring", {}).get("archive_backlog", {})},
     }
     enriched_primary = patcher_primary_counters(
@@ -596,6 +597,7 @@ def compute_status() -> dict[str, Any]:
         "generated_from": generated_from,
         "source_digest": source_digest(),
         "current_record_chain_status": current_status,
+        "pipeline_status": record_chain_status.get("pipeline_status", {}),
         "current_record_chain_autonomy_signal": autonomy_signal,
         "legacy_archive_snapshot": legacy_snapshot,
         "external_witness_records": external_witness_status,

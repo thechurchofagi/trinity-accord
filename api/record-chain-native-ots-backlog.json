@@ -2181,7 +2181,7 @@
     "native_anchor_upgraded_count": 106,
     "native_anchor_verified_count": 103,
     "native_anchor_upgraded_or_verified_count": 209,
-    "upgrade_completed_prefix_record_index": 106,
+    "upgrade_completed_prefix_record_index": 241,
     "arweave_archive_completed_prefix_record_index": 106
   },
   "boundary": {

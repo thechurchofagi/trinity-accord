@@ -335,6 +335,8 @@ def compute_heartbeat_summary(
             "missing_heartbeat_dates": [],
             "pending_append_heartbeat_dates": [],
             "failed_attempt_dates": [],
+            "missing_without_attempt_dates": [],
+            "finalized_without_attempt_dates": [],
             "success_definition": {
                 "requires_final_record": True,
                 "requires_key_continuity": True,
@@ -425,6 +427,10 @@ def compute_heartbeat_summary(
         "heartbeat_lag_days": lag_days,
         "is_stale": is_stale,
         "missing_heartbeat_dates": missing_heartbeat_dates,
+        "missing_without_attempt_dates": [
+            d for d in missing_heartbeat_dates if date.fromisoformat(d) not in attempt_dates
+        ],
+        "finalized_without_attempt_dates": sorted(d.isoformat() for d in set(records_by_date) - attempt_dates),
         "pending_append_heartbeat_dates": pending_append_heartbeat_dates,
         "failed_attempt_dates": sorted(d.isoformat() for d in failed_attempt_dates),
         "latest_ots_head_covers_current_chain": bool(ots_covers_latest),
