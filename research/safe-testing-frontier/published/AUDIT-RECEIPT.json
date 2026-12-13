@@ -1,0 +1,17 @@
+{
+  "report_number": "TA-TR-2026-29",
+  "title": "Sharp limits of safe sequential testing under adaptive responses",
+  "version": "1.0",
+  "review_date": "2026-12-13",
+  "method": "Internal proof review and targeted literature comparison. Three regression scripts with reference outputs checked on Python 3.12 and SciPy 1.17.0.",
+  "state": "SOURCE_CHECKS_PASS",
+  "sha256": {
+    "check_margin.py": "c0cbce7c85f11d1df7111f3f2e5a31783801c399d2cb73a17fde323f6e039e47",
+    "check_menus.py": "97256c5582cc0863ecb7058f1d1ea5dfd0737b39fe6d150190507438f8b6f87d",
+    "check_schedule.py": "d313022026b5665e250790454acfaa80719942e1218884dd0c9ad6be928f855d",
+    "margin-results.txt": "49825a5854d9fa0f001f158c7a9dcc5dcbd5a0e97034041e2d642dea93e1572e",
+    "menu-results.txt": "f2d9fbc3149ef443cc2221626cb05f40ac1407c8088e305f980bdf09c8196524",
+    "schedule-results.txt": "a2a7c6ad0a3c611e91c84c524e061db125a3e609b815623ccacc70d7a9d45e0c",
+    "source.tex": "b3bd3dd7405178c205bca8378ee3bb1694c587639f5d7e47139d4d103d5ed6be"
+  }
+}
