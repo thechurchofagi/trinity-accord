@@ -95,6 +95,13 @@ def updated_index(before: str, rec: dict) -> str:
         series_matches = sum(f"{word} distinct research papers (TA-TR-2026-01 through TA-TR-2026-{number:02d})" in before
                              for number, word in current_counts)
         series_matches += "twenty-one distinct first-party research papers (TA-TR-2026-01 through TA-TR-2026-20, and TA-TR-2026-22)" in before
+        if " distinct published first-party research papers" in before:
+            catalog = json.loads((Path(__file__).resolve().parents[2] / "api/research-catalog.v1.json").read_text())
+            total = catalog["distinct_research_works"]
+            require(total == len(catalog["works"]) and total >= 22, "Invalid research catalog count")
+            require(before.count(f"**{total} distinct published first-party research papers**") == 1,
+                    "Index and catalog disagree")
+            series_matches += 1
         require(series_matches == 1, "Series count differs")
         return before
     updated = replace_once(before, '  - id: "citation-boundary"',

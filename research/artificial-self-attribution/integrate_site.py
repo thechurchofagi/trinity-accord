@@ -88,6 +88,13 @@ def current_series_word(text: str) -> str:
                if f"{word} distinct research papers (TA-TR-2026-01 through TA-TR-2026-{number:02d})" in text]
     if "twenty-one distinct first-party research papers (TA-TR-2026-01 through TA-TR-2026-20, and TA-TR-2026-22)" in text:
         matches.append("twenty-one")
+    if " distinct published first-party research papers" in text:
+        catalog = json.loads((Path(__file__).resolve().parents[2] / "api/research-catalog.v1.json").read_text())
+        total = catalog["distinct_research_works"]
+        require(total == len(catalog["works"]) and total >= 22, "Invalid research catalog count")
+        require(text.count(f"**{total} distinct published first-party research papers**") == 1,
+                "Index and catalog disagree")
+        matches.append(str(total))
     require(len(matches) == 1, "Series count differs")
     return matches[0]
 

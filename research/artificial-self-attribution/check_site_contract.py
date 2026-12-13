@@ -72,6 +72,7 @@ def main():
     require("for the original six papers" in index, "Dated six-paper guide lost")
     series_word = current_series_word(index)
     require(f"are not {series_word} independent corroborations" in index
+            or (series_word.isdigit() and "All share a first-party, substantially AI-assisted research context and are not independent corroborations." in index)
             or f"All {series_word} share a first-party, substantially AI-assisted research context and are not independent corroborations." in index,
             "Series evidence boundary lost")
     tree = ET.parse(ROOT.parents[1] / "sitemap.xml")

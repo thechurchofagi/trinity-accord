@@ -85,7 +85,11 @@ def main() -> None:
     index = (ROOT.parents[1] / "research/index.md").read_text(encoding="utf-8")
     require(index.count('  - id: "learning-from-an-ai-claimant"') == 1, "Duplicate or missing TOC entry")
     require("for the original six papers" in index, "Dated six-paper guide lost")
-    require("are not nine independent corroborations" in index, "Series evidence boundary lost")
+    if " distinct published first-party research papers" in index:
+        require("All share a first-party, substantially AI-assisted research context and are not independent corroborations." in index,
+                "Series evidence boundary lost")
+    else:
+        require("are not nine independent corroborations" in index, "Series evidence boundary lost")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     tree = ET.parse(ROOT.parents[1] / "sitemap.xml")
     urls = [e.text for e in tree.findall("s:url/s:loc", ns)]
