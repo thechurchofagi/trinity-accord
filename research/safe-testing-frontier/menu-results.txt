@@ -1,0 +1,5 @@
+n=4  X-trees=8  V=16.07377626  W=12.15854588  ratio=1.32201469
+n=5  X-trees=80  V=16.07377626  W=12.15854588  ratio=1.32201469
+n=6  X-trees=5760  V=19.98900663  W=12.15854588  ratio=1.64402938
+Finite risk-floor games passed: 28
+PASS

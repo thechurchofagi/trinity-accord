@@ -1,0 +1,9 @@
+exhaustive families 32412
+gate checks 28074
+large first 1671
+permutations 63393
+scalar decompositions 100450
+seeded families 4000
+shuffle all 34741
+target checks 17187
+PASS

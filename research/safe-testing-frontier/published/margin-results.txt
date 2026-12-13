@@ -1,0 +1,3 @@
+Intersection LPs and near-threshold alternatives passed: 500 channels
+Exact nominal families: 18 uncovered subsets: 2889
+PASS

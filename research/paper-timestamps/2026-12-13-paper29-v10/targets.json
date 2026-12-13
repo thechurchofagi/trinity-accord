@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-13-paper29-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-29",
+      "record_id": 25148176,
+      "doi": "10.5281/zenodo.25148176",
+      "version": "1.0",
+      "title": "Sharp limits of safe sequential testing under adaptive responses",
+      "receipt_path": "research/safe-testing-frontier/publication-record.json",
+      "pdfs": [
+        {
+          "name": "safe-testing-frontier-v1.0.pdf",
+          "bytes": 147373,
+          "sha256": "d609fba5f7bb97ff1665426e23631ac7298cd43322a85704ebb2486b7fc59dc4",
+          "role": "Complete English mathematical preprint"
+        }
+      ]
+    }
+  ]
+}

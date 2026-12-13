@@ -1,0 +1,22 @@
+{
+  "report_number": "TA-TR-2026-29",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25148176",
+  "record_id": 25148176,
+  "expected_manifest_sha256": "92bdd3c4f40bb0124aabc4b8dd0debd6a41972d9fd7e8dcd7227b562f2dd7dd1",
+  "state": "EXACT_DOI_BOUND_PACKAGE_REVIEW_PASS",
+  "checked_at": "2026-12-13",
+  "policy": "PUB-AUTHOR-IDENTITY-20261013 v1.0.0",
+  "title": "Sharp limits of safe sequential testing under adaptive responses",
+  "author": "Hongju Liu",
+  "affiliation": "Independent researcher, Shenzhen, China",
+  "author_contact": "liuhongju3@163.com",
+  "pdf_visual_review_pass": true,
+  "pages": 22,
+  "review_type": "AI-assisted internal review of rendered pages, first-page extraction, citations and checksums",
+  "external_peer_review": false,
+  "orcid": "PENDING_VERIFICATION",
+  "openalex_target": "https://openalex.org/A5150552024",
+  "pdf_sha256": "d609fba5f7bb97ff1665426e23631ac7298cd43322a85704ebb2486b7fc59dc4",
+  "source_sha256": "45829778064adeb812bba39d5a9cada675ff4c7b48ceff4be3dcb62192d3730f"
+}

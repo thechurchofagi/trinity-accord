@@ -1,0 +1,23 @@
+{
+  "batch": "2026-12-13-paper29-v10",
+  "files": [
+    {
+      "bitcoin_heights": [],
+      "bytes": 147373,
+      "doi": "10.5281/zenodo.25148176",
+      "name": "safe-testing-frontier-v1.0.pdf",
+      "pending_calendar_attestations": 4,
+      "proof": "research/paper-timestamps/2026-12-13-paper29-v10/proofs/TA-TR-2026-29/safe-testing-frontier-v1.0.pdf.ots",
+      "proof_sha256": "85ee1cbc279c9f579823accfdbf081b58cb4623fae998794011805b74da9565f",
+      "report": "TA-TR-2026-29",
+      "role": "Complete English mathematical preprint",
+      "sha256": "d609fba5f7bb97ff1665426e23631ac7298cd43322a85704ebb2486b7fc59dc4",
+      "state": "PENDING_BITCOIN"
+    }
+  ],
+  "paper_count": 1,
+  "pdf_count": 1,
+  "schema": "trinityaccord.paper-ots-status.v1",
+  "state": "WAITING",
+  "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
+}
