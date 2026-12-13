@@ -1,0 +1,75 @@
+{
+  "title": "A constant-density lower bound for runs of prefix-separable cube orders",
+  "version": "1.0",
+  "report_number": "TA-TR-2026-27",
+  "doi": "10.5281/zenodo.25142319",
+  "record_id": 25142319,
+  "file_count": 13,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 783,
+      "sha256": "30d025ab3c776fe943e96bb1f62e9e361bca7f4d24583ae9fe58d0cda192be02"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1282,
+      "sha256": "b3286fa8b0a74d72c8b534c049c9ced841782faa5efb3b1499fb3f6e5fc466a8"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 1347,
+      "sha256": "22bb25c6b0c96c8d19599b2ffe6e3a666941ad005948558b980a1d8a163f2868"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1020,
+      "sha256": "2eeb14cd53c64e223ec9710116bdba4eb50894e5ff8d501a99357db0afd82f08"
+    },
+    {
+      "name": "audit-results.txt",
+      "bytes": 180,
+      "sha256": "e41dbcd6042a8260e4bd5b8731323836c76e82825ae61d917f1422c533838655"
+    },
+    {
+      "name": "audit.py",
+      "bytes": 5890,
+      "sha256": "cc2a4b01b035a39ac146a1529af1887a43acec9b6a5fc1e717c70cd518e237f8"
+    },
+    {
+      "name": "check_product.py",
+      "bytes": 4168,
+      "sha256": "8d3bbfd4872d2f423b89cb6265840afe7586de884edb5793c8a13858c1cd0957"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 423,
+      "sha256": "35b32b7b0de295a1b772c559e5ac80f3f8d02610095fb413403a1c4b6da0ea7b"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 525,
+      "sha256": "80c9048f7e73ef653eaac137352a82557c688cf5ff3322c4c27a14b656adeb06"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 295,
+      "sha256": "e757962812364307c1480a8a5894c3df16a87ce1166598c63d85507ad21603c9"
+    },
+    {
+      "name": "product-results.txt",
+      "bytes": 275,
+      "sha256": "8da23301fb9a80632ef4f8e510f7c43e0ee3d3d6aa8cfe7ba7608624b96dd693"
+    },
+    {
+      "name": "rlc-constant-density-v1.0.pdf",
+      "bytes": 76076,
+      "sha256": "6bd39cad99ade22b474540c0d9474844a2948d0c2334c0e05977bb7991fd6322"
+    },
+    {
+      "name": "rlc-constant-density-v1.0.tex",
+      "bytes": 15590,
+      "sha256": "de8dccd85fff7892b95264f4d3fd219b46e782f136db6ab654a3e7eeb7e85973"
+    }
+  ]
+}

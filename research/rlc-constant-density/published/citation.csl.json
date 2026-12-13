@@ -1,0 +1,26 @@
+{
+  "type": "report",
+  "id": "TA-TR-2026-27",
+  "author": [
+    {
+      "family": "Liu",
+      "given": "Hongju"
+    }
+  ],
+  "title": "A constant-density lower bound for runs of prefix-separable cube orders",
+  "publisher": "Zenodo",
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        12,
+        13
+      ]
+    ]
+  },
+  "number": "TA-TR-2026-27",
+  "version": "1.0",
+  "DOI": "10.5281/zenodo.25142319",
+  "URL": "https://doi.org/10.5281/zenodo.25142319",
+  "note": "Independent researcher, Shenzhen, China"
+}

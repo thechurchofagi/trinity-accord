@@ -1,7 +1,7 @@
 {
   "schema": "trinityaccord.research-boundary.v1",
-  "version": "1.5",
-  "updated_at": "2026-11-12",
+  "version": "1.6",
+  "updated_at": "2026-12-13",
   "status": "active_non_amending_relation_map",
   "canonical_authority": "three Bitcoin Originals only",
   "human_readable": "/research/research-boundary/",
@@ -703,6 +703,24 @@
       ],
       "classification_reason": "The primary contribution is a transferable framework, model or method; this first-party work is not an artifact-centered Accord study.",
       "evidence_limit": "Studies local persistence, overlap and relational completion under an explicit UCT structural-identity assumption. Exact finite constructions distinguish collective memory from local observations without demonstrating subjective unity or biological or artificial consciousness."
+    },
+    {
+      "report": "TA-TR-2026-27",
+      "layer": "L4",
+      "relation": "adjacent_research",
+      "independent_corroboration": false,
+      "canonical": false,
+      "amends_canon": false,
+      "authoritative_interpretation": false,
+      "topic": "Constant-density lower bound for runs of prefix-separable cube orders",
+      "index_entry": "/research/#rlc-constant-density",
+      "method_types": [
+        "analytic_mathematical_proof",
+        "explicit_construction",
+        "finite_implementation_checks"
+      ],
+      "classification_reason": "This mathematical preprint studies geometric orders and linear sweeps on the Boolean cube.",
+      "evidence_limit": "The lower bound holds for generic linear sweeps. Optimality and convergence are open. Internal checks do not establish peer review or priority."
     }
   ],
   "independent_external_scholarship": [],
@@ -759,8 +777,12 @@
     "catalog_refresh_20261112": {
       "scope": "Added the two distinct English preprints UCT-GD-2026-01 and UCT-RC-2026-01, published 2026-10-13; 37 cataloged works. New relation descriptions are editorial, not independent validation. Earlier dated audit scopes remain unchanged.",
       "catalog": "/api/research-catalog.v1.json"
+    },
+    "catalog_refresh_20261213": {
+      "scope": "Added TA-TR-2026-27 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
+      "catalog": "/api/research-catalog.v1.json"
     }
   },
   "catalog": "/api/research-catalog.v1.json",
-  "distinct_research_works": 37
+  "distinct_research_works": 38
 }

@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-13-paper27-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-27",
+      "record_id": 25142319,
+      "doi": "10.5281/zenodo.25142319",
+      "version": "1.0",
+      "title": "A constant-density lower bound for runs of prefix-separable cube orders",
+      "receipt_path": "research/rlc-constant-density/publication-record.json",
+      "pdfs": [
+        {
+          "name": "rlc-constant-density-v1.0.pdf",
+          "bytes": 76076,
+          "sha256": "6bd39cad99ade22b474540c0d9474844a2948d0c2334c0e05977bb7991fd6322",
+          "role": "Complete English mathematical preprint"
+        }
+      ]
+    }
+  ]
+}

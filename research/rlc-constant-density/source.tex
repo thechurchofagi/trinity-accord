@@ -1,0 +1,170 @@
+% Compile twice with XeLaTeX or pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=teal,pdfauthor={Hongju Liu},pdftitle={A constant-density lower bound for runs of prefix-separable cube orders}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}\raggedbottom
+\fancyhead[L]{\sffamily\small\color{teal}Combinatorics\quad /\quad Orders on the Boolean cube}
+\fancyhead[R]{\sffamily\small\color{teal}13 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}TA-TR-2026-27 v1.0\quad /\quad Unrefereed}
+\fancyfoot[R]{\sffamily\small\thepage\ /\ 5}
+\newcommand{\head}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+{\sffamily\bfseries\LARGE A constant-density lower bound for runs of\\prefix-separable cube orders\par}
+{\sffamily\small
+\textbf{Hongju Liu}\\
+Independent researcher, Shenzhen, China\\
+Author contact: liuhongju3@163.com\\
+TA-TR-2026-27 v1.0\quad $\cdot$\quad Mathematical preprint\quad $\cdot$\quad 13 December 2026\\
+\textbf{DOI:} \href{https://doi.org/DOIBIND}{DOIBIND}\par}
+\textbf{Abstract.} We construct a prefix-separable order of the Boolean cube for which every generic linear sweep produces at least $2^n/28$ monotone runs. This answers the constant-density question of Liu [1, Section 12]. The proof restricts a sweep to eight rows, then bounds the fraction of exceptional triples by counting the first level at which two recursively assigned labels coincide.
+\textbf{Keywords.} Boolean cube, pseudo-sweep, alternating runs, universal hashing.
+\head{1\quad Statement and background}
+Use the definitions in Liu [1, Section 2]. Let $Q_n=\{0,1\}^n$. A rank $\rho:Q_n\to\{0,\dots,2^n-1\}$ is a bijection. It is prefix-separable if each nonempty proper initial segment is strictly separated from its complement by an affine hyperplane that may depend on the segment. For $w\in\mathbb R^n$ with distinct scores $w\cdot x$, let $\pi_w$ list the vertices by increasing score. Weights of either sign are allowed. Prefix separability is the pseudo-sweep condition of Padrol and Philippe [2].
+
+For a sequence $p$ of $m\ge2$ distinct reals define
+\[
+ R(p)=1+\#\{1<i<m:(p_i-p_{i-1})(p_{i+1}-p_i)<0\}.
+\]
+The counted indices are called turns. Write $M_n=\max_\rho\min_w R(\rho\circ\pi_w)$ with the restrictions above.
+
+Liu [1, Theorem 2.1] proved an unrestricted $\Omega(2^n/n^2)$ lower bound by the probabilistic method. Section 12 of [1] asks whether the loss can be removed and whether a deterministic construction suffices. We keep the signed tree of [1, Section 3], with coordinates numbered here from most to least significant, and prescribe its signs recursively.
+
+\textbf{Theorem 1.} For each $n\ge1$ there is an explicit prefix-separable $\rho$ for which
+\[
+                 R(\rho\circ\pi_w)\ge \frac{147}{4096}\,2^n > \frac{2^n}{28}
+\]
+for every generic $w$. In particular $M_n=\Theta(2^n)$, since $R\le 2^n-1$.
+
+\textbf{Subsequence observation.} Passing to a subsequence of length at least two cannot increase $R$. Each successive difference in the subsequence is the sum of a nonempty interval of successive differences in the full sequence. Select one summand of the same sign from each interval. These intervals are disjoint and ordered, and taking a subsequence of signs cannot increase its number of constant-sign blocks.
+
+\head{2\quad Why eight rows suffice}
+Assume $n\ge4$ and write $x=(u,y)$ with $u\in\F^3$. For each fixed $u$, the sweep restricted to that row gives the same order of the $m=2^{n-3}$ suffixes $y$, since the prefix adds only a constant to the score. Each row is a subsequence of the full sweep. We will ensure that all but at most $m/2$ of the internal centers in that common suffix order give a turn in at least four rows. This gives at least $1+(m-2-m/2)/2=m/4$ runs on average, hence a first bound of $2^n/32$. Section 7 improves the count without changing the rank.
+\newpage
+\head{3\quad A system of labels}
+Divide the suffix into consecutive blocks $B_t$ of respective lengths $d_t=t+2$, starting at $t=0$. The last block may be shorter. At layer $t$ use the disjoint union
+\[
+ \A_t=\{0,\dots,d_t-1\}\sqcup\{\widehat b:b\in\F^{d_t}\}.
+\]
+The first part is reserved for positions in $B_t$. For each full block with a later block we need a map $H_t:\A_{t+1}\times\F^{d_t}\to\{\widehat b:b\in\F^{d_t}\}$ satisfying
+\begin{equation}
+ \#\{v:H_t(a,v)=H_t(a',v)\}\le 1\qquad (a\ne a').\tag{1}
+\end{equation}
+
+For fixed $a\ne a'$, the fraction of block words producing a collision is at most the reciprocal of the output alphabet size, the universal hashing condition [3]. Here $v$ is part of the input vertex. Section 6 explains why one may count these words even when the compared coordinates depend on the sweep.
+
+Put $d=d_t$, $q=2^d$. On $\F^d$, use the three maps $0,I,T$ where
+\[
+ T(v_1,\ldots,v_d)=(v_d,v_1+v_d,v_2,\ldots,v_{d-1}).
+\]
+For $d=2$ the list ends after the second entry. The kernel of $T$ is zero. If $Tv=v$, then $v_1=v_d$, hence $v_2=0$ and all subsequent entries vanish, forcing $v_1=0$ as well. Thus any two distinct maps among $0,I,T$ have invertible difference.
+
+Since $|\A_{t+1}|=d+1+2q\le3q$, inject its elements into the pairs $(S_a,b_a)\in\{0,I,T\}\times\F^d$. For definiteness use the displayed orders of the two parts and of the three maps, and binary order within each vector space. Pair the two lists from the start. Define $H_t(a,v)=\widehat{S_av+b_a}$. Two different pairs with equal linear part never agree. Otherwise equality has exactly one solution in $v$, proving (1).
+
+\head{4\quad The rank}
+For a coordinate $j>3$ in block $B_h$, let $a_h(j,y)$ be its zero-based index in that block. Recursively set
+\begin{equation}
+ a_t(j,y)=H_t(a_{t+1}(j,y),y_{B_t})\quad(t=h-1,\dots,0).\tag{2}
+\end{equation}
+Only the blocks $B_t,\ldots,B_{h-1}$ enter $a_t(j,y)$. In particular no incomplete block is used as a map input. Encode the six labels of $\A_0$ by distinct vectors $c(a)$ in $\F^3$, using $000$ through $101$ in order. Put $f_j(x)=1$ for $j\le3$, and otherwise put
+\[
+ f_j(x)=(-1)^{\langle c(a_0(j,y)),u\rangle}
+\]
+with the inner product over $\F$. Form $\rho(x)$ as a binary integer from left to right, keeping $x_j$ when $f_j(x)=1$ and flipping it otherwise. Each $f_j$ uses only the input bits before $j$, so decoding from the left proves bijectivity.
+
+This is a signed-tree order in the sense of [4]. If $x,z$ first differ at $j$, their rank difference has sign $f_j(z)\sgn(x_j-z_j)$. As in [1, Lemma 3.1], for the first excluded vertex $z$ of any proper nonempty prefix use
+\[
+ F_z(x)=\sum_{j=1}^n2^{n-j}f_j(z)(x_j-z_j).
+\]
+The first nonzero term dominates all later terms combined. Hence $F_z$ is at most $-1$ on the prefix and at least zero elsewhere. The threshold $-1/2$ gives strict separation.
+\newpage
+\head{5\quad Turns in the common suffix order}
+Fix any generic $w$. For an internal suffix $y$ with neighbors $y^-,y^+$ in the common row order, let $j,k$ be the first differing coordinates of $(y^-,y)$ and $(y,y^+)$, respectively, using the original indices. For either comparison the center supplies the prefix determining the sign.
+
+If $j=k$, the two edges cross the same binary split in opposite directions, giving a turn in every row. If $j\ne k$, the product of the two comparison signs has the form
+\[
+ \sigma(y)(-1)^{\langle c(a_0(j,y))+c(a_0(k,y)),u\rangle},
+ \qquad \sigma(y)\in\{-1,1\}.
+\]
+Here $\sigma(y)$ depends on the fixed suffix order but is independent of $u$. If the two labels are distinct, the coefficient of $u$ is nonzero and exactly four rows give a turn.
+
+\head{6\quad Counting collisions across layers}
+Call a center exceptional if $j\ne k$ but $a_0(j,y)=a_0(k,y)$. Let $h$ be the smaller of the block indices of $j,k$. Their labels at layer $h$ are distinct. In the same block they are two different position indices. In different blocks one is a position index and the other is a hatted label. Moving down from $h$ to $0$, the first agreement persists by (2), since both labels use the same center. Thus every exceptional center belongs to exactly one class $E_t$, defined by
+\[
+ a_{t+1}(j,y)\ne a_{t+1}(k,y),\qquad a_t(j,y)=a_t(k,y),\qquad t<h.
+\]
+
+\textbf{Claim.} $|E_t|\le m2^{-d_t}$.
+
+\textit{Proof.} Write $y=(p,v,z)$, where $v=y_{B_t}$ and $z$ is everything after $B_t$. For any member of $E_t$ both first differences lie strictly after $B_t$. Thus $y^-,y,y^+$ share $(p,v)$. Restricting the row to this prefix preserves their consecutiveness. The order of the resulting tails is determined by the scores on the tail alone, independently of $(p,v)$.
+
+Consequently, for any fixed $z$ admitting a member of $E_t$, the two first differences $j,k$ are forced by the neighbors of $z$ in that tail order. In particular, if $z$ is an endpoint, there is no such center. By (2) the labels at layer $t+1$ are then fixed by $z$ alone. These labels are unequal, so (1) allows at most one word $v$ that makes them agree. Changing $v$ may destroy the required adjacency, which can only reduce the count. There are $m/2^{d_t}$ choices of $(p,z)$, proving the claim.\hfill$\square$
+
+Summing gives $\sum_t |E_t|\le m\sum_{t\ge0}2^{-t-2}=m/2$. Section 2 and the subsequence observation now yield $R(\rho\circ\pi_w)\ge m/4=2^n/32$. For $1\le n\le3$ take ordinary binary order and use $R\ge1$. The construction precedes the choice of $w$.
+
+\textbf{What the count uses.} Only the implication from adjacency in the row to adjacency after restriction is needed. The converse can fail. No independence of the collision events, or uniformity after conditioning on adjacency, has been used.
+
+
+\newpage
+\head{7\quad A sharper bound by counting from the last block}
+Let $B_L$ be the last nonempty block. For $0\le t\le L$ let $P_t$ be the score order on just the suffix starting with $B_t$, using the corresponding coordinates of the same $w$. Write $m_t=|P_t|$, so $m_0=m$ and $m_t=q_t m_{t+1}$ with $q_t=2^{d_t}$ for $t<L$. All these orders are strict by restriction.
+
+Let $C_t$ count the internal centers of $P_t$ whose two first differences $j,k$ are distinct and have equal labels at layer $t$. These labels use no earlier block. Thus $C_0$ is the total number of exceptional centers of Section 6, whereas $C_L=0$ because the last block has only its distinct position labels for these comparisons.
+
+\textbf{Lemma 2.} For $t<L$,
+\[
+ C_t\le (q_t-1)C_{t+1}+m_{t+1}-2.\tag{3}
+\]
+\textit{Proof.} A counted pair at layer $t$ has both differences strictly after $B_t$, since the position labels in $B_t$ are distinct and disjoint from the hatted outputs. Its triple therefore has a common block word $v$ and projects to a consecutive triple of $P_{t+1}$, by restricting $P_t$ to this $v$. For a fixed internal center in $P_{t+1}$, its two first differences and the incoming labels are fixed.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item If this center is counted by $C_{t+1}$, at most $q_t$ words $v$ can contribute.
+\item Otherwise at most one can contribute. Equal first differences contribute zero, and distinct incoming labels agree on at most one word by (1).
+\end{itemize}
+Thus $C_t\le q_t C_{t+1}+(m_{t+1}-2-C_{t+1})$, as claimed.\hfill$\square$
+
+Put $g_t=1-C_t/m_t$, including the two endpoints among the uncounted vertices. Dividing (3) by $m_t$ gives $g_t\ge(1-1/q_t)g_{t+1}+2/m_t$. Since $g_L=1$,
+\[
+ g_0\ge\prod_{t=0}^{L-1}(1-2^{-t-2})
+ \ge \frac34\cdot\frac78\cdot\left(1-\sum_{t=2}^\infty 2^{-t-2}\right)
+ = \frac{147}{256}.
+\]
+We used $\prod_i(1-x_i)\ge 1-\sum_i x_i$ for a finite collection in $[0,1]$. When fewer than two factors occur, the same lower bound follows by inserting the missing factors, each at most one.
+
+The average across rows is at least $1+(m-2-C_0)/2=mg_0/2$. By the subsequence observation, for $n\ge4$ we have
+\[
+ R(\rho\circ\pi_w)\ge\frac{2^n}{16}\frac{147}{256}
+ =\frac{147}{4096}\,2^n>\frac{2^n}{28}.
+\]
+For $1\le n\le3$ the same bound follows from $R\ge1$. This proves Theorem 1.\hfill$\square$
+\newpage
+\head{8\quad Example and checks}
+For $n=10$ take suffix weights $(64,32,2,16,8,4,1)$ and prefix weights $(512,256,128)$. The first suffix block has two bits, the second has three, and the third has two of its planned four. Within each of the four consecutive groups defined by the first block, the fastest changing bit is the last bit and the next fastest is the third suffix bit. At all 30 interior centers in each group the two first differences are at these two positions.
+
+For the third suffix bit, the layer-one label is the position index $0$. For the last bit it is $\widehat{001}$, hence index $3+1=4$ in the full layer-one list. The two layer-zero outputs are therefore $\widehat{00}$ and $\widehat v$, where $v$ is the first block word. They agree only at $v=00$. A center straddling two groups has a first difference in the first block, so it cannot be exceptional. In particular $C_0=30$, $C_1=C_2=0$. This illustrates the one-word bound even though the 30 centers share the same $v$.
+
+\textbf{Finite checks.} The accompanying Python scripts use exact integer arithmetic. The first checks 5,376 distinct four-dimensional orders generated using nonzero integer magnitudes at most 14, their seven-dimensional extensions and 230 further scans through dimension 18. The second reconstructs every shorter order separately and tests (3) on 72 additional suffix orders and two targeted examples. For the dimension-17 example it finds
+\[
+(C_0,C_1,C_2,C_3)=(5623,510,0,0).
+\]
+Both scripts are implementation checks. The theorem follows from the preceding proofs for arbitrary real weights with distinct scores.
+
+\textbf{Scope and disclosure.} Hongju Liu is the author of record. This research does not amend the Trinity Accord. The sharp constant and the existence of a limit of $M_n/2^n$ remain undetermined by this argument. This paper was developed with substantial assistance from OpenAI's ChatGPT in the construction, derivations, internal checks, code and writing. No independent peer review, formal proof verification or priority determination is claimed. Newly written material is offered under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} to the extent rights are held. Cited works retain their own rights.
+\head{References}
+{\small
+[1] H. Liu, \emph{Exponential Run Complexity of Prefix-Separable Orders on the Boolean Cube}, TA-TR-2026-22, v1.1, 2026. \href{https://doi.org/10.5281/zenodo.23118189}{doi:10.5281/zenodo.23118189}.
+
+[2] A. Padrol and E. Philippe, Sweeps, polytopes, oriented matroids, and allowable graphs of permutations, \emph{Combinatorica} 44 (2024), 63--123. \href{https://doi.org/10.1007/s00493-023-00062-3}{doi:10.1007/s00493-023-00062-3}.
+
+[3] J. L. Carter and M. N. Wegman, Universal classes of hash functions, \emph{J. Comput. System Sci.} 18 (1979), 143--154. \href{https://doi.org/10.1016/0022-0000(79)90044-8}{doi:10.1016/0022-0000(79)90044-8}.
+
+[4] F. Bassino, M. Bouvel, V. F\'eray, L. Gerin and A. Pierrot, The Brownian limit of separable permutations, \emph{Ann. Probab.} 46 (2018), 2134--2189. \href{https://doi.org/10.1214/17-AOP1223}{doi:10.1214/17-AOP1223}.}
+\end{document}

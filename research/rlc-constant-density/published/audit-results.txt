@@ -1,0 +1,3 @@
+Orders checked in dimensions 4 and 7: 5376 each
+Additional signed or perturbed scans: 230 observed collisions: 3347
+Finite checks passed. The proof for all dimensions is analytic.
