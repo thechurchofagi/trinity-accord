@@ -36,7 +36,8 @@ jobs:
           python3 publication.py preflight
           python3 check_schedule.py | diff -u schedule-results.txt -
           python3 -m venv "$RUNNER_TEMP/ta29-checks"
-          "$RUNNER_TEMP/ta29-checks/bin/python" -m pip install --only-binary=:all: scipy==1.17.0
+          source "$RUNNER_TEMP/ta29-checks/bin/activate"
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
           "$RUNNER_TEMP/ta29-checks/bin/python" check_margin.py | diff -u margin-results.txt -
           OPENBLAS_NUM_THREADS=1 "$RUNNER_TEMP/ta29-checks/bin/python" check_menus.py | diff -u menu-results.txt -
       - name: Reserve one DOI after source review
