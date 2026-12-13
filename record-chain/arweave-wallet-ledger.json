@@ -1,13 +1,13 @@
 {
   "schema": "trinityaccord.arweave-wallet-ledger.v1",
-  "updated_at": "2026-12-13T01:58:32Z",
+  "updated_at": "2026-12-13T06:05:16Z",
   "wallet": {
     "wallet_address": null,
     "wallet_address_sha256": "e713712111fc5eaa71d4bbb0d1357f5c6e58acd40202f2c542a6176387c1623e",
     "public_address_allowed": false,
     "currency": "AR",
     "last_known_balance_ar": "14.083468817273",
-    "last_known_balance_at": "2026-12-13T01:58:32Z",
+    "last_known_balance_at": "2026-12-13T06:02:45.695Z",
     "low_balance_threshold_ar": "0.25"
   },
   "entries": [
@@ -1640,6 +1640,16 @@
       "paid_at": "2026-12-09T22:27:50.618Z",
       "status": "paid",
       "note": "recorded from /home/runner/work/trinity-accord/trinity-accord/record-chain/arweave-archives/archive-native-R-000000239-1a4eebeda8fc/upload-result.json"
+    },
+    {
+      "tx_id": "vP8VZCLI4xfpdmCV1u_5BzUdKeL2uK6m85exETS2vPo",
+      "kind": "research_paper_ots_archive",
+      "source_path": "research/paper-timestamps/2026-12-13-paper27-v10/arweave-receipt.json",
+      "amount_ar": null,
+      "winston": "2772596042",
+      "paid_at": "2026-12-13T06:02:45.695Z",
+      "status": "paid",
+      "note": "1 published papers; 1 verified PDF OTS proofs; batch 2026-12-13-paper27-v10"
     }
   ],
   "boundary": {

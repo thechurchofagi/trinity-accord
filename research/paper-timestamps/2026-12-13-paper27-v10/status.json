@@ -1,23 +1,28 @@
 {
+  "arweave_tx_id": "vP8VZCLI4xfpdmCV1u_5BzUdKeL2uK6m85exETS2vPo",
+  "arweave_url": "https://arweave.net/vP8VZCLI4xfpdmCV1u_5BzUdKeL2uK6m85exETS2vPo",
   "batch": "2026-12-13-paper27-v10",
+  "bundle_sha256": "0c86584a08b80be84cf549c660d02b21c16e79f57077b37307d6786992c1d240",
   "files": [
     {
-      "bitcoin_heights": [],
+      "bitcoin_heights": [
+        979917
+      ],
       "bytes": 76076,
       "doi": "10.5281/zenodo.25142319",
       "name": "rlc-constant-density-v1.0.pdf",
       "pending_calendar_attestations": 4,
       "proof": "research/paper-timestamps/2026-12-13-paper27-v10/proofs/TA-TR-2026-27/rlc-constant-density-v1.0.pdf.ots",
-      "proof_sha256": "62479e5b234b81f6228563d02098d85080fe138b5a8339eef331cf91291be66f",
+      "proof_sha256": "0bde74f063e80adb7b9086c6601196c6c4513f8c10dccbb3249467a334cfaafa",
       "report": "TA-TR-2026-27",
       "role": "Complete English mathematical preprint",
       "sha256": "6bd39cad99ade22b474540c0d9474844a2948d0c2334c0e05977bb7991fd6322",
-      "state": "PENDING_BITCOIN"
+      "state": "BITCOIN_VERIFIED_REMOTE_HEADERS"
     }
   ],
   "paper_count": 1,
   "pdf_count": 1,
   "schema": "trinityaccord.paper-ots-status.v1",
-  "state": "WAITING",
+  "state": "ARWEAVE_READBACK_PASS",
   "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
 }
