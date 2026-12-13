@@ -1,12 +1,12 @@
 {
   "schema": "trinityaccord.research-catalog.v1",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "updated_at": "2026-12-13",
-  "distinct_research_works": 40,
+  "distinct_research_works": 41,
   "first_party_accord_studies": 3,
-  "adjacent_research_works": 37,
+  "adjacent_research_works": 38,
   "counting_policy": "One distinct research work per identity; revisions, translations and concept DOIs do not add papers. Editorial supplements, repository snapshots, evidence annexes and unpublished or reserved-only drafts are excluded.",
-  "verification_scope": "The original 35 preferred paper records were checked anonymously against the Zenodo records API on 2026-10-12. On 2026-11-12, UCT-GD-2026-01 and UCT-RC-2026-01 were additionally checked for published/submitted status, creator, title, version, publication date, version-specific DOI and listed files; both PDFs passed anonymous size and deposit-MD5 readback. Existing editions and their earlier verification date are retained. This catalog update does not reverify all prior file bytes, OTS proofs or Arweave receipts, and does not certify external indexing. On 2026-12-13 the TA-TR-2026-27 DOI resolved to the published record and all 13 public files matched the frozen SHA-256 manifest. On 2026-12-13 the TA-TR-2026-28 DOI resolved to the published record and all 13 public files matched the frozen SHA-256 manifest. On 2026-12-13 the TA-TR-2026-29 DOI resolved to the published record and all 15 public files matched the frozen SHA-256 manifest.",
+  "verification_scope": "The original 35 preferred paper records were checked anonymously against the Zenodo records API on 2026-10-12. On 2026-11-12, UCT-GD-2026-01 and UCT-RC-2026-01 were additionally checked for published/submitted status, creator, title, version, publication date, version-specific DOI and listed files; both PDFs passed anonymous size and deposit-MD5 readback. Existing editions and their earlier verification date are retained. This catalog update does not reverify all prior file bytes, OTS proofs or Arweave receipts, and does not certify external indexing. On 2026-12-13 the TA-TR-2026-27 DOI resolved to the published record and all 13 public files matched the frozen SHA-256 manifest. On 2026-12-13 the TA-TR-2026-28 DOI resolved to the published record and all 13 public files matched the frozen SHA-256 manifest. On 2026-12-13 the TA-TR-2026-29 DOI resolved to the published record and all 15 public files matched the frozen SHA-256 manifest. On 2026-12-13 the TA-TR-2026-30 DOI resolved to the published record and all 19 public files matched the frozen SHA-256 manifest.",
   "preferred_edition_note": "Paper 01 retains its explicitly preferred paper DOI 21699878; its shared Zenodo version family also contains nonpaper repository deposits and is not a paper-version selector.",
   "sources": [
     {
@@ -42,6 +42,11 @@
       "type": "public_metadata",
       "url": "https://zenodo.org/api/records/25148176",
       "scope": "TA-TR-2026-29 v1.0, checked 2026-12-13."
+    },
+    {
+      "type": "public_metadata",
+      "url": "https://zenodo.org/api/records/25156333",
+      "scope": "TA-TR-2026-30 v1.0, checked 2026-12-13."
     }
   ],
   "excluded_editorial_supplements": [
@@ -52,6 +57,27 @@
     }
   ],
   "works": [
+    {
+      "work_id": "TA-TR-2026-30",
+      "title": "Rare outcomes and the price of drift in sequential testing",
+      "version": "1.0",
+      "publication_date": "2026-12-13",
+      "doi": "10.5281/zenodo.25156333",
+      "doi_url": "https://doi.org/10.5281/zenodo.25156333",
+      "record_url": "https://zenodo.org/records/25156333",
+      "metadata_url": "https://zenodo.org/api/records/25156333",
+      "pdf_url": "https://zenodo.org/api/records/25156333/files/price-of-drift-v1.0.pdf/content",
+      "pdf_filename": "price-of-drift-v1.0.pdf",
+      "pdf_language": "en",
+      "index_entry": "/research/#price-of-drift",
+      "relation": "adjacent_first_party_research",
+      "publication_status": "published_open_access_research",
+      "peer_reviewed": false,
+      "ai_assisted": true,
+      "canonical": false,
+      "public_metadata_checked": true,
+      "public_file_count": 19
+    },
     {
       "work_id": "TA-TR-2026-29",
       "title": "Sharp limits of safe sequential testing under adaptive responses",

@@ -1,0 +1,14 @@
+Conversion and grid checks
+t 2 splits 2 stationary vectors 8
+t 3 splits 3 stationary vectors 32
+t 4 splits 4 stationary vectors 128
+t 5 splits 5 stationary vectors 512
+t 6 splits 6 stationary vectors 2048
+t 7 splits 7 stationary vectors 8192
+t 8 splits 8 stationary vectors 32768
+t 2 positive-probability prefixes 289
+t 3 positive-probability prefixes 2169
+t=5 eta 0.01 log10(1-H) -10000 approx lower ratio 4.651755
+t=5 eta 0.001 log10(1-H) -1000000 approx lower ratio 4.955661
+t=5 eta 0.0001 log10(1-H) -100000000 approx lower ratio 4.994719
+t=5 eta 0.00001 log10(1-H) -10000000000 approx lower ratio 4.999389

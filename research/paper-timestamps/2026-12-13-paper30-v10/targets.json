@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-13-paper30-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-30",
+      "record_id": 25156333,
+      "doi": "10.5281/zenodo.25156333",
+      "version": "1.0",
+      "title": "Rare outcomes and the price of drift in sequential testing",
+      "receipt_path": "research/price-of-drift/publication-record.json",
+      "pdfs": [
+        {
+          "name": "price-of-drift-v1.0.pdf",
+          "bytes": 175124,
+          "sha256": "2b0f73c6263953fa2cfe6d153de6751c888459de7a6fef20d701d7ea3bad736c",
+          "role": "Complete English mathematical preprint"
+        }
+      ]
+    }
+  ]
+}

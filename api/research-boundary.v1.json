@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.research-boundary.v1",
-  "version": "1.8",
+  "version": "1.9",
   "updated_at": "2026-12-13",
   "status": "active_non_amending_relation_map",
   "canonical_authority": "three Bitcoin Originals only",
@@ -757,6 +757,24 @@
       ],
       "classification_reason": "This mathematical preprint studies statistical decisions under a joint safety and error constraint.",
       "evidence_limit": "The time coefficients concern finite models under the assumptions of Theorem 1. The contamination threshold depends on the model. Internal checks do not establish peer review or priority."
+    },
+    {
+      "report": "TA-TR-2026-30",
+      "layer": "L4",
+      "relation": "adjacent_research",
+      "independent_corroboration": false,
+      "canonical": false,
+      "amends_canon": false,
+      "authoritative_interpretation": false,
+      "topic": "Rare outcomes and the price of drift in sequential testing",
+      "index_entry": "/research/#price-of-drift",
+      "method_types": [
+        "analytic_mathematical_proof",
+        "explicit_construction",
+        "finite_implementation_checks"
+      ],
+      "classification_reason": "This mathematical preprint quantifies the cost of varying response laws in sequential testing.",
+      "evidence_limit": "The time bounds concern fixed finite models with unrestricted experimental access in the vanishing-error limit. The worst-case construction varies the model with the budget. The results do not certify any particular AI system."
     }
   ],
   "independent_external_scholarship": [],
@@ -825,8 +843,12 @@
     "catalog_refresh_20261213_ta29": {
       "scope": "Added TA-TR-2026-29 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
       "catalog": "/api/research-catalog.v1.json"
+    },
+    "catalog_refresh_20261213_ta30": {
+      "scope": "Added TA-TR-2026-30 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
+      "catalog": "/api/research-catalog.v1.json"
     }
   },
   "catalog": "/api/research-catalog.v1.json",
-  "distinct_research_works": 40
+  "distinct_research_works": 41
 }

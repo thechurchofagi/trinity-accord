@@ -1,0 +1,21 @@
+{
+  "report_number": "TA-TR-2026-30",
+  "title": "Rare outcomes and the price of drift in sequential testing",
+  "version": "1.0",
+  "review_date": "2026-12-13",
+  "method": "AI-assisted source review and local reproduction of all five finite checks. Preview first page inspected visually and by text extraction. Finite tests are not proofs. No independent peer review.",
+  "state": "SOURCE_CHECKS_PASS",
+  "sha256": {
+    "audit_joint.py": "d6d7cf252d88021d13f8aaf018a925bccc19c3784d49dafa6b8326dbdb1c71d0",
+    "audit_joint.txt": "fa6c71e466d345f2f407d526fce6418630ba8779d1135b80a8530fde236c0a47",
+    "erasure_check.py": "da9bf61f1cec3304cd903f9d5183864acca7f8367987f5bdd71c4412a0f1aeb7",
+    "erasure_check.txt": "6301104351df3a0f409a1b0b30e431582df6fb83a7a50244432ab7e2592e2b28",
+    "ordered.py": "35021f856c9e4b182b5045efa233a6ab5fc03359f359ac21cd43a0579e12ed01",
+    "ordered.txt": "e39d2a34eb066ae039d7471a67645c869e5b5fa7221256d5c398509c2081f9d1",
+    "source.tex": "9f1770576a716e24d997f2587bdf0bb7e39b79ab90b98a6e36970982e2c3cf7a",
+    "variation_bounds.py": "cfd64ce93d508aa2555ed43506eb0fd2e23a8d7ad56740682962e34432f8cf54",
+    "variation_bounds.txt": "d399aeb4915f6d7ad766913cf3c02fb55a15266914c4ebe7350d00c79d1bf1b1",
+    "variation_paths.py": "f443147a9380c153d5e9ee2b57528a6437e92fd47d6ee521804473720cf527a9",
+    "variation_paths.txt": "55655e0c8554659db66933efa983ecfc39a7e29922afb3e956f86eb970ac4087"
+  }
+}

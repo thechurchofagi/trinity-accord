@@ -1,0 +1,22 @@
+{
+  "report_number": "TA-TR-2026-30",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25156333",
+  "record_id": 25156333,
+  "expected_manifest_sha256": "f1ad784227a9753346a1ffc28b8160f37a3e4e915ac0c706231c009aa24e81c0",
+  "state": "EXACT_DOI_BOUND_PACKAGE_REVIEW_PASS",
+  "checked_at": "2026-12-13",
+  "policy": "PUB-AUTHOR-IDENTITY-20261013 v1.0.0",
+  "title": "Rare outcomes and the price of drift in sequential testing",
+  "author": "Hongju Liu",
+  "affiliation": "Independent researcher, Shenzhen, China",
+  "author_contact": "liuhongju3@163.com",
+  "pdf_visual_review_pass": true,
+  "pages": 21,
+  "review_type": "AI-assisted internal review of rendered pages, first-page extraction, citations and checksums",
+  "external_peer_review": false,
+  "orcid": "PENDING_VERIFICATION",
+  "openalex_target": "https://openalex.org/A5150552024",
+  "pdf_sha256": "2b0f73c6263953fa2cfe6d153de6751c888459de7a6fef20d701d7ea3bad736c",
+  "source_sha256": "4798431d83d10f4c3798b57453f8bd633f70d4a201d712bd49154f476f1858a2"
+}

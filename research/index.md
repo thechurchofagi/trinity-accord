@@ -2,7 +2,7 @@
 reading_page: true
 reading_toc:
   - id: "published-paper-catalog"
-    title: "All 40 published papers"
+    title: "All 41 published papers"
   - id: "research-boundary"
     title: "Research boundary"
   - id: "research-positioning"
@@ -51,6 +51,8 @@ reading_toc:
     title: "Selecting and Tracking Conscious Subjects"
   - id: "unified-consciousness-theory-i"
     title: "Unified Consciousness Theory I"
+  - id: "price-of-drift"
+    title: "Rare outcomes and drift"
   - id: "safe-testing-frontier"
     title: "Adaptive testing limits"
   - id: "safe-exploration-cost"
@@ -105,19 +107,20 @@ permalink: /research/
 
 This page separates later scholarship from the fixed artifact. Research papers, technical reports, citations, and repository deposits are **non-amending scholarship**. They do not join, define, validate, or alter the three Bitcoin Originals.
 
-This index lists **40 distinct published first-party research papers**, catalog updated on **13 December 2026**: **3 First-party Accord Studies and 37 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
+This index lists **41 distinct published first-party research papers**, catalog updated on **13 December 2026**: **3 First-party Accord Studies and 38 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
 
-The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. The 13 files each of TA-TR-2026-27 and TA-TR-2026-28 and all 15 files of TA-TR-2026-29 passed anonymous SHA-256 readback on 13 December 2026. This update does not reverify prior preservation receipts or certify external indexing.
+The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. The 13 files each of TA-TR-2026-27 and TA-TR-2026-28, all 15 files of TA-TR-2026-29 and all 19 files of TA-TR-2026-30 passed anonymous SHA-256 readback on 13 December 2026. This update does not reverify prior preservation receipts or certify external indexing.
 
 The complete catalog below gives the preferred paper edition and a direct PDF link for every work. Older editions remain available in the detailed entries and their original deposits. Publication does not establish peer review; OTS and Arweave completion must be checked in each edition's preservation receipt.
 
 ## Complete published-paper catalog
 {: #published-paper-catalog }
 
-**40 papers · catalog updated 13 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
+**41 papers · catalog updated 13 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
 
 | Published edition | Paper | Version | DOI / PDF |
 |---|---|---|---|
+| 2026-12-13 | [Rare outcomes and the price of drift in sequential testing](/research/#price-of-drift) | 1.0 | [10.5281/zenodo.25156333](https://doi.org/10.5281/zenodo.25156333) · [PDF](https://zenodo.org/api/records/25156333/files/price-of-drift-v1.0.pdf/content) |
 | 2026-12-13 | [Sharp limits of safe sequential testing under adaptive responses](/research/#safe-testing-frontier) | 1.0 | [10.5281/zenodo.25148176](https://doi.org/10.5281/zenodo.25148176) · [PDF](https://zenodo.org/api/records/25148176/files/safe-testing-frontier-v1.0.pdf/content) |
 | 2026-12-13 | [The cost of a common policy in safe sequential testing](/research/#safe-exploration-cost) | 1.0 | [10.5281/zenodo.25146932](https://doi.org/10.5281/zenodo.25146932) · [PDF](https://zenodo.org/api/records/25146932/files/safe-exploration-cost-v1.0.pdf/content) |
 | 2026-12-13 | [A constant-density lower bound for runs of prefix-separable cube orders](/research/#rlc-constant-density) | 1.0 | [10.5281/zenodo.25142319](https://doi.org/10.5281/zenodo.25142319) · [PDF](https://zenodo.org/api/records/25142319/files/rlc-constant-density-v1.0.pdf/content) |
@@ -603,6 +606,20 @@ A foundational theory preprint that treats universal basal experience as an expl
 
 This paper does not claim empirical proof of universal experience or structural identity, a completed solution to the hard problem or subject-combination problem, R4 empirical validation, or certified global historical priority. DOI/OTS/Arweave preserve version identity and availability; they do not establish truth, peer review, originality, significance, or indexing.
 
+## Rare outcomes and drift
+{: #price-of-drift }
+
+### Rare outcomes and the price of drift in sequential testing
+
+TA-TR-2026-30 · Version 1.0 · 13 December 2026 · Hongju Liu · English mathematical preprint
+
+How much longer can a reliable sequential test take when the response laws change? For a fixed problem the extra cost vanishes with the variation budget. Across problems of the same stationary difficulty, rare outcomes can preserve the full worst-case factor even at arbitrarily small positive budgets. With m experiments, at most q correct answers per type, at most K changes and no cap on the number of types, this factor is the minimum of m, q and K + 1. Three outcomes suffice.
+
+All experiments are available. The result concerns leading mean times as the error tolerance tends to zero. The paper received substantial ChatGPT assistance. It has not undergone independent peer review and does not amend the Accord.
+
+- [DOI 10.5281/zenodo.25156333](https://doi.org/10.5281/zenodo.25156333) · [Read the paper](/research/price-of-drift/published/price-of-drift-v1.0.pdf) · [Overview and citation files](/research/price-of-drift/)
+- [Zenodo record](https://zenodo.org/records/25156333) · [Anonymous readback of all 19 files](/research/price-of-drift/publication-record.json)
+
 ## Adaptive testing limits
 {: #safe-testing-frontier }
 
@@ -899,7 +916,7 @@ This category is reserved for work produced outside project control by independe
 ## Citation boundary
 {: #citation-boundary }
 
-Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 40 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
+Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 41 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
 
 For **TA-TR-2026-01 v1.1 only**, the preferred paper DOI is [10.5281/zenodo.21699878](https://doi.org/10.5281/zenodo.21699878). The earlier DOI `10.5281/zenodo.21675727` identifies a project-level metadata record, not the preferred citation for Paper 01 or the indexed series.
 
