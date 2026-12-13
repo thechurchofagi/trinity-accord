@@ -1,0 +1,148 @@
+{
+  "state": "PUBLISHED_AND_PUBLIC_READBACK_PASS",
+  "report_number": "TA-TR-2026-30",
+  "title": "Rare outcomes and the price of drift in sequential testing",
+  "version": "1.0",
+  "record_id": 25156333,
+  "doi": "10.5281/zenodo.25156333",
+  "record_url": "https://zenodo.org/records/25156333",
+  "submitted": true,
+  "file_count": 19,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 1429,
+      "sha256": "336aa16bb24ce906488d6a1d7bf8e0d96fc6303c007ef2ba3e5e41e956d953a4",
+      "public_url": "https://zenodo.org/api/records/25156333/files/AUDIT-RECEIPT.json/content"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1309,
+      "sha256": "356056c3a6540c0ef0787b1c1710163ddabaea063bac2c7acf16506060b5a7ae",
+      "public_url": "https://zenodo.org/api/records/25156333/files/README-LICENSE.txt/content"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 3304,
+      "sha256": "148ec24f8cf5e424b8f8a6675253504f2553da621a151298c8b825cf89a00270",
+      "public_url": "https://zenodo.org/api/records/25156333/files/REVIEW-AND-SOURCES.md/content"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1509,
+      "sha256": "1e409a5761cbbe5145b5d917ec3ae795e4d5f049f2247a2b05b92dc4449ef1aa",
+      "public_url": "https://zenodo.org/api/records/25156333/files/SHA256SUMS.txt/content"
+    },
+    {
+      "name": "audit_joint.py",
+      "bytes": 3978,
+      "sha256": "d6d7cf252d88021d13f8aaf018a925bccc19c3784d49dafa6b8326dbdb1c71d0",
+      "public_url": "https://zenodo.org/api/records/25156333/files/audit_joint.py/content"
+    },
+    {
+      "name": "audit_joint.txt",
+      "bytes": 299,
+      "sha256": "fa6c71e466d345f2f407d526fce6418630ba8779d1135b80a8530fde236c0a47",
+      "public_url": "https://zenodo.org/api/records/25156333/files/audit_joint.txt/content"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 407,
+      "sha256": "e6bef5c3d6a44ec82f5a4f97478c0b54c86387842b75b3a5cce063250016521e",
+      "public_url": "https://zenodo.org/api/records/25156333/files/citation.bib/content"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 512,
+      "sha256": "a7b3debe2e838035b20e9042de2b46ef62c17a462979ea93cba1f5205a465617",
+      "public_url": "https://zenodo.org/api/records/25156333/files/citation.csl.json/content"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 282,
+      "sha256": "3517461fa2ddeef9ee582b5dbdaa438ce52366039cad97f08f9739421224566e",
+      "public_url": "https://zenodo.org/api/records/25156333/files/citation.ris/content"
+    },
+    {
+      "name": "erasure_check.py",
+      "bytes": 1554,
+      "sha256": "da9bf61f1cec3304cd903f9d5183864acca7f8367987f5bdd71c4412a0f1aeb7",
+      "public_url": "https://zenodo.org/api/records/25156333/files/erasure_check.py/content"
+    },
+    {
+      "name": "erasure_check.txt",
+      "bytes": 110,
+      "sha256": "6301104351df3a0f409a1b0b30e431582df6fb83a7a50244432ab7e2592e2b28",
+      "public_url": "https://zenodo.org/api/records/25156333/files/erasure_check.txt/content"
+    },
+    {
+      "name": "ordered.py",
+      "bytes": 4060,
+      "sha256": "35021f856c9e4b182b5045efa233a6ab5fc03359f359ac21cd43a0579e12ed01",
+      "public_url": "https://zenodo.org/api/records/25156333/files/ordered.py/content"
+    },
+    {
+      "name": "ordered.txt",
+      "bytes": 611,
+      "sha256": "e39d2a34eb066ae039d7471a67645c869e5b5fa7221256d5c398509c2081f9d1",
+      "public_url": "https://zenodo.org/api/records/25156333/files/ordered.txt/content"
+    },
+    {
+      "name": "price-of-drift-v1.0.pdf",
+      "bytes": 175124,
+      "sha256": "2b0f73c6263953fa2cfe6d153de6751c888459de7a6fef20d701d7ea3bad736c",
+      "public_url": "https://zenodo.org/api/records/25156333/files/price-of-drift-v1.0.pdf/content"
+    },
+    {
+      "name": "price-of-drift-v1.0.tex",
+      "bytes": 72509,
+      "sha256": "4798431d83d10f4c3798b57453f8bd633f70d4a201d712bd49154f476f1858a2",
+      "public_url": "https://zenodo.org/api/records/25156333/files/price-of-drift-v1.0.tex/content"
+    },
+    {
+      "name": "variation_bounds.py",
+      "bytes": 3554,
+      "sha256": "cfd64ce93d508aa2555ed43506eb0fd2e23a8d7ad56740682962e34432f8cf54",
+      "public_url": "https://zenodo.org/api/records/25156333/files/variation_bounds.py/content"
+    },
+    {
+      "name": "variation_bounds.txt",
+      "bytes": 358,
+      "sha256": "d399aeb4915f6d7ad766913cf3c02fb55a15266914c4ebe7350d00c79d1bf1b1",
+      "public_url": "https://zenodo.org/api/records/25156333/files/variation_bounds.txt/content"
+    },
+    {
+      "name": "variation_paths.py",
+      "bytes": 4027,
+      "sha256": "f443147a9380c153d5e9ee2b57528a6437e92fd47d6ee521804473720cf527a9",
+      "public_url": "https://zenodo.org/api/records/25156333/files/variation_paths.py/content"
+    },
+    {
+      "name": "variation_paths.txt",
+      "bytes": 232,
+      "sha256": "55655e0c8554659db66933efa983ecfc39a7e29922afb3e956f86eb970ac4087",
+      "public_url": "https://zenodo.org/api/records/25156333/files/variation_paths.txt/content"
+    }
+  ],
+  "expected_manifest_sha256": "f1ad784227a9753346a1ffc28b8160f37a3e4e915ac0c706231c009aa24e81c0",
+  "public_readback_authenticated": false,
+  "public_file_readback_pass": true,
+  "doi_resolution_pass": true,
+  "doi_resolver": {
+    "state": "RESOLVER_PASS",
+    "http_status": 200,
+    "final_url": "https://zenodo.org/records/25156333",
+    "matches_record": true
+  },
+  "source_commit": "fd9fd1119a91828e88e3c097fd47830dc7be44cb",
+  "workflow_run_id": "49118208498",
+  "prior_doi_records_modified": false,
+  "bitcoin_originals_modified": false,
+  "peer_reviewed": false,
+  "global_originality_certified": false,
+  "manuscript_language": "eng",
+  "public_description_contact": true,
+  "orcid_status": "PENDING_VERIFICATION",
+  "landing_contact": "PASS",
+  "openalex": "PENDING_INDEXING"
+}
