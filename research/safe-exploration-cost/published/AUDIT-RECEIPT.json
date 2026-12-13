@@ -1,0 +1,15 @@
+{
+  "report_number": "TA-TR-2026-28",
+  "title": "The cost of a common policy in safe sequential testing",
+  "version": "1.0",
+  "review_date": "2026-12-13",
+  "method": "Internal argument review, subset and permutation enumeration, exhaustive small and seeded larger schedule checks",
+  "state": "SOURCE_CHECKS_PASS",
+  "sha256": {
+    "audit-results.txt": "63d49f6cc28e05d4d1980f50665887dadbd3a604a5496da26f093f6ebf9d8e44",
+    "audit.py": "79b42b75acaf20dc68c683c39ec8ffcfd33b5cea1802cc5b11ef66fc8f1a4776",
+    "check_cover.py": "3a2e4aee920fa93057c4734681c01c6c7e00f8e7b8e80d01089a7c99efd66d46",
+    "cover-results.txt": "ee0f73dbdc286fe1f1bcdd1c4a15291080c12cac7bc22b7e8b2d15d609e510e0",
+    "source.tex": "e918c8e3a3d09910f8ebc1bf4e7df654c8f1899f6f2b97c60d975cfd57a6be9a"
+  }
+}

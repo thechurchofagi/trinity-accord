@@ -1,0 +1,5 @@
+Row and subset checks passed: 2044 protected configurations
+Permutation checks passed: 409113 orders
+Finite lower bound, m = 4 q = 3 delta = 1/1000000 : 74997/10000
+Finite lower bound, m = 5 q = 5 delta = 1/1000000 : 299877/20000
+Finite lower bound, m = 10 q = 7 delta = 1/1000000 : 764379/20000

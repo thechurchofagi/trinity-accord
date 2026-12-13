@@ -1,0 +1,26 @@
+{
+  "type": "report",
+  "id": "TA-TR-2026-28",
+  "author": [
+    {
+      "family": "Liu",
+      "given": "Hongju"
+    }
+  ],
+  "title": "The cost of a common policy in safe sequential testing",
+  "publisher": "Zenodo",
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        12,
+        13
+      ]
+    ]
+  },
+  "number": "TA-TR-2026-28",
+  "version": "1.0",
+  "DOI": "10.5281/zenodo.25146932",
+  "URL": "https://doi.org/10.5281/zenodo.25146932",
+  "note": "Independent researcher, Shenzhen, China"
+}

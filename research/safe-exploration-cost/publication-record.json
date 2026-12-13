@@ -1,0 +1,112 @@
+{
+  "state": "PUBLISHED_AND_PUBLIC_READBACK_PASS",
+  "report_number": "TA-TR-2026-28",
+  "title": "The cost of a common policy in safe sequential testing",
+  "version": "1.0",
+  "record_id": 25146932,
+  "doi": "10.5281/zenodo.25146932",
+  "record_url": "https://zenodo.org/records/25146932",
+  "submitted": true,
+  "file_count": 13,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 784,
+      "sha256": "adc20616e889e686d4878c084e2653f07161c776d3ada3301b93335701383a63",
+      "public_url": "https://zenodo.org/api/records/25146932/files/AUDIT-RECEIPT.json/content"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1263,
+      "sha256": "bd959df5b126245ff9cfa33856514985fe08b774b300e167cb2802f87d7a8dbc",
+      "public_url": "https://zenodo.org/api/records/25146932/files/README-LICENSE.txt/content"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 1558,
+      "sha256": "a1153fb9ed5cf3aeee419b6e88017514b2322b21b01986e5b770fea22a80d846",
+      "public_url": "https://zenodo.org/api/records/25146932/files/REVIEW-AND-SOURCES.md/content"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1018,
+      "sha256": "e53ebc020e3a7fcea2395bf39398356b6744bb39610f580c14bd55f704554015",
+      "public_url": "https://zenodo.org/api/records/25146932/files/SHA256SUMS.txt/content"
+    },
+    {
+      "name": "audit-results.txt",
+      "bytes": 296,
+      "sha256": "63d49f6cc28e05d4d1980f50665887dadbd3a604a5496da26f093f6ebf9d8e44",
+      "public_url": "https://zenodo.org/api/records/25146932/files/audit-results.txt/content"
+    },
+    {
+      "name": "audit.py",
+      "bytes": 2328,
+      "sha256": "79b42b75acaf20dc68c683c39ec8ffcfd33b5cea1802cc5b11ef66fc8f1a4776",
+      "public_url": "https://zenodo.org/api/records/25146932/files/audit.py/content"
+    },
+    {
+      "name": "check_cover.py",
+      "bytes": 2805,
+      "sha256": "3a2e4aee920fa93057c4734681c01c6c7e00f8e7b8e80d01089a7c99efd66d46",
+      "public_url": "https://zenodo.org/api/records/25146932/files/check_cover.py/content"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 412,
+      "sha256": "e6902078e8d00e78f08b2aaeb5614dc7802edca216c5c40c91886afb96d650cd",
+      "public_url": "https://zenodo.org/api/records/25146932/files/citation.bib/content"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 508,
+      "sha256": "85a037f44fd14d2a707f865c4ffc43522d1768a91d678e8cbf096ff4ddbacf08",
+      "public_url": "https://zenodo.org/api/records/25146932/files/citation.csl.json/content"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 278,
+      "sha256": "e496140efc58ded7cd0ae88080f090f6d3d38c345fa4949d1b1c389419e45bab",
+      "public_url": "https://zenodo.org/api/records/25146932/files/citation.ris/content"
+    },
+    {
+      "name": "cover-results.txt",
+      "bytes": 154,
+      "sha256": "ee0f73dbdc286fe1f1bcdd1c4a15291080c12cac7bc22b7e8b2d15d609e510e0",
+      "public_url": "https://zenodo.org/api/records/25146932/files/cover-results.txt/content"
+    },
+    {
+      "name": "safe-exploration-cost-v1.0.pdf",
+      "bytes": 100147,
+      "sha256": "16cc448a3b0792bdfbb3cb14c3a52f273dc805f3a100b5fb053e245f1b189543",
+      "public_url": "https://zenodo.org/api/records/25146932/files/safe-exploration-cost-v1.0.pdf/content"
+    },
+    {
+      "name": "safe-exploration-cost-v1.0.tex",
+      "bytes": 30641,
+      "sha256": "0ceb42e9d2354cee6fe7a27d6a3a725b45d6f780dc2a6c96261e52a0309b7596",
+      "public_url": "https://zenodo.org/api/records/25146932/files/safe-exploration-cost-v1.0.tex/content"
+    }
+  ],
+  "expected_manifest_sha256": "f4f2b3e2372063cbd742831c2e29568bd3e7db0e9c612f30e5ca1e9e000a8974",
+  "public_readback_authenticated": false,
+  "public_file_readback_pass": true,
+  "doi_resolution_pass": true,
+  "doi_resolver": {
+    "state": "RESOLVER_PASS",
+    "http_status": 200,
+    "final_url": "https://zenodo.org/records/25146932",
+    "matches_record": true
+  },
+  "source_commit": "13fdaa7040cc865bf0a98189a7c96ca6ccf737f7",
+  "workflow_run_id": "49082337429",
+  "prior_doi_records_modified": false,
+  "bitcoin_originals_modified": false,
+  "peer_reviewed": false,
+  "global_originality_certified": false,
+  "manuscript_language": "eng",
+  "public_description_contact": true,
+  "orcid_status": "PENDING_VERIFICATION",
+  "landing_contact": "PASS",
+  "openalex": "PENDING_INDEXING"
+}

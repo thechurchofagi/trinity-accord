@@ -1,0 +1,3 @@
+Exhaustive small configurations: 142561
+Seeded larger systems: 6000
+Systems exercising multi-deletion, free selected prefix, shared bucket: 3202 4287 964
