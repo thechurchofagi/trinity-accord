@@ -1,0 +1,15 @@
+{
+  "report_number": "TA-TR-2026-27",
+  "title": "A constant-density lower bound for runs of prefix-separable cube orders",
+  "version": "1.0",
+  "review_date": "2026-12-13",
+  "method": "Internal analytic review and reproducible finite tests. Not a formal proof or peer review.",
+  "state": "SOURCE_CHECKS_PASS",
+  "sha256": {
+    "audit-results.txt": "e41dbcd6042a8260e4bd5b8731323836c76e82825ae61d917f1422c533838655",
+    "audit.py": "cc2a4b01b035a39ac146a1529af1887a43acec9b6a5fc1e717c70cd518e237f8",
+    "check_product.py": "8d3bbfd4872d2f423b89cb6265840afe7586de884edb5793c8a13858c1cd0957",
+    "product-results.txt": "8da23301fb9a80632ef4f8e510f7c43e0ee3d3d6aa8cfe7ba7608624b96dd693",
+    "source.tex": "462328152ca8c8379a9d2d7427dda7b58961a69c71c6730c728017e390d46823"
+  }
+}
