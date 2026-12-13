@@ -49,6 +49,12 @@ This work answers a question left open in [TA-TR-2026-22 v1.1](/research/rlc-pre
 - [BibTeX](/research/rlc-constant-density/published/citation.bib) · [RIS](/research/rlc-constant-density/published/citation.ris) · [CSL JSON](/research/rlc-constant-density/published/citation.csl.json)
 - [Public readback receipt](/research/rlc-constant-density/publication-record.json) · [Preservation status](https://github.com/thechurchofagi/trinity-accord/blob/main/research/paper-timestamps/2026-12-13-paper27-v10/status.json)
 
+## Preservation
+
+The OpenTimestamps proof for this PDF was verified against Bitcoin block 979917 using matching remote block headers. The [Arweave bundle](https://arweave.net/vP8VZCLI4xfpdmCV1u_5BzUdKeL2uK6m85exETS2vPo) contains the PDF and timestamp proof. Its public download matched the recorded SHA-256 digest.
+
+[Timestamp proof](https://raw.githubusercontent.com/thechurchofagi/trinity-accord/f344b7e08508cdbbbe6e02fb7af6ba5e8b9a0934/research/paper-timestamps/2026-12-13-paper27-v10/proofs/TA-TR-2026-27/rlc-constant-density-v1.0.pdf.ots) · [Archive readback receipt](https://github.com/thechurchofagi/trinity-accord/blob/f344b7e08508cdbbbe6e02fb7af6ba5e8b9a0934/research/paper-timestamps/2026-12-13-paper27-v10/arweave-receipt.json)
+
 ## Review and scope
 
 Hongju Liu is the author of record. OpenAI ChatGPT provided substantial assistance with construction, derivations, code, internal checks and writing. The preprint has not undergone independent peer review. It is adjacent first-party research and does not amend the Trinity Accord.
