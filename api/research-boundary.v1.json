@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.research-boundary.v1",
-  "version": "1.7",
+  "version": "1.8",
   "updated_at": "2026-12-13",
   "status": "active_non_amending_relation_map",
   "canonical_authority": "three Bitcoin Originals only",
@@ -739,6 +739,24 @@
       ],
       "classification_reason": "This mathematical preprint studies statistical decisions under a joint safety and error constraint.",
       "evidence_limit": "The results concern finite known models. The sharp asymptotic coefficient remains open. Internal checks do not establish peer review or priority."
+    },
+    {
+      "report": "TA-TR-2026-29",
+      "layer": "L4",
+      "relation": "adjacent_research",
+      "independent_corroboration": false,
+      "canonical": false,
+      "amends_canon": false,
+      "authoritative_interpretation": false,
+      "topic": "Sharp limits of safe sequential testing under adaptive responses",
+      "index_entry": "/research/#safe-testing-frontier",
+      "method_types": [
+        "analytic_mathematical_proof",
+        "explicit_construction",
+        "finite_implementation_checks"
+      ],
+      "classification_reason": "This mathematical preprint studies statistical decisions under a joint safety and error constraint.",
+      "evidence_limit": "The time coefficients concern finite models under the assumptions of Theorem 1. The contamination threshold depends on the model. Internal checks do not establish peer review or priority."
     }
   ],
   "independent_external_scholarship": [],
@@ -803,8 +821,12 @@
     "catalog_refresh_20261213_ta28": {
       "scope": "Added TA-TR-2026-28 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
       "catalog": "/api/research-catalog.v1.json"
+    },
+    "catalog_refresh_20261213_ta29": {
+      "scope": "Added TA-TR-2026-29 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
+      "catalog": "/api/research-catalog.v1.json"
     }
   },
   "catalog": "/api/research-catalog.v1.json",
-  "distinct_research_works": 39
+  "distinct_research_works": 40
 }

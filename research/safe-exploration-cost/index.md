@@ -38,7 +38,7 @@ Both benchmarks require the same risk guarantee in every environment. One policy
 
 A preliminary estimate helps choose which experiment to run next. Stronger evidence is needed to stop protecting a candidate environment. A tree records the two sets separately. The converse extracts one such tree from coupled runs of any reliable policy. The construction implements a tree with likelihood tests. Sections 7–9 compare two ways to schedule tests and give exact costs in a noisy binary family.
 
-The sharp asymptotic coefficient remains open. The finite model assumes known laws and a fixed environment. It gives no general guarantee for a changing AI system.
+This preprint left the sharp asymptotic coefficient open. The separate [follow-up TA-TR-2026-29](/research/safe-testing-frontier/) gives 1/4 for the mean in the small-risk, then large-model limit ([DOI 10.5281/zenodo.25148176](https://doi.org/10.5281/zenodo.25148176)). The finite model assumes known laws and a fixed environment. It gives no general guarantee for a changing AI system.
 
 ## Files and citation
 

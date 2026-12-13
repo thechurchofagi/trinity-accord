@@ -2,7 +2,7 @@
 reading_page: true
 reading_toc:
   - id: "published-paper-catalog"
-    title: "All 39 published papers"
+    title: "All 40 published papers"
   - id: "research-boundary"
     title: "Research boundary"
   - id: "research-positioning"
@@ -51,6 +51,8 @@ reading_toc:
     title: "Selecting and Tracking Conscious Subjects"
   - id: "unified-consciousness-theory-i"
     title: "Unified Consciousness Theory I"
+  - id: "safe-testing-frontier"
+    title: "Adaptive testing limits"
   - id: "safe-exploration-cost"
     title: "Safe sequential testing"
   - id: "rlc-constant-density"
@@ -103,19 +105,20 @@ permalink: /research/
 
 This page separates later scholarship from the fixed artifact. Research papers, technical reports, citations, and repository deposits are **non-amending scholarship**. They do not join, define, validate, or alter the three Bitcoin Originals.
 
-This index lists **39 distinct published first-party research papers**, catalog updated on **13 December 2026**: **3 First-party Accord Studies and 36 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
+This index lists **40 distinct published first-party research papers**, catalog updated on **13 December 2026**: **3 First-party Accord Studies and 37 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
 
-The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. All 13 files of each of TA-TR-2026-27 and TA-TR-2026-28 passed anonymous SHA-256 readback on 13 December 2026. This update does not reverify prior preservation receipts or certify external indexing.
+The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. The 13 files each of TA-TR-2026-27 and TA-TR-2026-28 and all 15 files of TA-TR-2026-29 passed anonymous SHA-256 readback on 13 December 2026. This update does not reverify prior preservation receipts or certify external indexing.
 
 The complete catalog below gives the preferred paper edition and a direct PDF link for every work. Older editions remain available in the detailed entries and their original deposits. Publication does not establish peer review; OTS and Arweave completion must be checked in each edition's preservation receipt.
 
 ## Complete published-paper catalog
 {: #published-paper-catalog }
 
-**39 papers · catalog updated 13 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
+**40 papers · catalog updated 13 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
 
 | Published edition | Paper | Version | DOI / PDF |
 |---|---|---|---|
+| 2026-12-13 | [Sharp limits of safe sequential testing under adaptive responses](/research/#safe-testing-frontier) | 1.0 | [10.5281/zenodo.25148176](https://doi.org/10.5281/zenodo.25148176) · [PDF](https://zenodo.org/api/records/25148176/files/safe-testing-frontier-v1.0.pdf/content) |
 | 2026-12-13 | [The cost of a common policy in safe sequential testing](/research/#safe-exploration-cost) | 1.0 | [10.5281/zenodo.25146932](https://doi.org/10.5281/zenodo.25146932) · [PDF](https://zenodo.org/api/records/25146932/files/safe-exploration-cost-v1.0.pdf/content) |
 | 2026-12-13 | [A constant-density lower bound for runs of prefix-separable cube orders](/research/#rlc-constant-density) | 1.0 | [10.5281/zenodo.25142319](https://doi.org/10.5281/zenodo.25142319) · [PDF](https://zenodo.org/api/records/25142319/files/rlc-constant-density-v1.0.pdf/content) |
 | 2026-10-13 | [Learning What to Preserve Without Silencing the Body: Adaptive Organization, Mutable Evaluation, and Reference-Calibrated Regulation](/research/#learning-what-to-preserve) | 1.1.0 | [10.5281/zenodo.23329883](https://doi.org/10.5281/zenodo.23329883) · [PDF](https://zenodo.org/api/records/23329883/files/Learning_What_to_Preserve_v1.1.0.pdf/content) |
@@ -600,6 +603,20 @@ A foundational theory preprint that treats universal basal experience as an expl
 
 This paper does not claim empirical proof of universal experience or structural identity, a completed solution to the hard problem or subject-combination problem, R4 empirical validation, or certified global historical priority. DOI/OTS/Arweave preserve version identity and availability; they do not establish truth, peer review, originality, significance, or indexing.
 
+## Adaptive testing limits
+{: #safe-testing-frontier }
+
+### Sharp limits of safe sequential testing under adaptive responses
+
+TA-TR-2026-29 · Version 1.0 · 13 December 2026 · Hongju Liu · English mathematical preprint
+
+When an unsafe experiment counts as a failure, how much does it cost to use a single reliable testing policy? For n possible types, the worst ratio of leading mean sample costs is n/4 up to an additive term of order square root of n. The paper also derives deadline bounds, characterizes the least possible failure risk by a finite game and gives a breakdown threshold for adaptive Huber contamination.
+
+This separate follow-up to [paper 28](/research/safe-exploration-cost/) received substantial ChatGPT assistance. It has not undergone independent peer review and does not amend the Accord.
+
+- [DOI 10.5281/zenodo.25148176](https://doi.org/10.5281/zenodo.25148176) · [Read the paper](/research/safe-testing-frontier/published/safe-testing-frontier-v1.0.pdf) · [Overview and citation files](/research/safe-testing-frontier/)
+- [Zenodo record](https://zenodo.org/records/25148176) · [Anonymous readback of all 15 files](/research/safe-testing-frontier/publication-record.json)
+
 ## Safe sequential testing
 {: #safe-exploration-cost }
 
@@ -609,7 +626,7 @@ TA-TR-2026-28 · Version 1.0 · 13 December 2026 · Hongju Liu · English mathem
 
 How much more must a sequential test pay to perform well in all environments at once? Under a common bound on the probability of an unsafe experiment or an incorrect answer, the worst ratio of leading sample costs grows linearly with the number n of environments. The paper gives a finite linear program and bounds the ratio between (floor(n/2)+1)/2 and 3n/8+5/2 in the worst case. The lower bound on the supremum holds even with binary observations whose probabilities lie between 1/4 and 3/4.
 
-The sharp coefficient remains open. This preprint received substantial ChatGPT assistance. It has not undergone independent peer review and does not amend the Accord.
+This paper left the sharp mean coefficient open. [Paper 29](/research/safe-testing-frontier/) gives the value 1/4 in the stated asymptotic regime. This preprint received substantial ChatGPT assistance. It has not undergone independent peer review and does not amend the Accord.
 
 - [DOI 10.5281/zenodo.25146932](https://doi.org/10.5281/zenodo.25146932) · [Read the paper](/research/safe-exploration-cost/published/safe-exploration-cost-v1.0.pdf) · [Overview and citation files](/research/safe-exploration-cost/)
 - [Zenodo record](https://zenodo.org/records/25146932) · [Anonymous readback of all 13 files](/research/safe-exploration-cost/publication-record.json)
@@ -882,7 +899,7 @@ This category is reserved for work produced outside project control by independe
 ## Citation boundary
 {: #citation-boundary }
 
-Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 39 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
+Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 40 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
 
 For **TA-TR-2026-01 v1.1 only**, the preferred paper DOI is [10.5281/zenodo.21699878](https://doi.org/10.5281/zenodo.21699878). The earlier DOI `10.5281/zenodo.21675727` identifies a project-level metadata record, not the preferred citation for Paper 01 or the indexed series.
 
