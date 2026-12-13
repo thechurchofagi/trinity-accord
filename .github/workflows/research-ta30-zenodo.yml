@@ -1,0 +1,65 @@
+name: TA30 drift and sequential testing preprint - reserve or publish exact edition
+on:
+  push:
+    branches: [research/price-of-drift-v1-20261213]
+    paths:
+      - research/price-of-drift/AUDIT-RECEIPT.json
+      - research/price-of-drift/PUBLISH-AUTHORIZATION.json
+      - research/price-of-drift/publication.py
+      - .github/workflows/research-ta30-zenodo.yml
+permissions:
+  contents: write
+concurrency:
+  group: ta30-price-of-drift-zenodo-v1
+  cancel-in-progress: false
+jobs:
+  publication:
+    if: >-
+      github.repository == 'thechurchofagi/trinity-accord' &&
+      (contains(github.event.head_commit.message, '[ta30-prepare]') ||
+       contains(github.event.head_commit.message, '[ta30-publish]') ||
+       contains(github.event.head_commit.message, '[ta30-readback]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Record toolchain provenance
+        run: |
+          python3 scripts/toolchain_provenance.py > "$RUNNER_TEMP/toolchain-provenance.json"
+          cat "$RUNNER_TEMP/toolchain-provenance.json"
+      - name: Verify author policy, source and finite checks
+        working-directory: research/price-of-drift
+        run: |
+          set -euo pipefail
+          python3 publication.py preflight
+          python3 audit_joint.py | diff -u audit_joint.txt -
+          python3 ordered.py | diff -u ordered.txt -
+          python3 variation_bounds.py | diff -u variation_bounds.txt -
+          python3 variation_paths.py | diff -u variation_paths.txt -
+          python3 erasure_check.py | diff -u erasure_check.txt -
+      - name: Reserve one DOI after source review
+        if: contains(github.event.head_commit.message, '[ta30-prepare]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/price-of-drift/publication.py prepare
+      - name: Verify DOI-bound manifest and first page
+        if: contains(github.event.head_commit.message, '[ta30-publish]')
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 research/price-of-drift/publication.py verify
+      - name: Publish only the reviewed reservation
+        if: contains(github.event.head_commit.message, '[ta30-publish]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/price-of-drift/publication.py publish
+      - name: Anonymous public metadata, file and DOI checks
+        if: contains(github.event.head_commit.message, '[ta30-publish]') || contains(github.event.head_commit.message, '[ta30-readback]')
+        run: python3 research/price-of-drift/publication.py readback
+      - name: Preserve operation receipts on this branch
+        if: always()
+        run: python3 research/price-of-drift/publication.py persist

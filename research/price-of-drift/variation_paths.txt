@@ -1,0 +1,5 @@
+Contractions 12500 subsequences with repetitions 31250
+Independent rounding: variation 1/100 becomes 1/4
+Survey window inequalities 19683
+Terminal likelihood identities 4096 shifted decision nodes 48
+Allocation rounding checks 7080

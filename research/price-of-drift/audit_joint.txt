@@ -1,0 +1,6 @@
+Graph size constraints and maximality: 144196
+Charge paths: answer max 7 of 9, type max 15 of 15
+Erasure identities and floor: 2420
+Scalar entropy inequality: 10000 pairs
+S 25.000 C 75.000 V used 0.000800000000 floor ceiling 1.0355622603
+Full-support analytic example: ratio lower approx 2.99939668
