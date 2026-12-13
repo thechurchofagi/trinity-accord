@@ -1,7 +1,5 @@
 {
-  "state": "PUBLICATION_INTENT_FOR_RESERVED_RECORD",
-  "record_id": 25142319,
+  "state": "SUBMITTED_AWAITING_READBACK",
   "doi": "10.5281/zenodo.25142319",
-  "expected_manifest_sha256": "054dc826adcfe45ffe00cf7c341d037f7498cf5ad8aecfa948f38ca25a9a599f",
-  "new_record_creation": false
+  "record_id": 25142319
 }
