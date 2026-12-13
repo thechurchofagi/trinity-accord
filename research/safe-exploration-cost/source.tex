@@ -1,0 +1,266 @@
+% Compile twice with XeLaTeX or pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=teal,pdfauthor={Hongju Liu},pdftitle={The cost of a common policy in safe sequential testing}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}\raggedbottom
+\fancyhead[L]{\sffamily\small\color{teal}Statistics\quad /\quad Sequential decisions}
+\fancyhead[R]{\sffamily\small\color{teal}13 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}TA-TR-2026-28 v1.0\quad /\quad Unrefereed}
+\fancyfoot[R]{\sffamily\small\thepage\ /\ 12}
+\newcommand{\head}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\Theta}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+{\sffamily\bfseries\LARGE The cost of a common policy in\\safe sequential testing\par}
+{\sffamily\small
+\textbf{Hongju Liu}\\
+Independent researcher, Shenzhen, China\\
+Author contact: liuhongju3@163.com\\
+TA-TR-2026-28 v1.0\quad $\cdot$\quad Mathematical preprint\quad $\cdot$\quad 13 December 2026\\
+\textbf{DOI:} \href{https://doi.org/DOIBIND}{DOIBIND}\par}
+\textbf{Abstract.} Two sequential tests may both be reliable in every environment and yet pay very different costs in a given one. How much is lost if a single test must be economical everywhere? We study finite models where an unsafe experiment ends the test in failure. A linear program over trees gives both the minimax and the pointwise leading costs, with an additive error of order $\sqrt{\log(1/\delta)}$ at risk $\delta$. With $n$ environments the worst ratio lies between $(\lfloor n/2\rfloor+1)/2$ and $3n/8+5/2$. The lower bound on the supremum persists for Bernoulli parameters in $[1/4,3/4]$. A tentative estimate may guide sampling long before it can justify exposing another environment to risk.
+
+\head{1\quad What does a common policy cost?}
+An auditor has several possible tests of a system. A test may itself cause irreversible harm in one possible state of the system. Cheap preliminary evidence can help the auditor choose which risk to investigate first. It takes stronger evidence to proceed as though that risk had been excluded. How expensive can the choice of investigation order become?
+
+Let $\T$ have $n$ elements. One unknown $\theta\in\T$ is fixed. Experiment $e$ is safe on $H_e\subseteq\T$. Outside $H_e$ it fails immediately. Inside it the conditional observation law given the past and $e$ is the known $P_\theta^e$ on a finite alphabet. Answer $a$ succeeds on $G_a\subseteq\T$. Both menus are finite, with at least one answer. There is no free abstention. A randomized policy knows the model, uses the observed history, and terminates almost surely in each environment. Let $T$ count attempted experiments. Write $\Pi_\delta$ for policies whose probability of failure, either an unsafe experiment or an incorrect answer, is at most $\delta$ in \emph{each} environment. Set
+\[
+ M_\delta=\inf_{\pi\in\Pi_\delta}\max_\theta\E_\theta^\pi T,\qquad
+ m_{\theta,\delta}=\inf_{\pi\in\Pi_\delta}\E_\theta^\pi T,\qquad L=\log(1/\delta).
+\]
+The second optimization may favor $\theta$ but the resulting policy still has to protect all environments. Both benchmarks use the same risk requirement. All logarithms are natural.
+
+\newpage
+\head{2\quad Results and feasibility}
+For nonempty $C\subseteq\T$, let $S(C)=\{e:C\subseteq H_e\}$. Call $C$ covered if some $G_a$ contains it. Call it blocked if it is uncovered and every $e\in S(C)$ has constant law over $C$, allowing $S(C)$ to be empty.
+
+\textbf{Theorem 1.} Arbitrarily small risk is possible exactly when there is no blocked set. In that case the finite programs in Section 3 attain values $V,v_\theta$ satisfying, as $\delta\downarrow0$ for each fixed model,
+\[
+ M_\delta=VL+O(\sqrt L),\qquad m_{\theta,\delta}=v_\theta L+O(\sqrt L).
+\]
+Write $W=\max_\theta v_\theta$. Then $V=0$ iff $W=0$ iff a zero-risk policy exists.
+
+\textbf{Theorem 2.} Let $b$ be the largest class of identical law vectors on $S(\T)$. Then
+\[
+ W\le V\le W\min\{(b+1)/2,\ b/4+n/8+5/2\}.
+\]
+For $n\ge2$ let $\Gamma_n$ be the supremum of $V/W$ over feasible models with $W>0$. Write $\Gamma_n^{\rm coin}$ for the restriction to binary observations whose safe success probabilities belong to $[1/4,3/4]$. Then
+\[
+ \frac{\lfloor n/2\rfloor+1}{2}\le \Gamma_n^{\rm coin}\le\Gamma_n
+ \le\min\{n/2,\ 3n/8+5/2\}.
+\]
+In particular, the worst ratio grows linearly. This concerns the ratio of leading coefficients. Constants in the error terms need not be uniform in the model.
+
+\textbf{Proof of feasibility.} In a blocked set couple the runs using common private randomness and identical observations until the first choice unsafe or incorrect for some member. Such a choice occurs almost surely since the policy terminates and there is no common answer. At least one coupled run fails, so the largest risk is at least $1/|C|$. This is sharp for a menu with no experiments and one answer missing each singleton.
+
+Conversely, begin with all environments. Stop at a covered set. Otherwise some common safe experiment separates the remaining candidates by their laws. Estimate its law from fresh draws and retain a nearest class in maximum coordinate distance, breaking ties deterministically. There are at most $n-1$ reductions. Finiteness gives a positive minimum separation whenever needed. Coordinatewise Hoeffding bounds and a union bound give total error at most $\delta$ using $O(1+L)$ samples in the worst case. Until the first estimation error every choice is safe. This also gives a fallback policy.\done
+
+\newpage
+\head{3\quad Two sets at each node}
+Start with $B=C=\T$. The set $C$ contains the environments still protected. The nonempty $B\subseteq C$ records which environments follow this branch if law vectors are read exactly. Such a reading is a device for computing leading costs. Section 5 implements it with data.
+
+\textbf{Split.} Partition $B$ by equality of the vector $(P_\theta^e:e\in S(C))$. Continue separately in each class, still denoted by $B$. Keep $C$ unchanged. If $C$ is covered, finish with a common answer.
+
+\textbf{Delete.} Otherwise choose $\nu\in C\setminus B$, and assign masses $x_{u,e}\ge0$ to experiments $e\in S(C)$ at this node $u$. Delete $\nu$ from $C$ and split again. Write $d_e(i,j)=D_{\rm KL}(P_i^e\Vert P_j^e)$ for safe pairs, infinite if some outcome possible under $i$ is impossible under $j$. For any $i\in B$ impose
+\begin{equation}
+ \sum_{w\preceq u}\sum_{e\in S(C_w)} x_{w,e}d_e(i,\nu)\ge1,
+ \label{budget}
+\end{equation}
+unless some $e\in S(C)$ has $d_e(i,\nu)=\infty$, in which case no constraint is imposed here. The sum includes $u$. The exception avoids multiplying zero by infinity. Along the path, safe menus grow and members of $B$ agree on all the earlier laws. Thus the choice of $i$ is immaterial. One sample allocation can help several deletions.
+
+\textbf{Optimization.} A shape $r$ specifies all choices except masses. There are finitely many shapes since every deletion shrinks $C$. Without blocked sets we can always proceed. If $B=C$ after a split, $C$ is covered. Each $\nu$ outside $B$ was separated earlier and still differs on some available experiment, so each constraint can be met at finite cost.
+
+Mix shapes with probabilities $p_r$. Substitute $y_{r,u,e}=p_rx_{u,e}$ into (\ref{budget}), replacing its right side by $p_r$. Require nonnegativity and $\sum_r p_r=1$. Minimize $V$ subject to these conditions and
+\[
+ \sum_r\sum_{u\in{\rm path}_r(i)}\sum_{e\in S(C_u)}y_{r,u,e}\le V
+ \quad(i\in\T).
+\]
+A finite linear program with finite optimum attains it. Discard zero-weight shapes and divide by positive weights to recover trees. Keeping just the cost inequality for $i$ gives $v_i$. A single tree attains this minimum by averaging. The inequality $W\le V$ follows. The programs need not be computationally small.
+
+\newpage
+\head{4\quad A converse that preserves shared decisions}
+Fix a policy in $\Pi_\delta$. On the run under $i$, consider the first choice that would fail under $j\ne i$. Include the choice itself, before any observation from it. Let $J$ mean that this choice occurs, is acceptable under $i$, and all previous experiments were safe for both with finite $d_e(i,j)$. Write $Z$ for the preceding log likelihood ratio of $i$ to $j$ and $D$ for the sum of the preceding divergences on $J$. For $t\ge0$,
+\[
+ \Prb_i(J,Z<L-t)\le e^{L-t}\Prb_j(\text{failure})\le e^{-t}.
+\]
+Indeed, sum over disjoint first-choice prefixes. Policy factors cancel and finite divergence ensures absolute continuity in the required direction. Integrating gives $\E_i[{\bf1}_J(L-Z)_+]\le1$.
+
+Stop the centered log likelihood sum before either run would fail, before a terminal choice or before a term of infinite divergence. Finite alphabets and menus bound the conditional second moments by a common $c$ on the retained terms. Truncating after $k$ experiments and using orthogonality gives second moment at most $c\E_i(T\wedge k)$. Fatou's lemma and Cauchy--Schwarz, using that the stopped sum equals $Z-D$ on $J$, give
+\begin{equation}
+ \E_i[{\bf1}_J(L-D)_+]\le 1+\sqrt{c\E_i T}. \label{deficit}
+\end{equation}
+
+\textbf{Extraction.} Couple all runs by common policy randomness and fresh common uniforms at each time, using identical samplers for equal laws. All succeed on an event $F$ of probability at least $1-n\delta$. On $F$ split as in Section 3. Within a class, histories agree while experiments are common safe. Record their counts at the node. When the next choice would fail for some members of $C$, delete those members one by one, retaining the pending choice across any new splits. None belongs to the current class, by success. Prune at any covered $C$. Every deletion is a first dangerous choice for the deleted member along this history. No experiment is counted twice on a path.
+
+Use counts as masses with right side $L$. Repair any deficit at the deletion by adding mass on an available distinguishing experiment. Where needed the finite positive divergences have a positive minimum. On path $i$ use $i$ as representative in (\ref{deficit}) at every repair. Each $j$ occurs at most once, so the expected repair cost weighted by $\mathbf1_F$ is $O(1+\sqrt{\E_i T})$. The repair can be fixed independently of the representative since laws agree. Average conditional on $F$ and shape, then divide by $L$. This yields a feasible mixture. Thus $VL\Prb(F)\le M+O(1+\sqrt M)$ for $M=\max_i\E_i T$, and the analogous bound holds for $v_i$ using only $\E_i T$. For near minimizers the relevant cost is $O(L)$ by Section 2. These are the required lower bounds.
+
+\newpage
+\head{5\quad Implementing the tree}
+Draw a tree from an optimal finite mixture. At each split estimate all current safe laws with $\lceil\sqrt L\rceil$ fresh samples per experiment. Choose a nearest class in maximum coordinate distance. On the intended path the chance of a wrong choice at any one split is $O(\exp(-c_0\sqrt L))$ for some $c_0>0$. These observations guide routing only. Take $\lceil Lx_{u,e}\rceil$ planned observations of each experiment.
+
+\textbf{Deletion test.} Before deleting $j$, choose a fixed representative $i$ of the selected class. In the infinite-divergence case, try the witnessing experiment $\lceil\sqrt L\rceil$ times and require an outcome impossible under $j$. Otherwise use the log likelihood ratio $Z$ of $i$ against $j$ on all planned samples along the path. Require $Z\ge q=\log(2n^2/\delta)$. If short, take a fresh batch on an available experiment with $0<d=d_e(i,j)<\infty$, of size
+\[
+ k=\left\lceil 2((q-Z)_++\sqrt L)/d\right\rceil.
+\]
+Add its log likelihood ratio to $Z$ and require the same threshold. If evidence fails, arithmetic is undefined, or a batch would exceed a fixed sufficiently large cap $K L$, switch immediately to the Section 2 policy with fresh data, all environments and risk $\delta/2$. Take this fallback at most once.
+
+\textbf{Risk.} For each ordered pair $(i,j)$ multiply likelihood ratios on planned samples while both remain protected, including a supplementary batch only for that pair. Skip all routing samples. Inclusion is predictable. Under $j$ each included factor has conditional mean at most one, since the numerator law gives mass at most one to the denominator support. Freeze at deletion of either member or exit. Thus the nonnegative product, initially one, crosses $e^q$ with probability at most $e^{-q}$ by stopping at the first crossing and truncating. A valid finite test uses precisely that product. A true $j$ cannot produce its own impossible outcome. Before the first false deletion all choices protect the truth. A union bound over pairs plus fallback risk gives $\delta$.
+
+\textbf{Cost.} Generate the intended path's independent samples in advance, without conditioning on passing earlier tests. At a finite test the representative has the true laws there and earlier. The planned sum has mean at least $L$ and variance $O(L)$. Thus $h=(q-Z)_+$ has expectation $O(\sqrt L)$ and is deterministically $O(L)$ there, so the cap need never bind there. Given the planned samples the batch adds mean at least $2(h+\sqrt L)$ with variance $O(h+\sqrt L)$. Chebyshev bounds failure by $O(1/\sqrt L)$. A missed support witness has exponentially small probability in $\sqrt L$.
+
+\newpage
+There are finitely many nodes. On the intended path expected overhead is $O(\sqrt L)$, including routing and rounding. Any deviation or fallback costs at most $O(L)$ extra and occurs with probability $O(1/\sqrt L)$. This proves both upper estimates of Theorem 1.
+
+\head{6\quad When the logarithmic cost disappears}
+Starting at $C_0=\T$, iterate for each $i$
+\[
+ C_{t+1}=\{j\in C_t:\supp P_i^e\subseteq\supp P_j^e
+                         \text{ for all }e\in S(C_t)\}.
+\]
+The sets stabilize at $R_i$ containing $i$. If $W=0$, take a tree with zero cost on $i$. Every deletion there requires a support witness. Inductively $R_i$ stays protected, since whenever $R_i\subseteq C$, all experiments safe on $C$ are safe on $R_i$ and cannot witness against any member of $R_i$ under $i$. The final answer therefore covers $R_i$.
+
+Conversely, if each $R_i$ is covered, cycle through all currently common safe experiments, removing candidates only on impossible outcomes and stopping at coverage. Under $i$ the current set always contains $i$. Any set containing $i$ stable under the displayed update lies inside $R_i$, by monotonicity of the update under set inclusion. Thus at an uncovered set there is a positive probability of a strict reduction each round, uniformly bounded below by finiteness. There are at most $n-1$ reductions. This gives finite expected time and zero risk.
+
+Even without assuming finite mean, a zero-risk policy must cover $R_i$ at every terminal history of positive probability under $i$. By induction that history is possible throughout $R_i$, since zero risk forces common safety at each step and support inclusion preserves possibility. Hence zero risk implies the preceding finite-mean construction applies and $V=0$. Together with $W\le V$ this proves Theorem 1.\done
+
+\head{7\quad Reusing a path after other deletions}
+Work now entirely in the tree model. For each target $i$ fix its path in a tree attaining $v_i$. Call this list of law comparisons, allocations, deletions and final answer its program. From any current state, replay the program from its beginning. At each comparison use just the law coordinates requested by the original path. Stop replay on the first disagreement with $i$, keeping those labels for routing. A complete match permits the original answer.
+
+\newpage
+\textbf{Why replay is legal.} At each matched step the current protected set is contained in the original protected set at that step. Indeed, reproduce every allocation and skip only deletions already performed. Thus the requested experiments are available. All environments following the replay so far agree with $i$ on the laws used for the allocations. Each new deletion is outside the active class by the original separating comparison, and has the original certificate or stronger. Earlier contributions from other programs are nonnegative. If coverage occurs, stop early.
+
+This description allows unused law coordinates to be ignored. In a fully split tree copy the continuation into each finer class. Allocations attached to skipped deletions can be carried forward to the next actual deletion, since menus only grow, or discarded if never needed. Comparisons without intervening deletions are all determined by the current split. These operations give an ordinary Section 3 tree of no higher cost. Finite random choices may be sampled in advance. Each replay costs at most $W$.
+
+Trying the programs of a group of $k$ possible targets in uniform random order costs at most $(k+1)W/2$ in expectation for each member, since its own program succeeds. This proves the first upper bound after the initial split. If $W>0$, then $b<n$ by feasibility. If $W=0$ the conclusions already follow from Section 6.
+
+\head{8\quad Counting targets and deletions together}
+Assume $W>0$ and measure costs in units of $W$. For any active group $B$ of size $k$, allowing prior deletions, we prove by induction an expected cost bound for every member of
+\[
+ f(k)=k/4+n/8+5/2 .
+\]
+For $k\le7$ use the random order above. For $k\ge8$, classify members of $B$ by the outcome of replaying a target's program in isolation from the root. Outcomes are complete agreement or the first differing step together with the full differing law vector at that step. If some target in $B$ has all disagreement classes of size at most $k-4$, play that program. Agreement finishes. On disagreement use induction, since $1+f(k-4)=f(k)$. Any further splitting or earlier coverage can only help.
+
+Otherwise every $i\in B$ has a unique disagreement class $U_i$ of size greater than $k-4$. Put $F_i=B\setminus U_i$, so $i\in F_i$ and $|F_i|\le3$. Cut the program just after reading the comparison where $U_i$ disagrees, before the next allocation. Let $D_i$ be the set of original deletions before this comparison. Every member of $U_i$ matched until that step, so
+\[
+ i\notin D_i,\qquad D_i\cap B\subseteq F_i .
+\]
+
+\newpage
+\textbf{What the prefix buys.} Run this prefix against any surviving subset of $B$. An earlier disagreement or a different final vector from that of $U_i$ restricts the group to $F_i$. Call this a hit. Finish a hit by random order at expected cost at most two. On the other outcome, called a miss, the active group lies in $U_i$ and all $D_i$ have been deleted. A miss removes $F_i$ only from consideration as targets. Its members outside $D_i$ may still need protection.
+
+If all $D_i$ have already been deleted, this hit-or-miss comparison costs zero. The current menu includes $S(\T\setminus D_i)$, which contains all earlier comparison coordinates. No surviving target belongs to $D_i$. Thus the final vector alone determines membership in $U_i$. This remains true if some extra deletions have occurred.
+
+\textbf{Two schedules.} Greedily select prefixes whose $F_i$ contain at least two targets outside the union of previously selected sets. Stop when none remains. Let $h$ be the number selected, $R$ the complement of their union in $B$, and $s=|R|$. Then
+\[
+ 2h+s\le k,\qquad F_i\cap R=\{i\},\quad D_i\cap R=\varnothing\quad (i\in R).
+\]
+The last property also holds for the deletion sets of selected prefixes, by construction. Count only cost through the first hit, or earlier termination.
+
+First, randomly permute the $h$ selected prefixes and the $s$ own prefixes of $R$. Every target has a designated prefix guaranteeing a hit if still active. Its mean position bounds cost by $(h+s+1)/2$.
+
+Second, start with the $h$ selected prefixes. Use the free comparison whenever possible. On the continuing sequence of misses let $a\le h$ prefixes be paid. Each paid prefix on this sequence deletes at least one new member outside $R$. Now play prefixes indexed by $R$ with at least two still protected members of $D_i$, until none remain. If $\ell$ are played, at most $n-s-a-2\ell$ protected members outside $R$ remain. Read all free comparisons. Group remaining targets by the single still protected member of their $D_i$. Randomly order the groups and play one representative prefix per group. A miss makes the comparisons of that entire group free, so read them immediately. Each target is reached by its group's turn. Expected cost is at most
+\[
+ a+\ell+(n-s-a-2\ell+1)/2\le(n-s+h+1)/2.
+\]
+The following convention also handles a hit during a preliminary phase.
+
+\newpage
+Formally, construct the schedule even if no target realizes all misses. Maintain a set of deleted indices initialized with previous deletions. At each scheduled prefix adjoin its $D_i$ as if it missed, even if this fiction would leave an empty active group. Use only this set to decide which comparisons are free and how to form groups. Until the first hit or termination, the accounting agrees with actual deletions. The hit itself costs at most its scheduled price. This justifies using the same counts for every target.
+
+Choose the better schedule and add the expected cost of finishing a hit once. Using $h\le(k-s)/2$ gives
+\[
+ 2+\frac{h+1+\min(s,n-s)}{2}
+ \le \frac52+\frac k4+\frac12\min(s,n-s)-\frac s4
+ \le \frac52+\frac k4+\frac n8.
+\]
+The last expression bounds both sides of the break at $s=n/2$. This completes the induction. Apply it to each initial class to obtain the second upper bound.\done
+
+\head{9\quad A matching order of growth with noisy binary data}
+Take $2m$ environments $X_i,Z_i$, $1\le i\le m$, and require the exact name as answer. Choose $0<u\le1/4$. Each safe observation is Bernoulli. Row $i$ of each type is given by
+\[
+\begin{array}{c|c|l}
+ & H_e&\Prb(1)\\ \hline
+ s_i&\T&1/2+u\text{ at }Z_i,\quad 1/2-u\text{ elsewhere}\\
+ t_i&\T\setminus\{Z_i\}&3/4\text{ at }X_i,\quad1/4\text{ elsewhere on }H_e .
+\end{array}
+\]
+Write $d=2u\log((1/2+u)/(1/2-u))$ and $D=(\log3)/2$. These are the divergences in either direction for the two respective rows. The initial split separates each $Z_i$ and leaves the $X$ group intact.
+
+Under $Z_i$ mass $1/d$ on $s_i$ excludes all rivals. In the $X$ group take any permutation of the indices. Spend $1/d$ on $s_i$ to delete $Z_i$ at its turn, then split using $t_i$. On the $X_i$ branch mass $1/D$ on $t_i$ excludes all remaining rivals. Continue the order on the other branch. This is feasible even for the final singleton, where some mass may be unnecessary. Placing a favored target first and, separately, taking a uniform order give
+\[
+ W\le 1/d+1/D,\qquad V\le (m+1)/(2d)+1/D .
+\]
+
+\newpage
+\textbf{Why a common policy pays for search.} In any feasible tree follow the as yet unseparated $X$ members. Until $Z_i$ is deleted the test $t_i$ is unavailable. Tests already available have identical laws on the unseparated members. At the deletion of a new $Z_i$ along this branch, the only available test distinguishing it from a still unseparated $X$ is $s_i$. Indeed every available $t_j$ has low parameter for both. So mass at least $1/d$ must already have gone to that particular row, even if paid earlier. Each deletion of this kind releases at most one new $X$ from the common order. The last $X_i$ also has to exclude its own $Z_i$ to finish. Thus the $m$ paths, in order, cost at least $1/d,2/d,\ldots,m/d$. For $m\ge2$, every $X_i$ must also exclude another $X_j$. Only $t$ rows distinguish this pair, with divergence at most $D$, so their total mass is at least $1/D$ on each path. The same argument plus exclusion of $Z_i$ applies pointwise. Averaging over targets and then trees gives exact values for $m\ge2$,
+\[
+ V=(m+1)/(2d)+1/D,\quad W=1/d+1/D,\quad
+ V/W=1+\frac{m-1}{2(1+d/D)} .
+\]
+For odd $n=2m+1$, add $Y$ with low parameters on all original rows and a universally safe row with parameter $3/4$ there and $1/4$ elsewhere. The lower argument is unchanged. At $Y$ use mass $1/D$ on the extra row. Every old path excludes $Y$ by its existing high row, so the same formulas hold for $m\ge2$. Let $u\downarrow0$ after taking fixed-model asymptotics. For $m=1$ the ratio bound of one is automatic. This proves Theorem 2.\done
+
+\textbf{A deterministic final test.} With even $n$, set $u=1/4$ and replace the high and low parameters on $t_i$ by one and zero. The search lower bound still holds. The last identification after releasing $t_i$ now has a support witness against every remaining rival at $X_i$. Conversely at $X_i$ exclusion of $Z_i$ requires mass $1/d$ on $s_i$ since no other row safe for both distinguishes this pair. Consequently
+\[
+ V=(m+1)/(2d),\qquad W=1/d.
+\]
+With eight environments the common coefficient is exactly $2.5$ times the worst pointwise coefficient. In contrast, if the initial safe law vectors are all distinct, Theorem 2 gives $V=W$.
+
+\head{10\quad A direct finite-risk check}
+For the exact example introduce a comparison process with every $s_j$ low and every $t_j$ returning zero. It need not terminate. Let $J_i$ be the event that at the first choice of $t_i$ or any answer, the choice is $t_i$ or answer $X_i$. The event requires a finite such time. Until that choice the comparison law agrees with $X_i$. Under $Z_i$ this choice fails.
+
+\newpage
+Let $N_i$ count $s_i$ observations before that choice, using the whole stream if it never occurs. Under the comparison law $\Prb_0(J_i)\ge1-\delta$. Against $Z_i$, only $s_i$ contributes to the prefix log likelihood ratio, and its likelihood factor is at most three. For integers $q\ge1$,
+\[
+ \Prb_0(J_i,N_i<q)\le3^{q-1}\delta .
+\]
+With probability at least $[1-m\delta(1+3^{q-1})]_+$ all $J_i$ occur with $N_i\ge q$. Order the $m$ choices in time on this event. A terminal choice can be last only, and can serve just one remaining index. Before the $j$th choice at least $jq$ experiments have occurred, since the counted rows are distinct. For each index its prefix length under the comparison law has the same distribution as under $X_i$ and is bounded there by $T$. Summing gives
+\[
+ \max_i \E_{X_i}T\ge q\frac{m+1}{2}[1-m\delta(1+3^{q-1})]_+ .
+\]
+This finite-risk bound illustrates the shared ordering without the linear program. Its likelihood bound is deliberately coarse and does not recover the sharp leading constant.
+
+\head{11\quad Relation to earlier work and limits}
+Controlled sensing [1] studies experiment choice in sequential testing. Pure exploration with multiple answers [2] treats overlapping sets of correct decisions. Safe best-arm identification [3,4] constrains exploration under unknown parameters. In particular, [4] studies the additional cost of safety. Our comparison keeps the safety requirement on \emph{both} sides. The difference is where the infimum over policies sits relative to the maximum over environments.
+
+The distinction between value one and almost-sure success has broader precedents in multiple-environment decision processes [5]. Here a static state and independent draws permit explicit subset and support tests. The change-of-measure and concentration arguments use standard sequential testing tools [6--8]. The proposed contributions are the shared tree characterization for this failure rule, its two-sided error estimate, and the quantitative bounds for the cost of a common policy.
+
+The model assumes known laws, one fixed state, fresh conditional observations and a finite menu. It does not certify the safety of a changing or strategic AI system. A remaining mathematical problem is to determine whether $\Gamma_n/n$ converges and whether its limit is $1/4$. The same questions apply under the bounded Bernoulli restriction. The lower construction lets a separation tend to zero and gives no uniform small-risk approximation at vanishing separation.
+
+\newpage
+\head{References}
+[1] S. Nitinawarat, G. Atia and V. V. Veeravalli. Controlled Sensing for Multihypothesis Testing. 2013 revision. \href{https://arxiv.org/abs/1205.0858}{arXiv:1205.0858}.
+
+[2] R. Degenne and W. M. Koolen. Pure Exploration with Multiple Correct Answers. 2019. \href{https://arxiv.org/abs/1902.03475}{arXiv:1902.03475}.
+
+[3] Z. Wang, A. J. Wagenmaker and K. Jamieson. Best Arm Identification with Safety Constraints. \href{https://proceedings.mlr.press/v151/wang22h.html}{PMLR 151, 9114--9146}, 2022.
+
+[4] X. Shang, I. Colin, M. Barlier and H. Cherkaoui. Price of Safety in Linear Best Arm Identification. 2023. \href{https://arxiv.org/abs/2309.08709}{arXiv:2309.08709}.
+
+[5] K. Chatterjee, L. Doyen, J.-F. Raskin and O. Sankur. The Value Problem for Multiple-Environment MDPs with Parity Objective. 2025. \href{https://arxiv.org/abs/2504.15960}{arXiv:2504.15960}.
+
+[6] E. Kaufmann, O. Capp\'e and A. Garivier. On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models. \href{https://jmlr.org/papers/v17/kaufman16a.html}{JMLR 17(1), 1--42}, 2016.
+
+[7] W. Hoeffding. Probability Inequalities for Sums of Bounded Random Variables. 1963. \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+[8] S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon. Time-uniform Chernoff bounds via nonnegative supermartingales. 2018. \href{https://arxiv.org/abs/1808.03204}{arXiv:1808.03204}.
+
+\head{Checks, authorship and scope}
+The accompanying Python scripts check the permutation calculation, structural properties of the example and the two schedules on finite set systems. The proofs above carry the universal claims. The computations are illustrations and regression checks.
+
+Hongju Liu is the author of record. OpenAI ChatGPT substantially assisted in formulating the problem, deriving the results, checking the arguments, writing the code and preparing this manuscript. The review was internal. The preprint has received no independent peer review or formal proof verification. No assertion of historical priority is made.
+
+This independent mathematical study does not amend the Trinity Accord. Original contributions are released under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} to the extent rights are held. Copyright 2026 Hongju Liu.
+\label{last}
+\end{document}
