@@ -1,23 +1,30 @@
 {
+  "arweave_tx_id": "PJZwQIG4KDfZA5bIx7T1_pyNiZ-31FtX6P5nX3iG-GY",
+  "arweave_url": "https://arweave.net/PJZwQIG4KDfZA5bIx7T1_pyNiZ-31FtX6P5nX3iG-GY",
   "batch": "2026-12-13-paper28-v10",
+  "bundle_sha256": "8c705314c1e9f814e9ecd0a4fdfe8e37f3b86c08022e81a5a3c571fbbee960e8",
   "files": [
     {
-      "bitcoin_heights": [],
+      "bitcoin_heights": [
+        979946,
+        979948,
+        979973
+      ],
       "bytes": 100147,
       "doi": "10.5281/zenodo.25146932",
       "name": "safe-exploration-cost-v1.0.pdf",
       "pending_calendar_attestations": 4,
       "proof": "research/paper-timestamps/2026-12-13-paper28-v10/proofs/TA-TR-2026-28/safe-exploration-cost-v1.0.pdf.ots",
-      "proof_sha256": "b2ae97459077d172bb6bba6aae72dae20022a1a463c6a05e25e7e0cd08e7c38a",
+      "proof_sha256": "e3e9ddbcc7ed9a1cfeac2ba60d9c759058e5a32593baa93b4607a59ef117bb66",
       "report": "TA-TR-2026-28",
       "role": "Complete English mathematical preprint",
       "sha256": "16cc448a3b0792bdfbb3cb14c3a52f273dc805f3a100b5fb053e245f1b189543",
-      "state": "PENDING_BITCOIN"
+      "state": "BITCOIN_VERIFIED_REMOTE_HEADERS"
     }
   ],
   "paper_count": 1,
   "pdf_count": 1,
   "schema": "trinityaccord.paper-ots-status.v1",
-  "state": "WAITING",
+  "state": "ARWEAVE_READBACK_PASS",
   "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
 }
