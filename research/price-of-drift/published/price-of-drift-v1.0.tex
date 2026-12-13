@@ -1,0 +1,665 @@
+% Typeset with XeLaTeX twice. English mathematical preprint.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Hongju Liu},pdftitle={Rare outcomes and the price of drift in sequential testing}}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}\raggedbottom
+\fancyhead[L]{\sffamily\small\color{teal}Decision theory\quad /\quad Sequential experiments}
+\fancyhead[R]{\sffamily\small\color{teal}Mathematical preprint\quad 13 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}TA-TR-2026-30 v1.0\quad /\quad Unrefereed}
+\fancyfoot[R]{\sffamily\small\thepage\ /\ \pageref{last}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcounter{hdnum}
+\newcommand{\hd}[1]{\par\Needspace{6\baselineskip}\pdfbookmark[1]{#1}{section.\thepage.\arabic{hdnum}}\stepcounter{hdnum}\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\Theta}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\U}{\mathsf U}
+\newcommand{\icx}{\preceq_{\rm icx}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pathcost}{c}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+{\sffamily\bfseries\LARGE Rare outcomes and the price of drift\\in sequential testing\par}
+{\sffamily\small
+\textbf{Hongju Liu}\\
+Independent researcher, Shenzhen, China\\
+Author contact: liuhongju3@163.com\\
+TA-TR-2026-30 v1.0\quad $\cdot$\quad 13 December 2026\quad $\cdot$\quad AI-assisted preprint\\
+\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25156333}{10.5281/zenodo.25156333}\par}
+\hd{Abstract}
+An evaluator chooses experiments sequentially to return a correct answer about a fixed hidden type. We hold the error guarantee against arbitrary adaptive responses fixed and vary how much the response laws can move when measuring time.
+
+Write $S$ for the optimal stationary mean time in units of $\log(1/\delta)$ as the error tolerance $\delta$ vanishes. With $m$ experiments, at most $q$ correct answers per type and at most $K$ changes of the response vector, the sharp worst factor at any prescribed $S>0$ and any positive variation budget is $\min\{m,q,K+1\}$. This supremum holds even for three-outcome laws with full support. The excess vanishes as variation goes to zero on every fixed instance.
+
+For cumulative variation at most $V$, restrict binary probabilities to $[1/4,3/4]$. At prescribed stationary difficulty $S$ we prove that the worst \emph{relative excess} in leading time has order
+\[
+           \min\{m-1,\ n-2,\ q-1,\ K,\ V\sqrt S\}
+\]
+over instances with at most $n$ types. The matching bounds hold for $m\ge4$, $n\ge9$, $q\ge6$ and $S\ge6/\log(4/3)$. A single change suffices for a linear penalty at small budgets. At larger budgets deterministic certificate search supplies the lower bound.
+
+For three outcomes with a common probability floor $\beta\le1/5$, the same order holds with $V\sqrt{S/\beta}$ in place of $V\sqrt S$ when $4\beta S\ge6/\log(4/3)$. Thus the dependence on the floor is itself sharp up to constants in this regime.
+
+We establish existence of the leading time by a finite game on admissible histories. This argument allows support zeros and overlapping compact convex response sets. In the binary model the cost is continuous at every finite variation budget.
+
+\hd{What drives the loss?}
+Changing laws can force an evaluator to abandon evidence gathered for a particular answer. The number of alternative conclusions, the available observations and the permitted motion impose separate limits on this cost. For example, take three experiments, three answers, two changes, initial difficulty 25 and variation budget 0.001. With three outcomes per experiment the worst factor is three. If every outcome has probability at least $1/6$, the factor is below 1.036. Sections 7.2--7.3 give both calculations.
+
+
+
+\newpage
+\hd{Introduction}
+Consider a test that may report either an entire row of ones in a binary array or a specified zero in each row. On a two-by-two array, every pair of positions supports exactly one acceptable form of evidence. Once an evaluator has invested in a pair, a system that sees the sequence of tests can change one conditional probability. The evaluator must then decide whether to keep testing a less informative position or leave part of its work unused. Section 6 makes this argument quantitative while allowing the evaluator to randomize privately.
+
+A fixed type specifies which answers are correct and which observation laws are admissible. Movement of those laws changes the cost of finding evidence without changing the criterion for success. The same policy class must control error against the full adaptive model for every comparison. The performance criterion alone is restricted to stationary, switching or variation-bounded responses. In particular, the stationary benchmark already pays for reliability against change.
+
+\hd{Related questions}
+Pure exploration with several correct answers [3] studies how an algorithm selects an answer and allocates samples against its alternatives. Controlled sensing with composite hypotheses [6] also combines experimental design and stopping. The allocation in Section 4 is closely related to these ideas. Its role here is to set a common scale for comparing different response paths at fixed reliability.
+
+Convex families of history-dependent observation laws occur in adversarial testing [4,7]. Sequential games with several hypotheses appear in [8]. We use convex likelihood bounds of the same kind. In the present model the evaluator also chooses the experiment, an answer may be correct at several types, and different types may share entire sets of response vectors.
+
+Variation budgets are standard in nonstationary optimization [1]. In nonstationary best-arm identification [2] a learner may seek the best cumulative reward at a fixed horizon. Here the target is a time-independent relation on types and answers, and the performance measure is a stopping time under a uniform risk guarantee. The path budget is imposed on all experiments, including unqueried ones. The switch and variation limits are simultaneous.
+
+Small total variation alone does not control relative entropy uniformly, a familiar issue in reverse Pinsker inequalities [11]. Section 5.1 uses a bound on changes of the square root of information. The common erasure identity in Section 7.2 is elementary. The additional step here is to preserve the exact stationary minimax coefficient and the adversarial lower bound simultaneously while imposing a path budget.
+
+\textbf{Organization.} Sections 1--5 give the criteria and upper bounds. Sections 6--7 give lower bounds, including the rare-observation example. Sections 8--11 justify the finite game. Section 12 proves continuity. Sections 13--14 discuss examples and scope.
+
+
+\hd{1\quad The experiment and the clocks}
+A hidden type $i$ is fixed in a finite nonempty set $\Theta$. All $m$ experiments are safe to perform. An experiment $e$ yields an observation in a finite alphabet of size at most $s$. Under $i$ the conditional law belongs to the known nonempty compact convex set $\Q_i^e$. A finite nonempty answer list specifies success sets $G_a\subseteq\Theta$. There may be many answers correct at one type.
+
+An evaluator chooses experiments sequentially and may randomize privately. It stops almost surely against all allowed responses and returns an answer. For reliability the responder can choose any allowed conditional law after seeing the public history and current experiment. No change budget limits this risk test. Let $\Pi_\delta$ contain the policies with worst error at most $\delta$ under that test. We consider feasible instances, meaning these classes are nonempty for all $\delta>0$.
+
+For the time measurement the responder chooses a vector $p_t\in\mathcal P_i=\prod_e\Q_i^e$ before the experiment at draw $t$, based on the past. The chosen component gives the conditional observation law. The initial vector is chosen before play. Write
+\[
+ d_\infty(p,q)=\max_e\frac12\sum_y|p_e(y)-q_e(y)|.
+\]
+Along every run require
+\[
+ \sum_{t\ge2}{\bf1}_{p_t\ne p_{t-1}}\le K,\qquad
+ \sum_{t\ge2}d_\infty(p_t,p_{t-1})\le V .
+\]
+Either restriction can be absent, written as infinity. $K$ is a nonnegative integer when finite. $V$ is nonnegative. At least one is finite. Strategies can be extended constantly after stopping. Let $\mathcal R_i(K,V)$ be this class.
+
+With $L=\log(1/\delta)$ and $T$ the draw count put
+\[
+ M_\delta(K,V)=\inf_{\pi\in\Pi_\delta}\max_i
+       \sup_{\sigma\in\mathcal R_i(K,V)}\E^\pi_{i,\sigma}[T/L].
+\]
+Write $C(K,V)$ for its small-error limit and $S=C(0,0)$. The two times may be optimized by different policies. All instance parameters and budgets are fixed before the small-error limit. The responder in the supremum can depend on $\delta$ and on the policy. It never observes unused private coins. Logarithms are natural.
+
+Vectors are indexed by experiment. On a binary alphabet they are identified with the success probabilities. Let $n$ bound the number of types, and $q$ bound the number of answers correct at any one type. When using actual counts take $n=|\Theta|$ and $q=\max_i|\{a:i\in G_a\}|$. Bounds are integers. The total answer list can be larger than $q$. For example, different types can have different unique correct answers.
+
+
+
+\hd{2\quad Main results}
+\textbf{Theorem 1 (existence and sharp factor).} For every feasible instance, $C(K,V)$ exists and is finite whenever at least one budget is finite. For $S>0$,
+\begin{equation}
+ 1\le C(K,V)/S\le\min\{m,n-1,q,K+1\}. \tag{1}
+\end{equation}
+For $m,q\ge1$, any prescribed $S>0$, any $V>0$ subject to the preceding budget convention, and no cap on the number of types,
+\[
+           \sup_{\rm instances} C(K,V)/S=\min\{m,q,K+1\}.
+\]
+Three outcomes suffice to attain this maximum. Requiring full support preserves the supremum without a uniform probability floor. In contrast, for each fixed finite-alphabet instance with $S>0$, $C(K,V)/S\to1$ as $V\downarrow0$. Sections 4.1--4.2 and 7.2 give the arguments. If $S$ is allowed to vary, binary observations suffice for the supremum.
+
+\textbf{Theorem 2 (joint variation bound).} Assume binary probabilities in $[1/4,3/4]$. For $S>0$ put $x=V\sqrt S$. The relative excess $C(K,V)/S-1$ is at most $27x$, and $C(K,V)/S\le(1-2x)^{-2}$ for $x<1/2$.
+
+Fix $m\ge4$, $n\ge9$, $q\ge6$, and any $S\ge S_0=6/\log(4/3)$. Write $F$ for the supremum of the relative excess over all such feasible instances with exactly $m$ experiments and stationary coefficient $S$, at most $n$ types and at most $q$ correct answers per type. Set
+\[
+                y=\min\{m-1,n-2,q-1,K,x\}.
+\]
+There is a universal $c_*>0$ such that
+\begin{equation}
+                c_* y\le F\le\min\{m-1,n-2,q-1,K,27x\} .\tag{2}
+\end{equation}
+For $K\ge1$ the lower bound $F\ge\min(1,x)/32$ holds already with four informative experiments, nine types and six answers.
+
+\textbf{Theorem 2, ternary extension.} Suppose each of three outcomes has probability at least $\beta$, with $0<\beta\le1/5$. With the same size caps and $4\beta S\ge S_0$, the supremum of the excess has order $\min\{m-1,n-2,q-1,K,V\sqrt{S/\beta}\}$ with absolute constants. See Sections 5.1 and 7.3.
+
+\textbf{Corollary 3 (binary case).} At fixed $m,n,q,S$ in Theorem 2 and $K\ge1$, $F$ tends to zero linearly with $V$. For every $V>0$, its supremum over $S\ge S_0$ is at least $c_*\min\{m-1,n-2,q-1,K\}$. This follows by increasing $S$ in (2). Section 12 also proves continuity for each fixed binary instance at positive budgets.
+
+The finite-game comparisons (9)--(10) in Sections 8--11 do not rely on Sections 4--7.
+
+
+\hd{3\quad Evidence that remains valid under adaptive responses}
+For a probability vector $z$ define the extended information
+\[
+ I_j^e(z)=\min_{q\in\Q_j^e}D_{\rm KL}(z\Vert q).
+\]
+It is lower semicontinuous by compactness. It vanishes exactly on $\Q_j^e$. For a block of $b$ draws of experiment $e$, with length chosen before the block, the empirical law $Z$ under type $j$ satisfies conditionally on the past
+\begin{equation}
+ \PP_j(Z=z)\le e^{-bI_j^e(z)},\qquad
+ \E_j e^{bI_j^e(Z)}\le(b+1)^s . \tag{3}
+\end{equation}
+Indeed for finite divergence take a minimizer $q_*$ and set $R(y)=z(y)/q_*(y)$ on the support of $z$, zero elsewhere. Differentiating along segments toward other allowed laws $q$ gives $\sum_y q(y)R(y)\le1$. The product of these factors has conditional expectation at most one. It takes the value $e^{bI_j^e(z)}$ on the specified empirical type. Infinite divergence means a symbol in the support is impossible under every allowed law, since otherwise a finite mixture covers the support. Summing over empirical types proves (3).
+
+At any sequence of verification blocks, multiply these exponential factors normalized by $(b+1)^s$. The product is a nonnegative supermartingale at block boundaries, even if other observations are ignored in between. To answer $a$ require, for every $j\notin G_a$,
+\begin{equation}
+        \sum_{\rm blocks} b I_j^e(Z)\ge L+\log c+s\sum_{\rm blocks}\log(b+1).
+        \tag{4}
+\end{equation}
+Stopping at the first threshold crossing for the true type gives error at most $\delta/c$. No union over proposed answers is needed.
+
+\textbf{Uniform fallback.} For any nonempty subset $U$ with no common answer, some experiment has empty intersection of its sets for $i\in U$. Otherwise identical laws at each experiment force error at least $1/|U|$. Thus
+\[
+ \gamma=\min_{U\ {\rm without\ a\ common\ answer}}\max_e
+     \min_z\max_{i\in U}\min(1,I_i^e(z))>0 .
+\]
+If all types have a common answer, omit this minimum and take time zero throughout.
+
+
+
+Start with all types and repeatedly choose a maximizing experiment for the remaining set. Take $\lceil 2L/\gamma\rceil$ fresh draws and erase types with information at least $\gamma$. Each block erases at least one type. Stop at a common answer, using any answer on an empty set. By (3) the risk is at most $\delta/2$ for large $L$ and the cost is at most $BL$, where $B=3|\Theta|/\gamma$. This works conditionally on any previous history. It also proves feasibility whenever the intersection obstruction is absent.
+
+\hd{4\quad Stationary plans}
+Here we allow all finite alphabets of Section 1. Write $\mathcal P=\bigcup_i\mathcal P_i$ and
+\[
+ S_*=\sup_{p\in\mathcal P}\min_a
+ \inf\left\{\sum_e u_e:u_e\ge0,\
+     \sum_e u_e I_j^e(p_e)\ge1\quad(j\notin G_a)\right\}.
+\]
+In computing this infimum waive a constraint if any of its coefficients is infinite. Arbitrarily small positive masses on all experiments justify the convention. We call the inner infimum $c(p,a)$. Impossible constraints give infinite cost. Then $S=S_*$.
+
+\textbf{Lower bound.} Fix $p$ and compare to each $j$ with only finite coefficients, using a stationary minimizing law at each experiment. On the numerator support the finitely many log likelihood increments are bounded for this fixed $p$. Before $HL$ draws for fixed $H$, a maximal martingale inequality bounds the absolute centered partial sums by $L^{2/3}$ with probability $1-o(1)$. For a terminal answer wrong at $j$ and log ratio below $L-L^{2/3}$, the probability under $p$ is at most $e^{-L^{2/3}}$ by change of measure. Hence with probability $1-o(1)$, either time exceeds $HL$ or the counts divided by $L-2L^{2/3}$ give a feasible allocation for the actual answer. The bounds are uniform over policies. Send $H$ to infinity and take the supremum over $p$. Section 3 implies $S_*<\infty$.
+
+\textbf{Plans with slack.} For any $\epsilon>0$ each $p$ admits a plan with positive masses totaling less than $S_*+\epsilon$ and strict inequalities for its answer. Scale a near-minimizer and add tiny positive masses. Lower semicontinuity and compactness give a finite cover by balls of radii $r_\ell>0$ whose plans have uniform strict slack throughout their triple-radius balls. Use $d_\infty$ on the product of simplices.
+
+
+
+First survey every experiment $\lceil\sqrt L\rceil$ times. Select a plan whose double-radius ball contains the estimate, declining if none does. Then use fresh verification blocks of lengths $\lceil L u_e\rceil$. Require (4), declining if it fails. At a stationary vector both estimates are within half the smallest radius of the true vector with probability tending uniformly to one. Thus with $c=2$ the fallback after decline contributes $o(L)$ to stationary time. This proves $S=S_*$.
+
+\textbf{Two coarse bounds.} For the bound $mS$, verify with one block of length $\lceil(S+\epsilon)L\rceil$ per experiment and seek any answer passing (4) with $c=2$. Under fully adaptive responses the vector of averages of conditional laws belongs to $\mathcal P_i$ by convexity. The empirical vector is close to this random vector with high probability by bounded martingale differences. The uniform block lengths dominate a valid strict plan. Use the fallback on failure.
+
+For finite $K$, make at most $K+1$ fresh survey and verification attempts with $c=2(K+1)$, then fall back. With high probability every completed attempt without internal change succeeds. Indeed all empirical errors from block averages are small simultaneously, whether or not changes occur. This avoids conditioning on no change. Among $K+1$ attempts one has no internal change. Let $\epsilon\downarrow0$. These arguments give the factors $m$ and $K+1$.
+
+
+\hd{4.1\quad Two ways to use the current response vector}
+For a selection rule $\phi$ on $\mathcal P$ satisfying $c(p,\phi(p))\le S$ at every $p$, put
+\[
+             q_{\rm eff}=\min_\phi\max_i|\phi(\mathcal P_i)|.
+\]
+This integer is well defined since the answer set is finite and at least one selection exists. Only restrictions to finite sets of vectors will be used. If $p\in\mathcal P_i$, every answer affordable at $p$ must be correct at $i$ because all rates against $i$ vanish. Hence $q_{\rm eff}\le q$.
+
+We prove $C(K,V)\le \min(q_{\rm eff},n-1)S$ when $S>0$. Here is the part of the game needed now. At every stage the responder reveals a vector $p$ compatible with the fixed hidden type $i$. Delete types with any infinite entry. Unless the remaining types share a correct answer, choose a grid allocation $u$ of total mass one and pay $h$ units of time. Credit $h\sum_e u_e I_j^e(p_e)$ to every remaining type $j$, deleting it at score one. Stop at a common answer or horizon $H$. By (9) an upper bound on this game time transfers to the statistical coefficient up to a factor $1+\alpha+B/H$, with $\alpha,h$ arbitrarily small at fixed $H$.
+
+
+\textbf{Accounting by answer.} Use a minimizing selection $\phi$ and fix $\epsilon>0$. At the current $p$ choose an allocation of total mass at most $S+\epsilon$ verifying $\phi(p)$ in the stationary program. For a surviving rival outside its success set no infinite coefficient is possible. At least one such rival exists, since the game is still running. Normalize the allocation to mass one. The rate against every such rival is at least $1/(S+\epsilon)$. Rounding to the grid loses at most $2mR/D_0$ in rate, with the common finite bound $R$ of Section 9. Choose the grid fine enough to leave at least $1/(S+2\epsilon)$.
+
+After $\lceil (S+2\epsilon)/h\rceil$ stages assigned to the same answer, every remaining type must accept that answer. Credits are retained across intervening stages. Along any realized path at most $q_{\rm eff}$ different answers are selected because all vectors belong to $\mathcal P_i$. Thus time cannot exceed $q_{\rm eff}(S+2\epsilon+h)$. In particular a stationary rule selecting just one answer on each type's whole response set rules out any leading loss, even when other answers are permitted.
+
+\textbf{Accounting by type.} At each nonterminal stage choose any affordable answer as above and any surviving rival $j$ rejecting it. Some experiment must give rate at least $1/(S+\epsilon)$ against $j$, by averaging with the normalized allocation. Put the entire stage on that experiment. Charging successive stages to their chosen rivals allows at most $\lceil(S+\epsilon)/h\rceil$ charges per rival. The true type cannot be charged. This proves the time bound $(n-1)(S+\epsilon+h)$.
+
+For either strategy let the discretization parameters decrease and the horizon increase as in Section 11, then let $\epsilon$ vanish. Together with Section 4 and the stationary subclass these estimates prove (1). Only this step of the upper bounds for $q$ and $n$ requires an online approximation to the current vector. Simply substituting a vector estimated once at the start would not justify the accumulation argument.
+
+\textbf{Two distinctions.} If $q=1$ or $n=2$, the cost ratio equals one. At the other extreme many nominally different answers can have identical success sets. Duplicating an answer does not increase $q_{\rm eff}$. Worst-case lower bounds under a cap on $q$ must exhibit genuine competition among the answers.
+
+
+
+\hd{4.2\quad Pointwise continuity at zero}
+For a fixed finite-alphabet instance use the strict plans of Section 4 with total mass below $S+\epsilon$, and let $r>0$ be the smallest cover radius. Suppose $V<r/4$. On the event that all survey and verification vectors differ by less than $r/4$ from their respective vectors of conditional averages, the survey lies in a double-radius ball. This follows because its vector of averages belongs to the type's product set. The two vectors of conditional averages differ by at most $V$ in $d_\infty$. For each experiment this follows by convexity of total variation, averaging pairwise distances between its conditional laws on the two blocks.
+
+Thus the verification vector lies within $3r/4$ of the survey estimate and in the selected triple-radius ball. Strict slack ensures verification succeeds for large $L$. Concentration is uniform over paths and the cost of a fallback is negligible. This proves $S\le C(K,V)\le S+\epsilon$ for all such $V$, uniformly in $K$. The cover radius can depend on the entire instance. Section 7.2 shows why fixing $S$ cannot by itself make that radius uniform.
+
+\hd{5\quad A variation bound that scales with difficulty}
+Sections 5--7 use the binary model of Theorem 2 except where specified. We identify Bernoulli laws with their probabilities of one. For binary divergence $b(p,q)$ and $p,q\in[1/4,3/4]$,
+\[
+   b(p,q)\ge2(p-q)^2,\qquad
+   |\partial_p b(p,q)|\le(16/3)|p-q|.
+\]
+These follow by integrating the second derivative $1/[p(1-p)]$. Thus $\sqrt{b(p,q)}$ is $2$-Lipschitz in $p$, including across $p=q$. Taking an infimum preserves this bound for $\sqrt{I_j^e}$. By the reverse triangle inequality,
+\begin{equation}
+ \left|\sqrt{\sum_e u_e I_j^e(p_e)}-
+       \sqrt{\sum_e u_e I_j^e(q_e)}\right|
+ \le 2\|p-q\|_\infty\sqrt{\sum_e u_e}.
+ \tag{5}
+\end{equation}
+
+
+
+\textbf{One attempt with drift allowance $v$.} Assume $2v\sqrt S<1$. Use the preceding survey and a plan for a nearby vector, then multiply all verification masses by any fixed
+\[
+                         f>(1-2v\sqrt S)^{-2}.
+\]
+Choose $\epsilon$ so small that $\sqrt f(1-2v\sqrt{S+\epsilon})>1$. Use the finite cover for plans of total mass below $S+\epsilon$. On the simultaneous concentration event, the survey estimate is close to the vector of its own conditional averages. That vector belongs to $\mathcal P_i$ even though the blocks occur at different times. It lies in the selected triple-radius ball. If the internal variation is at most $v$, the verification averages differ from the survey averages by at most $v$ in every coordinate, since both averages lie between the extreme probabilities used during the attempt.
+
+Apply (5) to the two vectors of conditional averages and then use uniform continuity for the empirical verification errors. The enlarged allocation has strict slack. Thus the joint probability of decline and internal variation at most $v$ is $o(1)$. This statement follows on the common concentration event without any conditional stationarity assumption.
+
+\textbf{Charging failed attempts to variation.} For finite $V$ and $v>0$ make at most $N=\lfloor V/v\rfloor+1$ attempts with $c=2N$ and then use the fallback. The internal variations add to at most $V$, so all attempts cannot decline on the concentration event. Taking limits gives
+\begin{equation}
+ \limsup_{\delta\downarrow0}M_\delta(K,V)/S
+       \le \frac{\lfloor V/v\rfloor+1}{(1-2v\sqrt S)^2}.
+ \tag{6}
+\end{equation}
+If $2V\sqrt S<1$, one attempt with allowance $V$ suffices, giving $(1-2x)^{-2}$. For $0\le x\le1/6$ this is at most $1+8x$. For $x\ge1/6$ take $v=1/(6\sqrt S)$. The bound is at most $(6x+1)9/4\le27x$. Together with Section 4 and inclusion of stationary responses this proves the remaining upper bounds. The numerical constant 27 is not optimized.
+
+
+
+
+\hd{5.1\quad A probability floor in any finite alphabet}
+Let every allowed law assign at least $\beta>0$ to every symbol of its alphabet. The binary proof extends with the constant 2 in (5) replaced by $L_\beta=\sqrt{2/\beta}$ and distance $d_\infty$. To see this, put $f(x,y)=x\log(x/y)-x+y$. For $x,y\ge\beta$,
+\[
+           f(x,y)\ge \tfrac12\min(x,y)\log^2(x/y).
+\]
+For $x\le y$, put $t=\log(y/x)$ and use $e^t-1-t\ge t^2/2$. For $x\ge y$, put $t=\log(x/y)$ and integrate $u e^u\ge u$ from zero to $t$. Thus
+\[
+           \max_y|\log(p(y)/q(y))|
+                   \le \sqrt{2\KL(p\Vert q)/\beta}.
+\]
+For a tangent vector $a$ of coordinate sum zero the derivative of $\sqrt{\KL(p\Vert q)}$ in direction $a$ is bounded in absolute value by $L_\beta\|a\|_1/2$ away from $p=q$. Integrate along the segment and use continuity at equality. The infimum over reference laws and the weighted Euclidean norm give the asserted version of (5).
+The arguments in Section 5 now apply with $x$ replaced by $L_\beta V\sqrt S/2$. They use the floor only for the two vectors of conditional averages. For empirical laws use uniform continuity on each whole simplex, since reference probabilities are bounded below. With $x_\beta=V\sqrt{S/\beta}$ the relative excess is therefore at most $27 x_\beta/\sqrt 2$, and for $\sqrt2 x_\beta<1$ the ratio is at most $(1-\sqrt2 x_\beta)^{-2}$. The ceiling in (1) still applies.
+
+
+\hd{6\quad One small change already costs first order}
+Let $0<\theta\le1/4$, $a=1/2-\theta$, and
+\[
+       d=b(1/2,a)=-\tfrac12\log(1-4\theta^2),\qquad
+       2\theta^2\le d\le(8/3)\theta^2 .
+\]
+Use a total family of partial Boolean assignments, meaning each full word extends some assignment in the family. Every assignment has the same width $w$, its number of declared coordinates. At type $X$ each experiment has a free parameter in $[a,1-a]$. At $Y_{j,b}$ coordinate $j$ is fixed at $a$ for bit zero or $1-a$ for bit one. The other parameters are free. An answer is a listed assignment. It fails at $Y_{j,b}$ precisely when it declares $1-b$ on $j$, and always succeeds at $X$.
+
+At any common vector round each parameter to the nearer endpoint and choose an assignment in that word. This is correct for all compatible types, proving feasibility. A mass $1/d$ on each declared coordinate suffices in Section 4. At the all-fair vector the opposite rival for each declared coordinate needs this mass on that coordinate alone. Hence
+\begin{equation}
+                              S=w/d .\tag{7}
+\end{equation}
+
+\textbf{A square of four bits.} Use two rows of two bits. Accept the two ones of either row or one specified zero in each row. Every pair of distinct positions supports exactly one such answer. Its bits are both one within a row and both zero across rows. Choose $\theta$ so $2/d=S$. This is possible for the entire claimed range of $S$. Add uninformative experiments with a fixed fair law if needed.
+
+For $K\ge1$ put $\epsilon=\min(V,\theta/10)$. Under $X$ start fair everywhere. Let $b_L=\lfloor L/(2d)\rfloor$. As soon as two distinct informative coordinates have each reached $b_L$ draws, consider just that pair. Change the second coordinate on future visits by $\epsilon$ toward the endpoint \emph{opposite} to its declaration in the unique answer on the pair. Make no other change. This rule is public-history based, uses variation $\epsilon$ and needs no knowledge of the evaluator's future choices.
+
+
+
+\textbf{What any returned pair must have paid.} Compare separately to the opposite fixed-bit rival for each possible declaration. Reproduce the same rule off the compared coordinate from the public actions. Only observations on that coordinate contribute to the log likelihood ratio. Up to any fixed multiple of $L$ draws, the argument of Section 4 forces cumulative conditional divergence at least $L-o(L)$ on every declared bit with probability $1-o(1)$. For clarity, pick a time multiple larger than the lower bounds below. Longer runs already pay the claimed time. All likelihood comparisons are uniform over policies.
+
+Put
+\[
+ d_-=b(1/2-\epsilon,a),\qquad d_+=b(1/2+\epsilon,a).
+\]
+By symmetry these are the slow and fast rates on the shifted coordinate. Every unshifted declared coordinate needs at least $(1-o(1))L/d$ draws. Thus except on the negligible event two threshold hits are necessary. For the first pair itself, the first coordinate costs $L/d$ and the second needs $L/(2d)$ before the shift plus $L/(2d_-)$ after it, up to $o(L)$ errors.
+
+For a different returned pair, an omitted member of the first pair has already cost $L/(2d)$ up to rounding. Of the declared coordinates at least one is unshifted. Even if the changed coordinate now benefits, it needs $L/(2d)+L/(2d_+)$ up to $o(L)$. The same lower bound holds for a second unshifted coordinate. Dividing by $SL=2L/d$ gives
+\[
+ \liminf_{\delta\downarrow0}\frac{M_\delta(K,V)}{S}-1
+ \ge \tfrac14\min\{d/d_--1,\ d/d_+\}.
+\]
+Indeed the disjoint costs in the second case sum to $2L/d+L/(2d_+)$. The argument includes all cases of private randomization.
+
+Integrating the binary divergence derivative yields
+\[
+ d-d_-\ge4(\theta-\epsilon)\epsilon,\qquad
+ d_+-d\le(16/3)(\theta+\epsilon)\epsilon .
+\]
+Thus $d/d_--1\ge1.35\epsilon/\theta$ and $d_+\le1.3d$. Since $\theta\sqrt S\le1$, the excess is at least $\min(1,x)/32$. The same four-experiment instance works simultaneously for all $V$ at the prescribed $S$. The responder alone changes with the budget.
+
+
+
+\hd{7\quad Larger budgets and deterministic search}
+For a family as in Section 6 define $D$ as the least worst-case number of new bits queried by a deterministic decision tree that must return a certificate contained in the answers seen. At a nonterminal transcript the remaining depth equals one plus the minimum over unread coordinates of the maximum child depth. Replying with the deeper child ensures that fewer than $D$ queries cannot give a certificate, for any realized query order.
+
+\textbf{Budgeted reduction.} Under $X$ begin fair. Fix $0<\zeta<1$. Whenever a coordinate reaches $b=\lfloor(1-\zeta)L/d\rfloor$ visits for the first time, feed it as a query to this reply rule. On the first
+\[
+ J=\min\{D-1,K,\lfloor V/\theta\rfloor\}
+\]
+distinct hits use the selected endpoint on subsequent visits. Each change costs $\theta$. For infinite budgets omit the corresponding entry.
+
+On runs terminating before $J+1$ distinct hits, all hit coordinates have a committed reply. If a declared coordinate is unhit or contradicts its reply, compare against the type forcing the opposite of the declaration. Reproduce all other coordinates by the rule using public action counts. On these terminal histories all post-hit likelihood factors at the compared coordinate cancel. The log ratio is a prefix sum over at most $b$ fair draws against a fixed endpoint, with mean increment $d$. With probability $1-o(1)$ every such prefix has log ratio below $(1-\zeta/2)L$, by the bounded-increment maximal inequality applied to a pre-generated fair stream. The remaining error event has probability at most $e^{-\zeta L/2}$ by change of measure. Sum over the finitely many declarations.
+
+Except with vanishing probability the declared certificate would therefore have to match the fewer than $J+1\le D$ committed replies, which is impossible. There must be at least $(J+1)b$ draws with high probability. Send $\zeta\downarrow0$ to obtain
+\begin{equation}
+ \liminf_{\delta\downarrow0} M_\delta(K,V)/S
+       \ge \min\{D,K+1,\lfloor V/\theta\rfloor+1\}/w .
+ \tag{8}
+\end{equation}
+When $K\ge D-1$ and $V\ge(D-1)\theta$, equality holds with ratio $D/w$. Run a depth-$D$ tree and use $\lceil (L+\log(2m))/d\rceil$ consecutive observations to decide each queried bit by majority, breaking ties deterministically. Only a wrong majority on the one fixed bit at a comparison type can cause an error. Its probability is bounded by the Bernoulli Chernoff bound. The upper cost is $D/d$ even for arbitrary responses.
+
+
+
+\textbf{A supply of depth.} Take a connected cubic graph on $v$ vertices with edge expansion $c>0$. Such graphs exist for all sufficiently large even $v$ with a common $c$ by Friedman's theorem [5]. Indeed a nontrivial adjacency eigenvalue upper bound $\lambda<3$ gives at least $(3-\lambda)|U|(1-|U|/v)$ edges leaving $U$ by applying the Laplacian to its centered indicator.
+
+Prescribe vertex parities of odd total sum, with bits on edges. A certificate is an assignment to the three incident edges violating one prescribed parity. Every full assignment violates some parity by double counting. This classical Tseitin search task [9] has width three. We recall the depth argument to specify the exact property used.
+
+On a query remove the edge and subtract its bit modulo two from the two endpoint prescriptions. Maintain one component of odd residual parity. If a bridge splits an even component, choose the bit making both children even. If it splits the odd component, keep the larger child odd. Either bit works on a nonbridge. A witnessed violation requires an isolated odd vertex. When the odd component first reaches size at most $v/2$ its size is still above $v/4$. Every original edge leaving it has already been queried. Hence $D\ge cv/4$.
+
+\textbf{Meeting all three size constraints.} A graph with $v$ vertices uses $3v/2$ informative coordinates, $3v+1$ types and $4v$ answers. Each vertex has four local assignments of the wrong parity. Take the largest even $v$ with
+\[
+       v\le\min\{2m/3,\ (n-1)/3,\ q/4\}.
+\]
+Use fixed fair padding experiments, with no new types. With $b_0=\min\{m-1,n-2,q-1\}$, this choice gives $v\ge b_0/4-2$. Consequently there are universal constants $a_0>0$ and $b_1$ such that $D\ge a_0 b_0$ for $b_0\ge b_1$. Calibrate $\theta$ by $S=3/d$ as allowed by $S\ge S_0$. Then $\theta\sqrt S\le\sqrt{3/2}$.
+
+Set $a_1=\min\{a_0,1,\sqrt{2/3}\}$. The minimum in (8) is at least $a_1 y$ in this range. For $y\ge H_0=\max\{b_1,6/a_1,1\}$ the excess is therefore at least $a_1 y/6$. For $0<y<H_0$ the square in Section 6 fits all caps and gives at least $y/(32H_0)$. For $y=0$ use inclusion of stationary laws. This proves (2) with $c_*=\min\{a_1/6,1/(32H_0)\}$.\done
+
+
+\Needspace{17\baselineskip}
+\hd{7.1\quad Exact switch factor without a probability floor}
+We now drop the probability floor. Fix $t\ge2$ and $0<l<H\le1$. Use $t$ safe binary experiments and $t$ answers numbered in order. Write $b(p,q)$ for binary divergence and $d_H=b(H,l)>0$. A free parameter ranges over $[l,H]$ independently for each experiment. The table specifies all $2t$ types. In rows with $j<t$, the index runs from 1 through $t-1$.
+\par\Needspace{10\baselineskip}\begin{center}
+\begin{tabular}{l l c l}
+\hline
+Type & Parameters before index $t$ & Last & Wrong answers\\
+\hline
+$X$ & all free & $H$ & none\\
+$Y_j$, $j<t$ & $j$ fixed at $l$, others free & $H$ & $j$ only\\
+$Z_j$, $j<t$ & $j$ fixed at $H$, others free & $H$ & all indices $>j$\\
+$Y_t$ & all free & $l$ & $t$ only\\
+\hline
+\end{tabular}
+\end{center}
+\textbf{Stationary cost.} At any stationary vector with last parameter $l$, answer 1 by excluding $Y_1$ through the last experiment. Otherwise select the first parameter above a cutoff strictly between $l$ and $H$, using index $t$ if none earlier qualifies. To certify index $a$, exclude $Y_a$ on experiment $a$, and exclude $Z_j$ on each earlier experiment $j$. All the required divergences are positive. This proves feasibility by the intersection criterion in Section 3, since a common vector for any subset admits an answer correct throughout that subset.
+
+At the vector with every parameter $H$, rival $Y_a$ requires mass at least $1/d_H$ on $a$ for every possible answer $a$. If $H=1$, choose the first parameter exactly equal to one. Earlier rivals $Z_j$ are excluded at infinite divergence, as is $Y_1$ when the last parameter is $l$. Thus $S=1/d_1$ exactly.
+
+For $H<1$ use cutoff $1-\eta$ with $l<1-\eta<H$. By Section 4,
+\[
+ \frac1{d_H}\le S\le
+ \max\left\{\frac1{b(l,H)},\
+ \frac1{b(1-\eta,l)}+\frac{t-1}{b(1-\eta,H)}\right\}.
+\]
+First let $H\uparrow1$ at fixed $\eta$, then let $\eta\downarrow0$. This proves $S\to1/d_1$ for fixed $t,l$. All laws in each approximating instance have full support.
+
+
+
+\textbf{Adaptive lower bound.} At $X$ use parameter $H$ on the first $B_L=\lfloor(1-\zeta)L/d_H\rfloor$ visits to each experiment, where $0<\zeta<1$. After that switch each experiment except the last to $l$. This uses at most $t-1$ changes of the full vector. The rule can be fixed before play.
+
+Suppose the policy returns $a<t$. Compare with $Y_a$ using exactly the same responses on all other experiments. Only the first $B_L$ visits to $a$ differ. The log likelihood ratio on every terminal path is a prefix sum from those visits. With probability $1-o(1)$ every such prefix is below $(1-\zeta/2)L$ by the same maximal inequality as in Section 6. In this binary experiment at $H=1$ the prefix increments under $X$ are deterministic. Since answer $a$ fails under $Y_a$, its probability under $X$ is at most $e^{-\zeta L/2}+o(1)$ by summing over terminal histories below this likelihood threshold.
+
+Thus the policy must return $t$ with high probability. For any $j<t$, histories returning $t$ after at most $B_L$ visits to $j$ have exactly the same likelihood under $Z_j$, reproducing the other responses. Their probability is at most $\delta$. For the last experiment use $Y_t$ and the prefix argument to rule out returning $t$ with at most $B_L$ visits there. These comparisons hold uniformly over reliable policies and include private randomization. Therefore
+\[
+   \PP_X(T\ge t B_L)\ge1-o(1),\qquad
+   \liminf_{\delta\downarrow0}M_\delta(t-1,\infty)\ge t/d_H .
+\]
+The displayed path uses variation $(t-1)(H-l)$. Set $t=\min(m,q,K+1)$ and pad with fixed uninformative experiments. There are $t$ answers and $2t$ types. If $S$ is free, choose $l$ close enough to one that $(t-1)(1-l)<V$. At $H=1$ the upper bound $tS$ matches. With full support take $H\uparrow1$ and use the preceding stationary limit. Section 7.2 fixes $S$ as well. For $t=1$ any feasible example with positive stationary coefficient has ratio one under these caps.
+
+\textbf{Why interleaving does not help.} Each $Z_j$ comparison has likelihood ratio one until the specified number of visits to $j$. The time paid at other coordinates does not reduce that count.
+
+
+\hd{7.2\quad Arbitrarily small motion at fixed difficulty}
+The binary construction just given makes the stationary coefficient large when $l$ approaches one. To vary the frequency of informative observations independently of the information in each, add one common erasure symbol. We show that fixing the stationary cost does not prevent the full factor $t$ for every $V>0$.
+
+Write $S_H$ for the stationary coefficient of the unmodified binary instance, and $S_0'>0$ for the desired coefficient. Replace each binary law $p$ by the ternary law
+\[
+       E_\lambda(p)=(1-\lambda,\lambda p,\lambda(1-p)),\qquad
+       0<\lambda<1 .
+\]
+The affine image of each allowed set remains compact and convex. For all $p,u$,
+\[
+ \KL(E_\lambda(p)\Vert E_\lambda(u))=\lambda b(p,u),\qquad
+ \mathrm{TV}(E_\lambda(p),E_\lambda(u))=\lambda |p-u|.
+\]
+These identities include infinite divergence. Intersections are preserved by injectivity. The Section 4 allocation therefore gives stationary coefficient $S_H/\lambda$ exactly.
+
+For $t\ge2$ choose $l>0$ sufficiently small that
+\[
+        \frac{1}{S_0'\log(1/l)}
+           <\min\{1,V/(t-1)\}.
+\]
+First take $H=1$ and set $\lambda=S_1/S_0'$. Since $S_1=1/\log(1/l)$ this is admissible. Use the timed response of Section 7.1 on the transformed experiments, changing after $\lfloor(1-\zeta)L/(\lambda d_H)\rfloor$ visits to the relevant experiment, counting erasures as visits. Its total variation is at most $(t-1)\lambda(H-l)<V$, with at most $t-1$ switches. The likelihood proof in Section 7.1 carries over with mean increment $\lambda d_H$ and bounded increments on the numerator support. In particular an erasure gives log ratio zero, and every comparison with a $Z_j$ is still identical up to its threshold.
+
+
+
+The new coefficient is therefore at least $t/(\lambda d_1)=t S_0'$, and (1) proves equality. If $H<1$ is sufficiently close to one, use instead $\lambda_H=S_H/S_0'$. The strict inequality and $S_H\to S_1$ ensure $0<\lambda_H<1$ and the same variation budget. All three outcome probabilities are now positive. The stationary coefficient is exactly $S_0'$ for each $H$ and the ratio is at least $t/(d_H S_H)\to t$.
+
+For $t=1$ use two types with unique distinct answers and a single experiment with opposite interior Bernoulli parameters $a,1-a$. Its stationary coefficient $1/b(a,1-a)$ ranges continuously from zero to infinity as $a$ varies from zero to $1/2$ through the open interval. Padding to $m$ experiments and using a common erasure with adjusted parameters also gives a full-support ternary example. This completes Theorem 1 subject to the general convergence argument below.\done
+
+\hd{The two orders of limits}
+For clarity let $\mathcal I$ range over feasible full-support ternary models of prescribed stationary coefficient $S_0'$, exactly $m$ experiments and at most $q$ correct answers per type. There need be no more than $2t$ types in the lower-bound sequence. For fixed $K$ and $t=\min(m,q,K+1)$, Sections 4.2 and 7.2 give
+\[
+ \sup_{\mathcal I}\lim_{V\downarrow0}
+ \frac{C_{\mathcal I}(K,V)}{S_0'}=1,\qquad
+ \lim_{V\downarrow0}\sup_{\mathcal I}
+ \frac{C_{\mathcal I}(K,V)}{S_0'}=t .
+\]
+For $t>1$ these operations do not commute. The lower constructions vary the law sets with the budget. For a fixed desired $S_0^{\prime}$ the value of $l$ can depend on $V$ but is fixed before the limit in $\delta$. On each fixed instance tiny changes have tiny cost. Theorem 2 quantifies the role of a common lower probability bound.
+
+\textbf{Example.} With $m=q=3$, $K=2$, $S_0'=25$ and $V=0.001$, take $H=1$, $l=\exp(-100)$ and $\lambda=1/2500$. The variation used is below $0.0008$ and the coefficients are exactly $25$ and $75$. The full-support approximation gives ratios arbitrarily close to three at the same $S_0'$. These are limiting coefficients. The construction can require very small error tolerances before the leading approximation is accurate.
+
+\textbf{A fully positive example.} Even the following extreme finite parameters suffice for a factor above $2.999$. Use the same $l$ but take $H=1-\exp(-10^{12})$ and $\eta=10^{-6}$. The binary entropy of $\eta$ is at most $\eta(1+\log(1/\eta))<0.000015$. Hence $b(1-\eta,l)>99.999885$ and $b(1-\eta,H)>10^6-1$. Also $b(l,H)>10^{12}/2-1$. The bound in Section 7.1 gives $S_H<0.01000202$, so $2\lambda_H<0.001$ and $3/(d_H S_H)>2.999$ since $d_H\le100$. No floating-point representation of $H$ is needed. This construction tests the uniformity of a theorem. It is not a proposed model of typical experimental noise.
+
+
+
+\hd{7.3\quad Sharp floor dependence at fixed alphabet size}
+We prove the lower bound for the ternary extension of Theorem 2. This time use $\lambda=4\beta$. For $0<\beta\le1/5$ the erasure probability $1-\lambda$ is at least $\beta$, as are both other probabilities whenever $p\in[1/4,3/4]$. Choose the binary construction in Section 6 or 7 at stationary difficulty $S'=\lambda S\ge S_0$ and variation budget $V'=V/\lambda$. The transformed stationary difficulty is exactly $S$. Every original change now costs $\lambda$ times as much variation. No switches, types, experiments or answers are added.
+
+\textbf{Why the lower bounds transfer.} A policy can use the erasures as randomness or to alter the order of its actions. We therefore repeat the comparisons directly on transformed observations. In Section 6 count all visits, including erasures, and set the threshold to $\lfloor L/(2\lambda d)\rfloor$. Change the parameter as prescribed there using $\epsilon=\min\{V',\theta/10\}$. Against each fixed-bit rival all off-coordinate likelihood factors still cancel. The three information rates become $\lambda d,\lambda d_-,\lambda d_+$. The centered-increment argument applies because the transformed probabilities are positive and the instance is fixed. Both lower costs in Section 6 are divided by $\lambda$, leaving the same relative excess. This gives at least $\min(1,V'\sqrt{S'})/32$ for $K\ge1$.
+
+For the graph construction use $\lfloor(1-\zeta)L/(\lambda d)\rfloor$ visits at each threshold. The post-threshold comparisons still cancel and the fair-prefix mean is $\lambda d$. Each switch costs $\lambda\theta$. Thus (8) applies with $V'$ in place of $V$, including the original width normalization. The same size argument in Section 7 yields a lower bound
+\[
+ c_* \min\{m-1,n-2,q-1,K,V'\sqrt{S'}\}.
+\]
+Since $V'\sqrt{S'}=x_\beta/2$, the lower constant can be taken as $c_*/2$. Section 5.1 supplies the upper constant, completing the proof.\done
+
+For the numerical budgets in Section 7.2, imposing a floor of $1/6$ instead gives $C/S\le (1-\sqrt{12}\cdot0.005)^{-2}<1.036$. This last inequality uses only the individual upper bound. The small example is outside the size range of the matching lower theorem.
+
+
+
+\hd{8\quad An online finite cover of admissible histories}
+We now prove the existence part of Theorem 1 in the full finite-alphabet model. In particular the following argument uses no positive probability floor. Set $W=\min(K,V)$, interpreting absent budgets as infinity. Every admissible vector path has total variation at most $W$ since a single step costs at most one. Taking a subsequence preserves both budgets by the triangle inequality and by counting changes. Repeating a vector preserves both as well.
+
+Fix a horizon of $N$ stages. Let $\mathcal H_t$ be the set of length-$t$ vector histories satisfying the budgets and belonging throughout to one common $\mathcal P_i$. These sets are compact. In particular a bound on the number of changes is closed because a strict inequality of adjacent vectors persists in a neighborhood. Write $P(h)$ for the set of possible types along $h$. Every prefix extends by repetition.
+
+\textbf{Lemma 4 (finite tree).} At each nonempty feasible prefix $h$ prescribe any open neighborhood $O_h$ of $h$ in the ambient space of vector histories of its length. There is a finite tree of exact feasible prefixes, rooted at the empty prefix, and a deterministic online rule with the following property. For any feasible path $p_{1:N}$ and coordinatewise estimates $\widehat p_t$ sufficiently close to $p_t$ uniformly, the rule selects successive children $h_t$ from the estimates seen so far, with
+\[
+             p_{1:t}\in O_{h_t},\qquad P(p_{1:t})\subseteq P(h_t).
+\]
+The tolerance is positive and independent of the path. Each child keeps its parent's exact representative prefix. No relaxation of the path budgets occurs.
+
+\textbf{Proof.} Shrink each $O_h$ to miss the closed history sets of types outside $P(h)$. Construct the tree by backward induction. For a leaf retain an open validity neighborhood $U_h\subseteq O_h$ containing $h$. At an interior representative $h$, the compact set of one-step successors $z$ with $(h,z)$ feasible is covered by open sets coming from the already constructed validity neighborhoods $U_{(h,z)}$.
+
+
+
+For each such $z$ choose an ambient ball about $(h,z)$ whose triple-radius ball lies in $U_{(h,z)}$. Use the maximum metric on prefixes induced by $d_\infty$. Keep finitely many balls covering the exact successor fiber. Every feasible extension of every sufficiently close prefix lies in the union of the retained single-radius balls. Otherwise compactness gives a sequence of missed extensions converging to an exact successor, contradicting openness of this union. Choose $U_h$ small enough for this property, intersecting with $O_h$. Use the same construction at the empty root without a neighborhood restriction.
+
+At runtime select the first retained double-radius ball containing the estimated extended prefix. If the estimation error is below half the smallest retained radius in the whole tree, selection succeeds and the true extension lies in the selected triple-radius ball. Induction gives the assertion. The proof uses only finitely many choices at each retained node.\done
+
+\hd{9\quad Scores and the finite game}
+For each $(j,e)$ the union of supports of laws in $\Q_j^e$ is a finite set $F$. A finite mixture gives a member positive on $F$. Hence $I_j^e$ is bounded and continuous on the face supported on $F$, and infinite outside it. For continuity from above, mix a minimizing law with an arbitrarily small amount of this positive law and apply continuity for the mixture on the face. Then let the mixing weight vanish. Lower semicontinuity was noted in Section 3.
+
+Take $R\ge1$ bounding every finite information value. There is a common modulus $\omega(t)\downarrow0$ as $t\downarrow0$ on those faces. In particular for $I_j^e(p)<\infty$ and $\mathrm{TV}(p,z)\le t$,
+\[
+                        I_j^e(z)\ge I_j^e(p)-\omega(t).
+\]
+This also holds if $z$ is outside the face. When $I_j^e(p)=\infty$, one observed symbol outside the face rules out $j$ with zero risk under $j$. This is why infinite entries will be processed separately.
+
+
+
+\textbf{Parameters.} Fix $0<\alpha<1/4$ and a time horizon $H>1$. Choose $\tau>0$ so $H\omega(3\tau)<\alpha/16$. Choose $N$ sufficiently large, with $h=H/N$, and a positive integer grid denominator $D_0$ sufficiently large that
+\[
+ hR(1+W/\tau)<\alpha/16,\qquad
+ HR\,2m/D_0<\alpha/16.
+\]
+Apply Lemma 4 with neighborhoods requiring the last true vector to be within $\tau$ of the last representative. For each infinite entry of the representative additionally require a particular symbol outside the corresponding face to have probability more than half its positive representative probability. These restrictions are open. After constructing the finite tree one may reduce the estimation tolerance further so that the estimated vectors still have positive mass on each required symbol.
+
+\textbf{Rules.} Nature chooses a single hidden type $i$ at the outset. At each stage it first selects a child of the current node that still admits $i$, revealing its last vector $p$. This is always possible by the construction applied to an exact repetition, or to an initial vector for $i$ at the root. The evaluator sees the node, including its index. Public scores start at zero. A type is removed as soon as its score reaches one. At a newly revealed node remove any type having an infinite entry for any experiment. If the remaining types admit a common answer, stop immediately.
+
+Otherwise the evaluator chooses a vector $u$ in the probability simplex on experiments with coordinates multiples of $1/D_0$. Charge time $h$ and add to each still present type $j$ the score
+\[
+                            h\sum_e u_e I_j^e(p_e).
+\]
+Stop at a common answer or after $N$ charged stages. Time spent is the payoff, including $H$ on an unresolved horizon exit. The hidden type always remains. Write $g$ for the least worst expected payoff. This is a finite game with perfect recall. One may use optimal behavioral strategies and test a minimizing strategy against pure opponents. No efficient procedure to construct the finite covers for arbitrary compact sets is assumed.
+
+
+
+\hd{10\quad Implementing the game when changes are hidden}
+We claim
+\begin{equation}
+ \limsup_{\delta\downarrow0}M_\delta(K,V)
+               \le (1+\alpha+B/H)g . \tag{9}
+\end{equation}
+At the beginning of each stage we need an estimate of a single contemporaneous vector. Sampling all coordinates in sequence once could splice together different regimes. Use the following private random schedule.
+
+\textbf{Survey.} Choose a secret uniform index $J$ from $1,\ldots,M$ with $M=\lceil L^{1/4}\rceil$. Execute $J$ identical survey windows. Each window samples each experiment $\lceil\sqrt L\rceil$ times in fixed order. Use only the empirical vector from window $J$. Take as reference the actual vector at the first draw of that window. These references form a subsequence of the path, hence respect the exact budgets.
+
+For any fixed $\eta>0$ the selected window has internal variation above $\eta$ with probability at most $W/(\eta M)$. Indeed couple to an uninterrupted survey of all $M$ windows with the same conditional rules until the chosen window ends. Before the end of that window no public choice reveals a break in the survey. The uninterrupted path is independent of the dummy uniform index. At most $W/\eta$ windows on it can have excessive variation. The coupling can equivalently use the response rules on histories consistent with $J=M$.
+
+For each coordinate, bounded martingale differences control deviation from its window average, uniformly even after a union over the $M$ windows. When internal variation is at most $\eta$, each average is within $\eta$ of its reference component. Choose $\eta$ small compared with the fixed tree tolerance, then let $L$ grow. The required estimates hold with probability $1-o(1)$ simultaneously at all visited stages. The total survey time is $o(L)$ for this fixed game.
+
+\textbf{Evidence and choices.} Apply the online rule of Lemma 4. Fall back if it fails or the visited branch admits no common type. Check every newly required infinite entry directly by an observed forbidden symbol in the selected survey window. Fall back on a failed check. An erroneous deletion of the truth by this test has probability zero under every risk responder.
+
+
+
+When the game calls for allocation $u$, draw fresh verification blocks of lengths $\lceil(1+\alpha)hLu_e\rceil$ on positive coordinates in fixed order. Feed no individual verification observations into the game. At a game answer require (4) with $c=2$ on the accumulated verification blocks for all wrong types except those ruled out by actual forbidden symbols. Otherwise fall back, also doing so at an unresolved horizon. Thus the overall risk is at most $\delta$ under unrestricted adaptive responses, without any accuracy assumption on the survey.
+
+\textbf{Time comparison.} In a coupled ideal run ignore the final verification requirement and correct the first node choice inconsistent with the actual type, continuing legally for that type. Up to an estimation or survey failure the ideal game has the same choices. Use fresh independent coins for each game move. Given the public game history, the conditional node choices in the corrected run form a legal randomized opponent. The hidden observations and schedule coins can be integrated out because the next allocation uses only the public game history and fresh randomness. Thus expected game time is at most $g$ and an unresolved exit has probability at most $g/H$.
+
+On the high-probability estimation event, at most $W/\tau$ stages have variation exceeding $\tau$ from the reference draw through the end of verification. These intervals are disjoint. On each other stage the representative and each empirical verification component used differ by at most $3\tau$ with probability $1-o(1)$ simultaneously. Indeed the three errors are the representative error, the within-stage movement and the sampling error. Sampling errors concentrate around conditional averages on every positive block. There are finitely many blocks and positive grid masses are bounded below.
+
+For any type removed by finite scores, ignore stages of excessive variation and count the other contributions up to removal. Its verification evidence divided by $L$ is at least
+\[
+ (1+\alpha)\{1-hRW/\tau-H\omega(3\tau)\}
+       >(1+\alpha)(1-\alpha/8)>1 .
+\]
+All logarithmic terms in (4) are $o(L)$. Types removed by infinite entries have passed their symbol checks. Thus a game answer passes verification with high probability. Total length divided by $L$ is bounded even on exceptional runs, and the fallback costs at most $B$ in these units. This proves (9).
+
+
+
+\hd{11\quad The reverse simulation and convergence}
+For the very same game we prove
+\begin{equation}
+               g\le \frac{\liminf_{\delta\downarrow0}M_\delta(K,V)}
+                                  {1-\alpha}+h .\tag{10}
+\end{equation}
+Simulate a reliable statistical policy privately in the game. After the next vector is revealed and infinite entries processed, simulate up to $b=\lfloor(1-\alpha)hL\rfloor$ consecutive draws with that vector. The simulated policy can interleave its experiments freely. At a full block report the empirical action proportions rounded to a simplex grid point within $\ell_1$ distance $2m/D_0$, by rounding down and distributing leftover units. The player is allowed to simulate before choosing the game action. Stop whenever the game stops. A statistical answer before a game exit is an exception if a type still present would reject it. If every type present accepts, the game has already stopped at a common answer. Check a terminal proposal at a block boundary after updating the game score. If the game has exited no comparison is needed.
+
+\textbf{Admissibility.} Fix a pure opponent including the true type. A timed responder can replay the game history at every full block boundary from the public action counts and deterministic rounding rule. It supplies the selected vector unchanged during each block. This choice is made before the next action and depends on no unused private coins. The exact representative path obeys both budgets, and so do its repetitions and constant continuation after comparison ends. Every simulated outcome before exit has the required distribution.
+
+\textbf{An early answer is unlikely.} For a type $j$ still present at an exceptional answer, all comparisons in the completed and current blocks have finite information. Under $j$ reconstruct the same opponent at the boundaries, replacing each coordinate law by a minimizer against that coordinate of the reported vector. This alternative is subject only to the risk model. End the comparison before any noncomparable draw or when $j$ has been removed. The construction is well defined on the public histories leading to the exceptional proposal.
+
+Since the accumulated rounded score is below one, the total conditional divergence to this alternative before the proposal is bounded by
+\[
+ (1-\alpha)L\{1+HR\,2m/D_0+hR\}\le(1-\alpha/2)L .
+\]
+The last term covers an unfinished block. The rounding term bounds the sum of all proportion errors.
+
+
+
+
+For the fixed finite tree all log likelihood increments on the numerator support of a comparable pair are bounded by a common constant. Center the increments and stop before loss of comparability or at the comparison exit. There are at most $Nb$ draws. A maximal martingale inequality gives probability $o(1)$ of an upward fluctuation exceeding $\alpha L/4$, uniformly over reliable policies and pure opponents. On the remaining terminal prefixes that fail at $j$, the likelihood ratio is at most $\exp((1-\alpha/4)L)$. The total alternative probability of these prefixes is at most $\delta$, so their numerator probability is at most $\exp(-\alpha L/4)$. Private policy randomization cancels in the likelihood comparison. A finite union over $j$ controls all exceptions.
+
+Before an exception the charged game time is at most $h(T/b+1)$, allowing one partially used block. After an exception finish by any legal strategy and bound the full payoff by $H$. Taking expectations, then nearly minimizing policies along a sequence attaining the lower limit, proves (10).
+
+\textbf{Conclusion.} Put $M^-$ and $M^+$ for the lower and upper limits. They are finite by Section 3. The constructions give
+\[
+  M^+\le(1+\alpha+B/H)\left(\frac{M^-}{1-\alpha}+h\right).
+\]
+Let $H$ increase, $\alpha$ decrease to zero and choose $h$ tending to zero subject to the displayed restrictions in Section 9. All limits in the risk tolerance were taken first. It follows that $M^+=M^-$. This proves the asserted convergence and closes the limit arguments in Theorems 1 and 2.\done
+
+\textbf{Scope of the tree argument.} The proof uses closure of finite admissible histories, stability under taking subsequences, repetition and constant continuation, and a common finite bound on path variation. For example, separate finite change budgets on individual experiments can be imposed as well. Their sum bounds total variation if there is no other budget. The tree should then use exactly those extra restrictions. The proof depends on all experiments being available for the survey. It does not establish the corresponding result for experiments that can cause failure when attempted.
+
+
+
+\hd{12\quad No jumps at positive variation budgets}
+For the binary model of Theorem 2 the finite tree also compares different budgets without changing the underlying instance. This is stronger than continuity at zero.
+
+\textbf{Theorem 5 (continuity in variation).} Fix $K$, possibly infinite, and $S>0$. Write $C_i=C(K,V_i)$ for $0\le V_1<V_2<\infty$ and $\Delta=V_2-V_1$. For any $H>1$ with $2\Delta\sqrt H<1$,
+\begin{equation}
+       1\le C_2/C_1\le (1-2\Delta\sqrt H)^{-2}+mS/H .\tag{11}
+\end{equation}
+In particular, for $z=(mS\Delta^2)^{1/3}\le1/6$,
+\[
+                     0\le C_2/C_1-1\le 9z .
+\]
+Thus the coefficient is continuous at every finite budget, uniformly in the switch count with the instance fixed. The exponent $2/3$ in this estimate is not claimed optimal.
+
+\textbf{Shortening a path.} For a sequence $p_1,\ldots,p_N$ of actual reference vectors from Section 10, use the transformed sequence
+\[
+           q_t=p_1+(V_1/V_2)(p_t-p_1).
+\]
+Convexity keeps every $q_t$ admissible at the same hidden type. Its sequence uses variation at most $V_1$ and no extra switches. Moreover $\|q_t-p_t\|_\infty\le\Delta$, because the distance from $p_1$ is at most $V_2$. The transformation is causal. Applied to the empirical references, it preserves the uniform estimation tolerance by convexity of the norm.
+
+Use the tree and game for the smaller budget and horizon $H$. Make the mesh sufficiently fine using the larger bound $W=\min(K,V_2)$ in Section 9. Use Section 10's survey on the actual path, feeding the tree the transformed estimates. Lemma 4 corrects these to representatives near $q_t$. All entries have finite information. Under the timing law, except on an event of probability $o(1)$, reference estimation succeeds and the empirical verification vector on each stage of internal variation at most $\tau$ differs from its representative on every used coordinate by at most $\Delta+3\tau$.
+
+
+
+\textbf{Transfer of the evidence.} Scale all positive verification blocks to lengths $\lceil f hLu_e\rceil$, where $f>(1-2\Delta\sqrt H)^{-2}$. For each type removed by the game ignore stages of excessive variation, losing at most $hRW/\tau$ of its score up to removal. Apply the Euclidean reverse triangle inequality of (5) to the entire remaining list of stage-coordinate pairs, weighted by $hu_e$. The sum of these weights is at most $H$. The square root of the normalized verification evidence is therefore at least
+\[
+ \sqrt f\left(\sqrt{1-hRW/\tau}
+                -2\sqrt H(\Delta+3\tau)\right)-o(1).
+\]
+For empirical probabilities marginally outside $[1/4,3/4]$, first use their conditional averages, which lie in the interval, and use uniform continuity for the sampling error. For sufficiently small $\alpha,\tau$ and sufficiently fine mesh the expression exceeds one with strict slack. Equation (4) therefore passes on the high-probability event. As before the risk proof itself uses only verified evidence and the fallback.
+
+Instead of the Section 3 fallback, start a fresh uniform-block procedure from Section 4 at risk $\delta/2$, with its own emergency fallback. Its conditional worst mean divided by $L$ is at most $m(S+\epsilon)+o(1)$ after every history, since the Section 4 estimate holds uniformly over adaptive responses. The timed probability of needing this procedure is at most $g/H+o(1)$. Here $g$ is the game value for the smaller budget. Consequently
+\[
+ C_2\le \left(f+\frac{m(S+\epsilon)}{H}\right)g,
+ \qquad g\le C_1/(1-\alpha)+h ,
+\]
+the second bound by (10). Send $\alpha,\tau,h,\epsilon$ to zero along admissible choices and then decrease $f$ to the stated threshold. Monotonicity gives the opposite inequality in (11).
+
+Finally $S\ge1/b(3/4,1/4)>1$ whenever $S>0$, by the allocation constraints and the absence of a universally correct answer. Choose $H=mS/z$ so that $\Delta\sqrt H=z$ and $mS/H=z$. The elementary estimate from Section 5 yields $1+9z$.\done
+
+
+
+\hd{13\quad Reading the bounds}
+Take the four-coordinate example with endpoints $1/4$ and $3/4$. It has $S=4/\log(4/3)\simeq13.9042$. With one permitted change, the proof in Section 6 gives the following explicit lower bounds for the excess. The upper bounds combine the single-attempt estimate with the factor two for one switch. The table gives inequalities for one instance. The lower and upper bounds are rounded outwards. The middle scale column is rounded to nearest.
+
+\par\Needspace{10\baselineskip}\begin{center}
+\begin{tabular}{r r r r}
+\hline
+$V$ & $V\sqrt S$ & lower excess & upper excess\\
+\hline
+0.001 & 0.003729 & 0.001920 & 0.015084\\
+0.005 & 0.018644 & 0.009832 & 0.078966\\
+0.010 & 0.037288 & 0.020266 & 0.167668\\
+0.025 & 0.093221 & 0.055716 & 0.510856\\
+\hline
+\end{tabular}
+\end{center}
+
+In particular a bound on absolute probability drift needs a scale for statistical difficulty before it can be interpreted. A problem with $S$ of order $V^{-2}$ can already incur a relative excess bounded away from zero, even with just four experiments and one change. At fixed $S$ the worst excess tends to zero linearly in $V$ when a change is permitted. If $V$ is arbitrarily small but positive, increasing $S$ to order $m^2/V^2$ and allowing enough switches can give a factor of order $m$.
+
+
+\hd{Why unrestricted access matters}
+Consider the $t=2$, $l=1/4$, $H=1$ instance of Section 7.1 with $K=1$ and $V=\infty$. Replace answer 2 by a third experiment permitted only at $X,Y_1$, the types accepting that answer. An attempted use elsewhere is an immediate error. On a permitted use it reveals whether the type is $Y_1$. The new task asks precisely this binary question, with a unique answer per type. The gate has a fixed law and consumes no switches. The two original experiments remain safe everywhere.
+
+An old policy can answer no when it returns 1 and use the gate when it returns 2. The risk cannot increase and at most one observation is added. Conversely truncate a new policy at its first gate attempt and output old answer 2. If it stops before the gate, map no to 1 and yes to 2. Every correct early decision maps to a correct old answer, and the gate attempt fails exactly on the types rejecting 2. The prefix uses the original timing class in either direction. The leading coefficients remain $1/\log4$ and $2/\log4$. Thus a single permission constraint can invalidate the unique-answer conclusion. This reduction requires no general convergence claim for restricted experiments.
+
+
+
+\hd{14\quad Scope and open questions}
+The target relation is fixed. Neither a change of hidden type nor withdrawal of the conditional-law restrictions is covered. Timing assumes a full response vector in force before the next experimental action. Reliability allows the conditional law to depend on that action. A change occurring only after completion of an evaluation is outside both timing comparisons.
+
+The limits are taken for each fixed instance. No sample bound uniform in changing $m,n,q,S$ or vanishing probability floors follows from the leading coefficients. The finite tree may be extremely large, and its construction uses compactness without an efficient oracle for arbitrary input sets.
+
+\textbf{What remains open.} Theorem 2 gives order up to universal constants. The best constants under a fixed probability floor, and matching small-variation lower bounds under tighter answer or type caps, remain undetermined here. The four-coordinate construction uses six answers. Without a common probability floor the sharp result already gives a gap with two. The optimal modulus at positive variation budgets is also open. Extending the online survey to experiments with restricted permissions requires further work.
+
+\hd{Proof and reproducibility notes}
+The main points for independent verification are the order of observation and allocation in the game, the preservation of exact budgets on the tree, and the cost of abandoning a pair in Section 6. The supplement contains numerical enclosures for Section 13, checks of the switch family, private-policy likelihood identities, finite search recursions and checks on the simultaneous size caps. These calculations test finite cases. The universal results depend on the mathematical proofs.
+
+This preprint consolidates the unpublished working texts \emph{When adaptive responses change the cost of reliable decisions} and \emph{The cost of drift in reliable sequential decisions}. It treats unrestricted experimental access as the common setting. Earlier work [10] considered safety constraints, risk floors and a different comparison between minimax and pointwise time. All arguments needed here are included apart from standard probability and finite-game results and the cited existence of expanders.
+
+\textbf{Disclosure.} OpenAI ChatGPT developed the arguments, drafted the text and implemented the internal checks for author review. This work has not been independently refereed or formally verified. No priority claim is made. Original contributions are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} to the extent rights are held.
+
+
+
+\newpage
+\hd{References}
+[1] O. Besbes, Y. Gur and A. Zeevi. Non-stationary Stochastic Optimization. \href{https://arxiv.org/abs/1307.5449}{arXiv:1307.5449}.
+
+[2] L. Maynard-Zhang, Z. Xiong, K. Jamieson and M. Fazel. On the Complexity of Best-Arm Identification in Non-Stationary Linear Bandits. \href{https://arxiv.org/abs/2603.10346}{arXiv:2603.10346}.
+
+[3] R. Degenne and W. M. Koolen. Pure Exploration with Multiple Correct Answers. \href{https://arxiv.org/abs/1902.03475}{arXiv:1902.03475}.
+
+[4] E. Modak, M. Bakshi, B. K. Dey and V. M. Prabhakaran. Sequential Adversarial Hypothesis Testing. \href{https://arxiv.org/abs/2511.10181}{arXiv:2511.10181}.
+
+[5] J. Friedman. A proof of Alon's second eigenvalue conjecture and related problems. \href{https://arxiv.org/abs/cs/0405020}{arXiv:cs/0405020}.
+
+[6] A. Deshmukh, S. Bhashyam and V. V. Veeravalli. Sequential Controlled Sensing for Composite Multihypothesis Testing. \href{https://arxiv.org/abs/1910.12697}{arXiv:1910.12697}.
+
+[7] F. G. S. L. Brandao, A. W. Harrow, J. R. Lee and Y. Peres. Adversarial hypothesis testing and a quantum Stein's Lemma for restricted measurements. \href{https://arxiv.org/abs/1308.6702}{arXiv:1308.6702}.
+
+[8] J. Pan, Y. Li and V. Y. F. Tan. Asymptotic Nash Equilibrium for the $M$-ary Sequential Adversarial Hypothesis Testing Game. \href{https://arxiv.org/abs/2206.09620}{arXiv:2206.09620}.
+
+[9] T. Pitassi, B. Rossman, R. A. Servedio and L.-Y. Tan. Poly-logarithmic Frege depth lower bounds via an expander switching lemma. 2016 manuscript, Tseitin preliminaries. \href{https://www.cs.toronto.edu/~toni/Papers/tseitin.pdf}{Manuscript}.
+
+[10] H. Liu. Sharp limits of safe sequential testing under adaptive responses. TA-TR-2026-29, 2026. \href{https://doi.org/10.5281/zenodo.25148176}{doi:10.5281/zenodo.25148176}.
+
+[11] I. Sason. On Reverse Pinsker Inequalities. \href{https://arxiv.org/abs/1503.07118}{arXiv:1503.07118}.
+\label{last}
+\end{document}

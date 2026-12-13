@@ -1,0 +1,9 @@
+V, x nearest, lower down, upper up
+0.001 0.003729 0.001920 0.015084
+0.005 0.018644 0.009832 0.078966
+0.010 0.037288 0.020266 0.167668
+0.025 0.093221 0.055716 0.510856
+Square: 16 assignments, 12 ordered hit pairs x 6 terminal answers
+Cubic vertices 4 edges 6 depth 5
+Cubic vertices 6 edges 9 depth 7
+20 stationary calibrations within relative tolerance 1e-50
