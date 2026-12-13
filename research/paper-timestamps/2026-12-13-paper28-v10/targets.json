@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-13-paper28-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-28",
+      "record_id": 25146932,
+      "doi": "10.5281/zenodo.25146932",
+      "version": "1.0",
+      "title": "The cost of a common policy in safe sequential testing",
+      "receipt_path": "research/safe-exploration-cost/publication-record.json",
+      "pdfs": [
+        {
+          "name": "safe-exploration-cost-v1.0.pdf",
+          "bytes": 100147,
+          "sha256": "16cc448a3b0792bdfbb3cb14c3a52f273dc805f3a100b5fb053e245f1b189543",
+          "role": "Complete English mathematical preprint"
+        }
+      ]
+    }
+  ]
+}
