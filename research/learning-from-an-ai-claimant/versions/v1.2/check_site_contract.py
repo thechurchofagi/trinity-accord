@@ -68,6 +68,13 @@ def main():
     series_matches = sum(f'{word} distinct research papers (TA-TR-2026-01 through TA-TR-2026-{number:02d})' in index
                          for number, word in counts)
     series_matches += 'twenty-one distinct first-party research papers (TA-TR-2026-01 through TA-TR-2026-20, and TA-TR-2026-22)' in index
+    if ' distinct published first-party research papers' in index:
+        catalog = json.loads((REPO/'api/research-catalog.v1.json').read_text())
+        total = catalog['distinct_research_works']
+        assert total == len(catalog['works']) and total >= 22
+        assert index.count(f'**{total} distinct published first-party research papers**') == 1
+        assert 'All share a first-party, substantially AI-assisted research context and are not independent corroborations.' in index
+        series_matches += 1
     assert series_matches == 1, 'Series count differs'
     assert index.count('  - id: "learning-from-an-ai-claimant"')==1
     assert rec['doi'] in index and f'10.5281/zenodo.{PREVIOUS_RECORD}' in index
