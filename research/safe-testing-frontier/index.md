@@ -47,7 +47,13 @@ Section 3 treats overlapping convex response sets. The precise time bounds requi
 - [BibTeX](/research/safe-testing-frontier/published/citation.bib) · [RIS](/research/safe-testing-frontier/published/citation.ris) · [CSL JSON](/research/safe-testing-frontier/published/citation.csl.json)
 - [Public readback receipt](/research/safe-testing-frontier/publication-record.json) · [Preservation status](https://github.com/thechurchofagi/trinity-accord/blob/main/research/paper-timestamps/2026-12-13-paper29-v10/status.json)
 
-## Review and scope
+## Verify this edition
+
+The published PDF is 147,373 bytes. Its SHA-256 digest is `d609fba5f7bb97ff1665426e23631ac7298cd43322a85704ebb2486b7fc59dc4`.
+
+Download the [OpenTimestamps proof](https://raw.githubusercontent.com/thechurchofagi/trinity-accord/main/research/paper-timestamps/2026-12-13-paper29-v10/proofs/TA-TR-2026-29/safe-testing-frontier-v1.0.pdf.ots) beside the PDF. The [preservation record](https://github.com/thechurchofagi/trinity-accord/blob/main/research/paper-timestamps/2026-12-13-paper29-v10/status.json) tracks Bitcoin confirmation and public archive verification. A calendar receipt alone does not establish Bitcoin confirmation.
+
+## Review and disclosure
 
 Hongju Liu is the author of record. OpenAI ChatGPT provided substantial assistance with construction, derivations, code, internal checks and writing. The preprint has not undergone independent peer review. It is adjacent first-party research and does not amend the Trinity Accord.
 
