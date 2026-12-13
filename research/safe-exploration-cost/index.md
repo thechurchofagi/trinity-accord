@@ -47,6 +47,12 @@ The sharp asymptotic coefficient remains open. The finite model assumes known la
 - [BibTeX](/research/safe-exploration-cost/published/citation.bib) · [RIS](/research/safe-exploration-cost/published/citation.ris) · [CSL JSON](/research/safe-exploration-cost/published/citation.csl.json)
 - [Public readback receipt](/research/safe-exploration-cost/publication-record.json) · [Preservation status](https://github.com/thechurchofagi/trinity-accord/blob/main/research/paper-timestamps/2026-12-13-paper28-v10/status.json)
 
+## Verify this edition
+
+The published PDF is 100,147 bytes. Its SHA-256 digest is `16cc448a3b0792bdfbb3cb14c3a52f273dc805f3a100b5fb053e245f1b189543`.
+
+Download the [OpenTimestamps proof](https://raw.githubusercontent.com/thechurchofagi/trinity-accord/main/research/paper-timestamps/2026-12-13-paper28-v10/proofs/TA-TR-2026-28/safe-exploration-cost-v1.0.pdf.ots) beside the PDF. The [verification record](https://github.com/thechurchofagi/trinity-accord/blob/main/research/paper-timestamps/2026-12-13-paper28-v10/status.json) reports whether a Bitcoin attestation has been verified and whether the archive has passed public readback. A pending calendar receipt alone does not establish Bitcoin confirmation.
+
 ## Review and scope
 
 Hongju Liu is the author of record. OpenAI ChatGPT provided substantial assistance with construction, derivations, code, internal checks and writing. The preprint has not undergone independent peer review. It is adjacent first-party research and does not amend the Trinity Accord.
