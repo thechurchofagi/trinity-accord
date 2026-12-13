@@ -1,0 +1,58 @@
+name: TA27 constant-density paper - reserve or publish exact edition
+on:
+  push:
+    branches: [research/rlc-constant-density-v1-20261213]
+    paths:
+      - research/rlc-constant-density/AUDIT-RECEIPT.json
+      - research/rlc-constant-density/PUBLISH-AUTHORIZATION.json
+      - research/rlc-constant-density/publication.py
+      - .github/workflows/research-ta27-zenodo.yml
+permissions:
+  contents: write
+concurrency:
+  group: ta27-constant-density-zenodo-v1
+  cancel-in-progress: false
+jobs:
+  publication:
+    if: >-
+      github.repository == 'thechurchofagi/trinity-accord' &&
+      (contains(github.event.head_commit.message, '[ta27-prepare]') ||
+       contains(github.event.head_commit.message, '[ta27-publish]') ||
+       contains(github.event.head_commit.message, '[ta27-readback]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Verify author policy, source and finite checks
+        working-directory: research/rlc-constant-density
+        run: |
+          set -euo pipefail
+          python3 publication.py preflight
+          python3 audit.py | diff -u audit-results.txt -
+          python3 check_product.py | diff -u product-results.txt -
+      - name: Reserve one DOI after source review
+        if: contains(github.event.head_commit.message, '[ta27-prepare]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/rlc-constant-density/publication.py prepare
+      - name: Verify DOI-bound manifest and first page
+        if: contains(github.event.head_commit.message, '[ta27-publish]')
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 research/rlc-constant-density/publication.py verify
+      - name: Publish only the reviewed reservation
+        if: contains(github.event.head_commit.message, '[ta27-publish]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/rlc-constant-density/publication.py publish
+      - name: Anonymous public metadata, file and DOI checks
+        if: contains(github.event.head_commit.message, '[ta27-publish]') || contains(github.event.head_commit.message, '[ta27-readback]')
+        run: python3 research/rlc-constant-density/publication.py readback
+      - name: Preserve operation receipts on this branch
+        if: always()
+        run: python3 research/rlc-constant-density/publication.py persist
