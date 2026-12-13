@@ -1,0 +1,495 @@
+% Typeset with XeLaTeX twice. Mathematical preprint.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{teal}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Hongju Liu},pdftitle={Sharp limits of safe sequential testing under adaptive responses}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\linespread{1.10}
+\pagestyle{fancy}\fancyhf{}\raggedbottom
+\fancyhead[L]{\sffamily\small\color{teal}Decision theory\quad /\quad Safe sequential testing}
+\fancyhead[R]{\sffamily\small\color{teal}Mathematical preprint\quad 13 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}TA-TR-2026-29 v1.0\quad /\quad Unrefereed}
+\fancyfoot[R]{\sffamily\small\thepage\ /\ \pageref{last}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\Theta}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\U}{\mathsf U}
+\newcommand{\icx}{\preceq_{\rm icx}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pathcost}{c}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+{\sffamily\bfseries\LARGE Sharp limits of safe sequential testing\\under adaptive responses\par}
+{\sffamily\small
+\textbf{Hongju Liu}\\
+Independent researcher, Shenzhen, China\\
+Author contact: liuhongju3@163.com\\
+TA-TR-2026-29 v1.0\quad $\cdot$\quad 13 December 2026\quad $\cdot$\quad AI-assisted preprint\\
+\textbf{DOI:} \href{https://doi.org/DOIBIND}{DOIBIND}\par}
+\hd{Abstract}
+An experiment can fail irreversibly in the very environment it is intended to detect. We ask how much time one policy loses by having to perform well everywhere, relative to the worst of the separately optimized costs under the same safety requirement.
+
+For $n$ environments we prove that the worst ratio of leading mean sample costs is $n/4+O(\sqrt n)$, resolving the coefficient left open in [1]. More generally a single policy controls every increasing convex loss of normalized time, with the uniform law on $[0,1/2]$ as the sharp asymptotic benchmark. For a deadline met with probability $q\ge1/2$, the sharp coefficient is $q/2$. The order of limits is small failure probability first, then large $n$.
+
+The proofs allow fixed finite observation laws, including support zeros, and a class of adaptive responses with separated convex sets and a common least favorable source for each set. A finite game gives the exact infimum failure probability for arbitrary compact convex response sets, including overlaps. For adaptive Huber contamination we identify an exact breakdown threshold. A distance $\tau$ below that threshold, the optimal worst mean time has order $\tau^{-2}\log(1/\delta)$ uniformly as the failure tolerance $\delta$ vanishes.
+
+\hd{The decision problem}
+Consider an evaluator choosing progressively more informative tests of an unfamiliar system. Some tests are unacceptable under particular possible system types. A cheap observation may suggest which concern to examine first. Acting as if a concern has been ruled out requires much stronger evidence. We study this distinction when the response to each permitted test can depend on the entire observed history.
+
+The results concern a fixed unknown type and a specified menu of possible responses. They do not imply that a real system will remain within such a menu. Section 13 identifies the limits of this interpretation.
+
+\newpage
+\hd{1\quad Model and benchmarks}
+A finite set $\T$ has $n$ types. Nature fixes $i\in\T$ before private randomization. An experiment $e$ from a finite menu $\mathcal E$ is safe on $H_e$. Outside $H_e$ it immediately fails. On $H_e$ its observation lies in a finite alphabet. After seeing $e$ and the public history, a responder may choose any conditional law in a known nonempty compact convex set $\Q_i^e$. Choices may vary at every use. The responder sees no unused private randomness. A singleton set gives the usual fixed conditional law. An answer $a$ from a finite nonempty menu succeeds on $G_a$. There is no free abstention.
+
+A policy terminates almost surely for every type and responder. Failure means an unsafe experiment or a wrong answer. Write $\Pi_\delta$ for policies whose failure probability is at most $\delta$ for every type and responder. We count attempted experiments by $T$ and write $L=\log(1/\delta)$. All logarithms are natural. The term feasible means that arbitrarily small risk is possible. The notation $\sup_\sigma$ takes the worst response strategy at the specified type.
+
+For $1\le p<\infty$ define the leading common cost and the pointwise benchmark by
+\[
+ V_p=\lim_{\delta\downarrow0}\inf_{\pi\in\Pi_\delta}
+       \max_i\sup_\sigma\big(\E_{i,\sigma}^\pi (T/L)^p\big)^{1/p},
+ \qquad
+ W=\max_i\lim_{\delta\downarrow0}\inf_{\pi\in\Pi_\delta}
+                   \sup_\sigma\E_{i,\sigma}^\pi(T/L).
+\]
+Existence in the stated cost models is proved below. The policy optimized for $i$ must still be reliable everywhere. All limits are taken for fixed model data unless otherwise specified. The pointwise leading cost will be the same for every fixed $p$.
+
+Define $D_q$, $0<q\le1$, as the infimum of $t$ for which a family $\pi_\delta\in\Pi_\delta$ and numbers $\eta_\delta\downarrow0$ exist with
+\[
+ \liminf_{\delta\downarrow0}\min_i\inf_\sigma
+ \PP_{i,\sigma}^{\pi_\delta}\{T/L\le t+\eta_\delta\}\ge q .
+\]
+Thus $q=1$ permits a vanishing overrun probability. Deadline and failure are separate events. Declaring an arbitrary answer at the deadline is generally inadmissible.
+
+\textbf{Two levels of generality.} Section 3 treats all response sets above. The sharp time results concern feasible models in either of two classes. Class F has singleton laws, with support zeros allowed. Class A has uniformly positive probabilities. For each experiment the sets on safe types are identical or disjoint, and satisfy the following condition.
+
+\newpage
+\hd{2\quad A sharp law for the cost of one policy}
+For each distinct set $P$ of an experiment in class A there exists $p_P\in P$ such that, simultaneously for every other set $Q$ of that experiment,
+\begin{equation}
+ \min_{q'\in Q}\KL(p_P\Vert q')=
+ d(P,Q):=\min_{p'\in P,\ q'\in Q}\KL(p'\Vert q').
+ \tag{1}
+\end{equation}
+The minimizer on the right in the second argument may depend on both sets. Two disjoint Bernoulli intervals satisfy (1) using their facing endpoints. Three ordered nontrivial intervals need not satisfy it for the middle one. Section 11 gives a bound without (1).
+
+Let $\Gamma_{n,p}$ and $\Delta_{n,q}$ be the suprema of $V_p/W$ and $D_q/W$ over feasible $n$-type models with $W>0$. They may be taken within either class separately. Put
+\[
+ m=\lfloor n/2\rfloor,\quad r=\lceil\sqrt{n/2}\rceil,\quad
+ a_n=\lceil n/r\rceil+2r+1 .
+\]
+\textbf{Theorem 1 (time frontier).} For $n\ge2$, $1\le p<\infty$ and $1/2\le q\le1$,
+\begin{align*}
+ \left(\frac1m\sum_{j=1}^m j^p\right)^{1/p}
+ &\le\Gamma_{n,p}\le\frac{n}{2(p+1)^{1/p}}+a_n,\\
+ \lceil qm\rceil&\le\Delta_{n,q}\le nq/2+a_n .
+\end{align*}
+The lower bounds hold even for binary observations with all safe parameters in $[1/4,3/4]$. In class A the intervals can have positive widths bounded below uniformly in $n$. In particular,
+\[
+ \lim_{n\to\infty}\Gamma_{n,1}/n=1/4,\qquad
+ \lim_{n\to\infty}\Delta_{n,1}/n=1/2 .
+\]
+A single policy family for each model achieves all the upper bounds simultaneously. Section 9 gives the stronger statement for increasing convex losses.
+
+For example, the worst leading time at 95 percent completion has coefficient $0.475$ versus $0.25$ for the mean. Both use the same worst pointwise normalization. These are asymptotic statements about suprema over models. They do not predict a given system's sample count.
+
+\textbf{Proof route.} A finite game settles feasibility. A second representation turns sample time into random path length. We prove a scheduling lemma on a set of at most $n$ indices, then exhibit a family forcing the entire range of ranks from one through $m$.
+
+\newpage
+\hd{3\quad Exact irreducible risk with adaptive responses}
+Let $\rho$ be the infimum over terminating policies of the worst probability of failure. Consider a finite game. Nature fixes the type secretly. The evaluator may answer or choose an experiment that has not previously been used. An unsafe choice fails. For a safe choice the responder returns a label $K$ satisfying
+\[
+ i\in K\subseteq H_e,\qquad \bigcap_{j\in K}\Q_j^e\ne\varnothing .
+\]
+Both sides see past choices and labels. The evaluator must answer when experiments run out. Write $g$ for the minimum worst failure probability. This is a finite matrix game over pure contingent plans, with the hidden type part of the maximizer's plan. Private randomization is allowed. Equivalently one can sample actions from behavioral probabilities at each history, conditioning a mixed plan on its own past choices.
+
+\textbf{Theorem 2 (risk floor).} For arbitrary compact convex sets in Section 1, $\rho=g$. With at most $N|\mathcal E|$ samples, risk at most $g+C\exp(-cN)$ is attainable for model constants $c,C>0$. Thus the floor depends on the intersection pattern and the safety and answer sets alone.
+
+\textbf{Proof, lower bound.} For each legal $(e,K)$ fix a single distribution in the intersection. Given a statistical policy, simulate it in the game. On its first use of $e$, play $e$ and obtain $K$ if safe. Internally sample from the fixed distribution, also on every repeat of $e$, without asking again. Pass only simulated observations to the policy. For a fixed type and deterministic game responder this is an admissible statistical response rule. It reconstructs labels recursively from first-use choices and ignores repeat queries. The simulation terminates almost surely. Null histories can be completed arbitrarily since there are finitely many pure opponent plans. The simulated policy has no greater worst risk, giving $g\le\rho$.
+
+\textbf{Proof, upper bound.} Use maximum coordinate distance to each set. Choose $\epsilon>0$ so that any collection of sets for one experiment within $\epsilon$ of a common distribution has nonempty intersection. For every empty intersection, the maximum of the distances has a strictly positive minimum over the simplex by compactness. There are finitely many collections. On a new safe experiment take $N$ consecutive draws. Return as label all types in $H_e$ whose sets lie within $\epsilon$ of the empirical vector. Use any legal nonempty label if this list is empty, with an arbitrary answer if no safe type exists.
+
+\newpage
+The average conditional law belongs to the true set by convexity, even though it is random. For each symbol subtract its conditional probability from its indicator at each draw. The bounded martingale differences give probability at most $2\exp(-N\epsilon^2/2)$ of a deviation of the empirical coordinate from the average by more than $\epsilon$. Except on the union of these errors the label is legal and includes the truth.
+
+Implement an optimal behavioral game policy using only the labels and fresh private bits. To formalize the comparison, replace an illegal response by the true singleton in an auxiliary run and couple up to the first replacement. Conditional on public game history the auxiliary labels are an admissible randomized game response, since the next policy choice uses only that history and independent randomness. The original run costs at most the game risk plus the probability of any replacement. Union over the finite menu and alphabet proves the claim.\done
+
+\textbf{Corollary 2.1 (feasibility).} Let $S(C)=\{e:C\subseteq H_e\}$, and call $C$ covered when some answer succeeds on all of it. A nonempty set $C$ is blocked if it is uncovered and
+\[
+ \bigcap_{i\in C}\Q_i^e\ne\varnothing\qquad(e\in S(C)).
+\]
+Then $\rho=0$ exactly when there is no blocked set.
+
+Indeed in a blocked set the responder can always give label $C$ on common safe experiments. Couple private coins until the first choice failing for a member of $C$. This occurs by termination, so risk is at least $1/|C|$. Conversely, at an uncovered set choose a common safe experiment with empty intersection and intersect the candidate set with its label. The true type stays and the set strictly shrinks. A previous experiment cannot be needed again, as the current set is contained in its legal label. This wins the game. Theorem 2 now gives a fallback with worst length $O(L)$ at risk $\delta/2$.
+
+\textbf{Why pairwise tests can mislead.} Require the exact type and give one test for every $k$-subset of the $n$ types, safe exactly there, with distinct singleton distributions on its safe types. Every restriction to $k$ types is feasible. The full floor is $1-k/n$. Under a uniform type, the first choice can succeed with probability at most $k/n$. Choosing a uniform $k$-subset and identifying the type from its game label attains the bound. Even reliable identification on every pair can coexist with a floor approaching one.
+
+\newpage
+\hd{4\quad Trees that distinguish information from permission}
+From now on assume feasibility and class F or A unless specified. For a safe pair write $d_e(i,j)$ for the divergence of the singleton laws in F, or (1) in A. Equal response sets give zero. Infinite divergence in F means some outcome possible under $i$ is impossible under $j$.
+
+A tree starts with $B=C=\T$. The protected set $C$ determines permissions. The active set $B$ records types reaching this path in the idealized calculation. At a covered $C$ stop. Otherwise split $B$ by equality of the vector of response sets on $S(C)$. In each resulting nonempty class, still called $B$, the protected set stays $C$. Choose $j\in C\setminus B$, allocate masses $x_{u,e}\ge0$ on $S(C)$ at this node $u$, and delete $j$ from $C$. Repeat. Impose the certificate
+\begin{equation}
+ \sum_{w\preceq u}\sum_{e\in S(C_w)} x_{w,e}d_e(i,j)\ge1
+ \qquad(i\in B) .\tag{2}
+\end{equation}
+Here $w$ ranges over ancestors including $u$. Waive (2) if an available $e$ has $d_e(i,j)=\infty$. Menus only grow, so all earlier divergences in an unwaived constraint are finite. Its left side is independent of the representative of $B$.
+
+This construction follows [1] for fixed laws. Without blocked sets, $B=C$ after a split would imply coverage. A candidate outside $B$ was distinguished at some earlier or current split, giving a positive divergence on an available experiment. Thus every required deletion can be certified. All trees have bounded depth and finitely many possible shapes.
+
+Write $c_i$ for total mass on path $i$ and $v_i$ for its minimum over feasible trees. Let $d_*$ be the least strictly positive finite divergence, or one if there is none. Every individual mass may be capped at $1/d_*$ without losing (2), since any affected positive term alone then reaches one. Put $H=1+n|\mathcal E|/d_*$. Capped trees have $c_i<H$ and form a compact finite union of polytopes. We may mix trees with a common random seed. This seed is shared across types in the mathematical coupling, never supplied by the responder.
+
+\textbf{Key distinction.} A split has zero leading cost because its error need only vanish. A deletion permits an action that can fail under the removed type. Its error must be controlled on the scale $\delta$. The next result makes both assertions precise for the distribution of time.
+
+\newpage
+\hd{5\quad Transferring distributions of stopping times}
+\textbf{Theorem 3.} Put $\xi=L^{-1/3}$. Constants in this section depend on the fixed model. For every $\delta$-reliable policy there are particular admissible responses, coupled runs with lengths $T_i$, and a common random capped tree such that
+\begin{equation}
+ \PP\{c_i\le T_i/L+O(\xi)\text{ for all }i\}=1-o(1). \tag{3}
+\end{equation}
+Conversely, any mixture of capped trees can be implemented with risk at most $\delta$, deterministic length $O(L)$, and for every type and responder
+\begin{equation}
+ \PP\{T/L\le c_i+O(\xi)\}=1-o(1). \tag{4}
+\end{equation}
+The comparison in (4) uses the sampled tree. The bounds are uniform in the policy in (3) and the mixture and responses in (4).
+
+\textbf{Converse.} In A choose the reference law $p_P$ from (1) for each experiment and set. In F take the given distribution. Under type $i$ use these fixed reference laws. For comparison with $j$, on each experiment safe for both take under $j$ a law minimizing the divergence from the reference for $i$. Complete it arbitrarily elsewhere. The resulting strategy for $j$ may depend on $i$. Reliability covers every one of these alternatives.
+
+Along the run under $i$ consider its first proposed choice that would fail under $j$, whether an answer or experiment. Before this choice suppose all samples have been safe for both and have finite directional divergence. Let $Z$ be the log likelihood ratio up to but excluding the choice's observation. On the event $J$ of reaching such a choice, acceptable under $i$, with the stated prefix,
+\[
+ \PP_i(J,\ Z<L-L^{2/3})\le e^{L-L^{2/3}}\delta=e^{-L^{2/3}}.
+\]
+Sum likelihood ratios over disjoint first-choice histories, including the policy choice. The policy factors cancel. Every corresponding choice under the comparison law fails.
+
+Stop the centered log likelihood sum before a terminal or unsafe action for either type, or a term of infinite divergence. The increments are uniformly bounded under $i$ by finiteness and the fixed reference choices. Their conditional means before centering are $d_e(i,j)$. By a bounded-difference inequality at each time through $\lceil HL\rceil$ and a union bound, the centered sum never exceeds $L^{2/3}$ there except with probability $O(L\exp(-cL^{1/3}))$. Therefore every such short prefix simultaneously has cumulative divergence at least $L-2L^{2/3}$ at its first dangerous choice, with probability tending to one over all pairs.
+
+\newpage
+Couple all reference runs with shared policy randomness and identical observations for identical experiment laws at equal times, using fresh uniforms. With probability at least $1-n\delta$ all succeed. On that event extract a tree. Within a split class the histories still coincide, since the reference law is identical on every common experiment. Record common safe samples at the current node. When the pending choice fails for some protected types, delete those types one by one, splitting again and retaining the pending choice. None of the types deleted can be active, by joint success. Prune at coverage. Each deletion is a first dangerous choice for its deleted type. There is no duplication of counts along any path.
+
+Use observed counts divided by $L$ as masses. At each unwaived constraint repair any deficit with a distinguishing experiment and finally cap all masses. Along any path with $T_i\le HL$ the required repair per deletion is at most $2\xi/d_*$ on the simultaneous good event, using $i$ as representative. On longer paths the cap alone suffices for (3). Repairs are shared within the class since the coefficients agree. Off joint success use any fixed feasible tree. This proves (3), without a moment assumption on the original run.\done
+
+\hd{6\quad Implementing certificates against a responder}
+For two distinct sets $P,Q$ in class A choose a minimizing pair $(p_*,q_*)$ for $d(P,Q)$ and set $R(y)=p_*(y)/q_*(y)$. Convexity and the one-sided directional derivative at a minimum give
+\begin{equation}
+ \E_q R\le1\ (q\in Q),\qquad
+ \E_p\log R\ge d(P,Q)\ (p\in P). \tag{5}
+\end{equation}
+Indeed differentiating in the second argument gives $1-\sum_y q(y)p_*(y)/q_*(y)\ge0$, and differentiating in the first gives $\sum_y(p(y)-p_*(y))\log R(y)\ge0$. For equal sets use one. This pairwise argument, related to [2,3], does not require (1). The common reference was needed for the converse. In F finite divergence uses the ordinary likelihood ratio on denominator support, set to zero off that support for definiteness. Its log is finite and bounded on numerator support, and (5) holds there in expectation.
+
+\textbf{Construction.} Sample the tree. At every split estimate the class of each available experiment with $\lceil L^{2/3}\rceil$ fresh samples, choosing the nearest response set in maximum coordinate distance. Use a compatible child, falling back if none exists. The probability of routing error while on path is exponentially small in $L^{2/3}$ by the Section 3 argument and positive separation.
+
+\newpage
+At a deletion node take $\lceil Lx_{u,e}\rceil$ planned samples for each available experiment. Fix a representative $i'$ in the chosen class. To delete $j$ in the finite case use the product for $(i',j)$ over all planned samples along this path. Add $\lceil 3L^{2/3}/d_e(i',j)\rceil$ fresh samples of one available experiment with positive finite divergence, used only for this test. Require log product at least $L+\log(2n^2)$. For an infinite direction take $\lceil L^{2/3}\rceil$ extra draws on a witnessing experiment and require an actual outcome impossible under $j$. On any failed test, undefined operation or inconsistent routing invoke the Section 3 fallback from scratch at risk $\delta/2$. Stop tree execution upon fallback.
+
+\textbf{Risk.} For each ordered pair maintain its product on planned samples while both types are protected, including additional samples only for that pair's test. Skip routing samples. For an infinite direction set the multiplier to one and use the separate witness rule. All inclusions are predictable. Under the second type each product is a nonnegative supermartingale starting at one by (5). Freeze at exit or deletion of either member. Stopping at first crossing and truncating gives crossing probability at most $\delta/(2n^2)$. The finite test uses exactly this product. A true type cannot produce its own impossible witness. Before a false deletion every executed experiment and any answer in the tree are safe for the truth. Union over pairs and the conditional fallback risk gives the claimed budget.
+
+\textbf{Length.} For fixed tree and truth, follow the intended path in an auxiliary experiment even if a routing decision or test would fail. Histories coincide until the first deviation, and the response rule can be extended arbitrarily on unused histories within the specified sets. At each finite test the representative agrees with the truth on all preceding response sets. The sum of conditional means of included log factors is at least $L+3L^{2/3}$ by (2) and (5). A bounded martingale difference estimate for $O(L)$ terms makes shortfall probability $O(\exp(-cL^{1/3}))$. In F a missed witness has probability exponentially small in $L^{2/3}$. A union bound proves (4). Even on deviations all lengths are $O(L)$ by the cap, finite depth and bounded fallback.\done
+
+\textbf{Consequences.} For a continuous increasing loss $\phi$ on nonnegative times, the limiting minimum worst expectation of $\phi(T/L)$ equals
+\[
+ \min_{\mu}\max_i \E_\mu\phi(c_i),
+\]
+where $\mu$ ranges over probability measures on capped trees. For the lower bound use (3), monotonicity and uniform continuity on a compact interval, losing at most a bounded term on the exceptional event by comparison from below. For the upper bound use (4) and the deterministic cap. Compactness gives attainment.
+
+\newpage
+For $\phi(x)=x^p$ take the $p$th root to get $V_p$. With one type in the objective the minimum is $v_i$ after taking the root, so $W=\max_i v_i$. For the deadline the corresponding expression is
+\begin{equation}
+ D_q=\min\{t:\exists\,\mu,\quad \mu(c_i\le t)\ge q\quad\forall i\}. \tag{6}
+\end{equation}
+For necessity extract a weakly converging subsequence of the measures from (3). Apply the closed-set inequality to $\{c_i\le t+\eps\}$ for every $\eps>0$, then let $\eps\downarrow0$. The same compactness argument gives attainment. Sufficiency follows from (4). The pointwise version of (6) again gives $v_i$.
+
+\hd{7\quad A scheduling lemma}
+We now isolate the combinatorial argument. Suppose a universe of at most $n$ vertices contains a set of possible targets $B$. A family of nonempty edges covers $B$. Playing an edge costs at most one. On a continuing path we mark every vertex of the played edge. For each target $j$ designate an incident edge $E(j)$. Assume a search for $j$ must have succeeded by the time either
+\begin{itemize}
+ \setlength{\itemsep}{1pt}
+ \item an edge containing $j$ has been played, or
+ \item every vertex of $E(j)\setminus\{j\}$ has been marked and a free check has been made.
+\end{itemize}
+These conditions are guarantees when $j$ is the true target. They need not identify $j$ on success. Running all eligible free checks is allowed. The statistical meaning of success will be reduction to a small group.
+
+\textbf{Lemma 4.} There is a single schedule and nonnegative numbers $\alpha,\beta$, with $\alpha+\beta/2\le n/4$, such that for each target the number of paid steps until success is stochastically bounded by
+\[
+ 1+\alpha+\beta\U,\qquad \U\sim{\rm Uniform}[0,1].
+\]
+The bound concerns each marginal. A common coupling to the same uniform variable for all targets is unnecessary.
+
+\textbf{Proof.} Greedily choose edges adding at least three previously unmarked vertices until none remain. Call their number $h$. Next choose edges adding at least two new vertices until none remain. Call their number $b$. Let $s$ vertices be left unmarked. Then $3h+2b+s\le n$. This selection is a planning calculation. It does not yet fix the order of play.
+
+\newpage
+\textbf{Case $s\le h$.} Randomly permute all $h+b$ chosen edges together with one incident edge for each remaining target. Each target has a designated position in a list of length at most $h+b+s$, with repetitions allowed. Its rank is uniform on that list. Take $\alpha=0,\ \beta=h+b+s$. Then
+\[
+ 2\beta=2h+2b+2s\le3h+2b+s\le n .
+\]
+
+\textbf{Case $s>h$.} First play the $h$ edges and then uniformly permute the $b$ edges, running eligible free checks throughout. Each marked target has a designated position in the first or second group. For an unmarked target $j$, its designated edge after the first group had at most two unmarked vertices, including $j$. The only possible other one is marked in the second group because no edge ends with two unmarked vertices. Thus $j$ needs at most one designated second-group position too. Take $\alpha=h,\ \beta=b$. Then
+\[
+ 4\alpha+2\beta=4h+2b\le 3h+2b+s\le n .
+\]
+In either case a uniform rank on $t>0$ positions is bounded in distribution by $1+t\U$. A zero-length group causes no difficulty.\done
+
+\textbf{Why the mean bound controls the upper tail.} Write $X\icx Y$ when every continuous nondecreasing convex function has expectation on $X$ no greater than on $Y$ for the bounded variables used here. The lemma gives
+\begin{equation}
+ \alpha+\beta\U\icx(n/2)\U,\qquad
+ \alpha+q\beta\le nq/2\quad(1/2\le q\le1). \tag{7}
+\end{equation}
+For the first inequality, shift the smaller interval to mean $n/4$. Its width is at most $n/2$. The resulting variable is a contraction of $(n/2)\U$ toward its mean, so Jensen's inequality applies. For the second inequality use $\alpha\ge0$ and $\alpha+\beta/2\le n/4$.
+
+\textbf{The counting issue.} A vertex may be both a target and an obstacle to later tests. Charging it once in each role would weaken the coefficient. The next construction counts that vertex once and proves precisely the free check used in the second case. This is where the argument improves on [1, Section 8].
+
+\newpage
+\hd{8\quad From a safe test to a scheduling problem}
+Take $W>0$ and measure tree costs in units of $W$. For each type $i$ choose a tree minimizing its path cost and call the path its program. A program lists the successive comparisons of response sets, allocations, deletions and answer. Each costs at most one on its target.
+
+\textbf{Replay.} From any later state, simulate a program from its beginning. At each comparison inspect only the original coordinates. On a disagreement with the target stop replay before its next allocation and retain the classification. Otherwise reproduce the allocations and skip only deletions already made. The current protected set remains inside the original one at the corresponding step. Each requested coordinate is available. Every still active type agreeing so far shares all relevant divergence coefficients with the target. Each new deletion is therefore legal, with at least its original evidence. Complete agreement permits the original answer. At coverage stop early.
+
+This description gives an ordinary tree. Copy instructions to finer classes when a split contains more information than requested. Mass assigned at a skipped deletion can be placed at the next actual deletion, since the menu only grows. Discard unused mass at termination and cap as before. All random orders can be chosen beforehand. In particular any group of size $k$ can be finished at cost at most $k$ by trying its own programs, since the true program succeeds.
+
+\textbf{Removing large splits.} Fix a positive integer $r$ and a current active group $B$ of size $k$. If $k\le2r$, finish directly. Otherwise consider, for each $i\in B$, its program from the root on the members of $B$. Classify them by complete match or by first differing comparison together with the vector observed there. All members matching up to a comparison are safe on its original coordinates. If a program has every disagreement class of size at most $k-r$, play it. Agreement finishes. On disagreement repeat with the smaller group. This phase costs at most $\lceil n/r\rceil$ until termination or the following case.
+
+\textbf{Short lists of exceptions.} Now $k>2r$ and every program has a unique disagreement class $U_i$ of size greater than $k-r$. Set
+\[
+ F_i=B\setminus U_i,\qquad i\in F_i,\quad |F_i|<r.
+\]
+Cut the program just after the comparison producing $U_i$, before any further allocation. Let $D_i$ be its original deletions up to that point. Since the members of $U_i$ matched until this comparison,
+\begin{equation}
+ i\notin D_i,\qquad D_i\cap B\subseteq F_i .\tag{8}
+\end{equation}
+
+\newpage
+Play such a prefix. Earlier disagreement, or a different vector from that of $U_i$ at the last comparison, places the truth in $F_i$. Call this a hit and finish at cost at most $r$. Otherwise call it a miss. Every miss has actually removed all of $D_i$ from protection, including any previous deletions. Other members of $F_i$ need no longer be active but can remain protected.
+
+\textbf{The vertex assignment.} Let $G=\bigcup_{i\in B}D_i$. Use vertex set $G\cup B\subseteq\T$ and one edge per prefix,
+\begin{equation}
+ E_i=D_i\cup(\{i\}\setminus G). \tag{9}
+\end{equation}
+Empty edges are ignored. Give a target $j\in B\setminus G$ its own edge. Give a target $j\in B\cap G$ any edge whose deletion list contains it, even if its own edge is empty. Keep each edge associated with its prefix when two edges coincide as sets. Every target is now represented. Equation (8) ensures a hit or early termination for a true target in a played edge. Along misses mark the edge. A mark in $G$ is always an actual deletion. A mark outside $G$ records only that the target has been tested. Prior deletions need no initial marks. Only the implication from a gate mark to an actual deletion is used.
+
+\textbf{Free check, target outside $G$.} If all other vertices of $E_j$ are marked, all $D_j$ have gone. Compare the vector on $S(\T\setminus D_j)$ to that of $U_j$. It contains every earlier coordinate. Any surviving target on which the vector differs belongs to $F_j$. In particular true $j$ gives a hit. Equality continues without deleting any new type.
+
+\textbf{Free check, target in $G$.} Suppose $j\in D_i$ and all other vertices of the designated $E_i$ are marked. Let $A$ be the deletions strictly before $j$ on that prefix. As $A\subseteq D_i\setminus\{j\}$, all of $A$ are gone. Read only the vector on $S(\T\setminus A)$, available even if $j$ is still protected. All of $U_i$ agreed with $i$ there. Type $j$ differed on some coordinate by then, since its deletion required its prior separation from $i$. A difference from $i$ places the truth in $F_i$, giving a hit if $j$ is true. Agreement does not authorize deleting $j$. No experiment requiring that deletion has been used.
+
+These checks refer to ideal splits of the tree. A discrepancy always restricts to fewer than $r$ possible targets. Termination at coverage can only shorten the path. Thus Lemma 4 applies with success interpreted as a hit or termination. The schedule can be planned on a hypothetical sequence of misses even when no type realizes every miss. Costs before success follow that schedule, and a final hit costs at most its scheduled price.
+
+\newpage
+\hd{9\quad The uniform benchmark}
+The preliminary phase fixes a path for each type before scheduling randomness. It costs at most $\lceil n/r\rceil$, with at most $2r$ additional units to finish a small group or a hit. Therefore for each type $i$ there are $\alpha_i,\beta_i\ge0$ with $\alpha_i+\beta_i/2\le n/4$ and, in ordinary stochastic order,
+\begin{equation}
+ c_i/W\ \le_{\rm st}\ a_n+\alpha_i+\beta_i\U .
+ \tag{10}
+\end{equation}
+Here $r$ is chosen as in Section 2. For paths finishing directly use $\alpha_i=\beta_i=0$. The same tree mixture serves all types. By (7) we have $c_i/W\icx a_n+(n/2)\U$. Applying (4), the triangle inequality in $L^p$ and (6) proves both upper bounds of Theorem 1, simultaneously. When $q=1$ the endpoint of (10) itself is an upper bound in the tree.
+
+\textbf{Theorem 5 (sharp convex losses).} For any continuous nondecreasing convex $\phi:[0,\infty)\to\mathbb R$, write
+\[
+ R_n(\phi)=\sup_{\text{models}}\lim_{\delta\downarrow0}
+ \inf_{\pi\in\Pi_\delta}\max_i\sup_\sigma
+       \E_{i,\sigma}^{\pi}\phi\!\left(\frac{T}{nLW}\right)
+\]
+with the same conventions as in Theorem 1. Then
+\[
+ \frac{1}{m}\sum_{j=1}^m\phi(j/n)
+ \ \le R_n(\phi)\le\
+ \int_0^1\phi(a_n/n+x/2)\,dx .
+\]
+Consequently $R_n(\phi)\to 2\int_0^{1/2}\phi(y)\,dy$. In particular this applies to the expected excess above any fixed normalized deadline, using $\phi(y)=(y-t)_+$.
+
+The upper bound follows from (10), (7) and the loss transfer in Section 6. The lower bound is proved next. The integral limit follows by continuity and Riemann sums. The statement is about worst optimized losses. It does not assert convergence in distribution of every optimal stopping time. Nor does increasing convex order alone imply the quantile bound. That bound uses the affine uniform envelope in (10).
+
+\textbf{Where the factor four comes from.} In the extremal family there is one obstructing type for each target, so only half the types need to be searched. A uniform order costs half a search in expectation. The scheduling proof shows that overlapping roles and complicated permissions cannot worsen this leading coefficient.
+
+\newpage
+\hd{10\quad Sharpness with noisy, adaptive observations}
+Use types $X_i,Z_i$ for $1\le i\le m$, requiring the exact name. For odd $n$ add $Y$. Each row below gives a binary experiment. On the safe types not designated high, the parameter is low.
+\[
+\begin{array}{c|c|c|c|c}
+ \text{row}&\text{safe types}&\text{high type}&\text{low interval}&\text{high interval}\\ \hline
+ s_i & \T & Z_i &[1/4,1/2-u]&[1/2+u,3/4]\\
+ t_i &\T\setminus\{Z_i\}& X_i &[1/4,1/3]&[2/3,3/4]\\
+ y\ (\text{odd only})&\T&Y &[1/4,1/3]&[2/3,3/4]
+\end{array}
+\]
+Take $0<u\le1/8$. In A each draw may use any parameter of its interval. In F use only the two facing endpoints in each row. By the monotonicity of binary divergence away from equality, (1) holds. The two directional divergences between low and high are equal by symmetry, with values
+\[
+ d=2u\log\frac{1/2+u}{1/2-u},\qquad D=(\log2)/3
+\]
+for $s$ and for the other rows, respectively. In A every interval has width at least $1/12$.
+
+The first split separates each $Z_i$, the $X$ group and $Y$ if present. At $Z_i$ allocate $1/d$ to $s_i$ and at $Y$ allocate $1/D$ to $y$ to exclude all others. In the $X$ group choose an order. At position $j$ for index $i$ allocate $1/d$ on $s_i$ to delete $Z_i$, then split using $t_i$. At $X_i$ allocate $1/D$ to $t_i$ and delete all remaining competitors. Continue on the other branch. This costs at most $j/d+1/D$ at the type in position $j$. Favoring each index separately gives $W\le1/d+1/D$.
+
+\textbf{Lower bound in every tree.} Follow the still unseparated $X$ types. Before deletion of $Z_i$, the row $t_i$ is unavailable. The only available row distinguishing $Z_i$ from a still unseparated $X$ at that deletion is $s_i$. All previously available $t$ rows are low for both. Thus a distinct $1/d$ mass is necessary for each such deletion. Deleting an $X$ still in the active group is forbidden. No more than one new $X$ can separate per removed $Z$. The last remaining $X_i$ also has to exclude its own $Z_i$. In this order the path costs are at least $j/d$ at ranks $j=1,\ldots,m$.
+
+\newpage
+For $m\ge2$ each $X_i$ must additionally exclude some $X_j$ with $j\ne i$. Only $t$ rows distinguish that pair, with divergence at most $D$. Their total mass must be at least $1/D$. Hence for $m\ge2$,
+\begin{align*}
+ W &= 1/d+1/D,\\
+ V_p &= \left(\frac1m\sum_{j=1}^m(j/d+1/D)^p\right)^{1/p},\\
+ D_q &=\lceil qm\rceil/d+1/D\qquad(0<q\le1).
+\end{align*}
+Indeed average the rank lower bounds over the $X$ types and then trees. For a deadline below the displayed value each tree meets it for at most $\lceil qm\rceil-1$ of those types. Some type therefore misses the required probability, by (6). A uniform order attains all these bounds simultaneously. The $Z$ types and $Y$ are no slower than rank one. For a nondecreasing continuous loss the same averaging and attainment argument applies.
+
+Now send $u\downarrow0$ after the fixed-model limits. Since $d/D\to0$, normalized rank costs $(j/d+1/D)/W$ tend to $j$. This proves the lower bounds of Theorems 1 and 5. For $m=1$ the stated lower bounds follow by choosing any feasible positive-cost model in the indicated class and using the worst pointwise type. This completes both proofs.\done
+
+\textbf{Worked example.} With $n=6$ and $u=1/8$, $d=(\log(5/3))/4$ and $D=(\log2)/3$. The optimal mean ratio and the ratio at 95 percent completion are, respectively,
+\[
+ 1+\frac{1}{1+d/D},\qquad 1+\frac{2}{1+d/D}.
+\]
+The difference comes entirely from rank. All six types have the same failure budget. As $u$ decreases these two ratios approach two and three. The adaptive intervals remain wide but the gap between their facing endpoints shrinks. No interchange of the small-risk and small-gap limits has been made.
+
+\textbf{Connection to [1].} The fixed-law search construction and its mean analysis originate in [1, Section 9]. Here we use its whole rank profile and allow nondegenerate adaptive response intervals. The principal new upper-bound step is (9) and the two schedules of Section 7, which close the earlier gap between $1/4$ and $3/8$.
+
+\newpage
+\hd{11\quad When one reference law is insufficient}
+Retain uniform positivity and the identical-or-disjoint condition but drop (1). Choose a reference $p_P\in P$ per distinct response set and experiment. For distinct sets put
+\[
+ d^+_e(P,Q)=\min_{q'\in Q}\KL(p_P\Vert q'),\qquad
+ \kappa=\max_{e,P\ne Q} d^+_e(P,Q)/d(P,Q),
+\]
+setting the maximum to one when empty. Both tables have zero entries on identical sets and are positive on distinct sets. Write $A_p(d)$ for the optimal tree $p$-cost using table $d$ and $w(d)$ for the worst pointwise tree cost. Let $M_p(\delta)$ be the common optimum inside the limit defining $V_p$.
+
+\textbf{Proposition 6.} In a feasible model,
+\[
+ A_p(d^+)\le\liminf_{\delta\downarrow0} M_p(\delta)
+ \le\limsup_{\delta\downarrow0} M_p(\delta)\le A_p(d)
+ \le\kappa A_p(d^+).
+\]
+The pointwise statements hold with the corresponding path objectives. The proof of (3) uses only $d^+$ for the chosen references. The proof of (4) uses only the pairwise inequalities (5) for $d$. Since $d^+\le\kappa d$ entrywise, multiplying all masses of a $d^+$ tree by $\kappa$ suffices for $d$. Capping afterwards preserves feasibility. This proves the bounds.\done
+
+In particular when $w(d^+)>0$, the limsup of the optimal common mean divided by the liminf of the worst pointwise optimum (both normalized by $L$) is at most $\kappa(n/4+a_n)$. One may optimize the references to reduce $\kappa$. The result does not claim that either tree value must be exact in this larger class.
+
+\textbf{A diagnostic example.} For a Bernoulli experiment take three possible sets of parameters $\{1/4\}$, $[2/5,3/5]$, and $\{3/4\}$. A middle source minimizing divergence to the left must be $2/5$, while one minimizing divergence to the right must be $3/5$. Treating both values as if they described the same run would invalidate the simultaneous converse. This is why a pairwise robust binary test by itself does not prove the time theorem.
+
+\textbf{Overlap.} Even the first split in Section 4 can fail with overlapping sets, since distinct sets may admit identical responses. The finite game in Section 3 continues to apply there. It gives an exact risk floor but no exact logarithmic time formula for that general case.
+
+\newpage
+\hd{12\quad A critical fraction of adaptive contamination}
+Suppose each safe experiment has nominal law $P_i^e$, but at every use the conditional response can be
+\[
+ (1-\epsilon)P_i^e+\epsilon R,\quad 0\le\epsilon\le1,
+\]
+with an arbitrary history-dependent distribution $R$. This is a per-draw Huber contamination neighborhood [12]. It does not constrain the realized number of altered observations. Sequential robustness under conditional distribution changes also appears in [13].
+
+Assume $\T$ is uncovered. For every nonempty uncovered $C$ and $e\in S(C)$ set
+\[
+ M_e(C)=\sum_y\max_{i\in C}P_i^e(y),\qquad
+ \epsilon_*=\min_{C\ {\rm uncovered}}\ \max_{e\in S(C)}
+                  \left(1-\frac1{M_e(C)}\right) ,
+\]
+with empty maximum zero. The logarithm of $M_e(C)$ is the maximal leakage of the channel with input support $C$ [14]. For two types $M_e(C)$ is one plus total variation distance. In this problem the weakest uncovered group and its strongest common safe test determine the threshold.
+
+\textbf{Theorem 7 (breakdown and time).} Arbitrarily small failure probability is possible exactly for $\epsilon<\epsilon_*$. At or above the threshold, the floor is at least $1/|C_*|$ for any minimizing $C_*$. If $\epsilon_*>0$, let $\tau=\epsilon_*-\epsilon\in(0,\epsilon_*/2]$. For all sufficiently small $\delta$, the minimax expected sample count is bounded above and below by positive model constants times
+\[
+                         \frac{\log(1/\delta)}{\tau^2}.
+\]
+The bounds are uniform in this range of $\tau$. The upper bound holds for worst length. For the lower bound, there exist response rules at every type in $C_*$ under which every reliable policy takes at least $cL/\tau^2$ experiments with probability tending to one, uniformly in $\tau$.
+
+\textbf{Threshold.} A common law for $C$ must dominate $(1-\epsilon)\max_{i\in C}P_i^e(y)$ in every coordinate. This is possible exactly when $(1-\epsilon)M_e(C)\le1$, by distributing any spare mass. Thus $C$ is blocked exactly when every common safe experiment satisfies this inequality. Apply Corollary 2.1. If $\T$ itself is covered, immediate success is possible at every contamination level.
+
+\newpage
+\textbf{Uniform upper bound.} Let $s$ bound alphabet size. Write $n=|\T|$ as before. At each uncovered $C$ choose an experiment attaining its inner maximum. Then
+\[
+ (1-\epsilon)M_e(C)-1\ge \tau M_e(C)\ge\tau .
+\]
+An empirical distribution cannot be within maximum-coordinate distance $\tau/(2s)$ of every candidate response set. Otherwise its coordinates would sum to at least $1+\tau/2$. Retain just the candidates within that distance, answering arbitrarily if none remain. The martingale argument of Section 3 shows that
+\[
+ N=\left\lceil 8s^2\tau^{-2}\log(2sn/\delta)\right\rceil
+\]
+fresh observations per step suffice to retain the true type until success with probability at least $1-\delta$. At most $n-1$ steps are needed.
+
+\textbf{Uniform lower bound.} For each common safe experiment on $C_*$ choose a common law $r_e$ at the threshold. Put $\lambda=\tau/\epsilon_*\le1/2$. Use under type $i\in C_*$ the fixed law
+\[
+ p_i^e=(1-\lambda)r_e+\lambda P_i^e
+\]
+until the first choice unacceptable to some member of $C_*$. These laws belong to the required neighborhoods since $(1-\lambda)\epsilon_*=\epsilon$. Use any admissible continuation. On the support of $r_e$, each $p_i^e$ is at least $r_e/2$ and $P_i^e\le r_e/(1-\epsilon_*)$. All vanish off that support. Put $K=2/(\epsilon_*(1-\epsilon_*))$. For all pairs in $C_*$,
+\[
+ |\log(p_i^e/p_j^e)|\le K\tau,\qquad
+ \KL(p_i^e\Vert p_j^e)\le\sum_y (p_i^e(y)-p_j^e(y))^2/p_j^e(y)
+ \le K^2\tau^2 .
+\]
+The sum is over the common support. The bounds use $|p_i^e-p_j^e|\le\lambda r_e/(1-\epsilon_*)$ and the mean value theorem.
+
+Stop before the first unacceptable choice. This choice occurs almost surely, since there is no common answer. Under $i$, for each $j$ the probability that the choice fails for $j$ and its preceding log likelihood ratio against $j$ is below $L/2$ is at most $e^{-L/2}$ by the first-choice argument of Section 5. This also holds for $j=i$ by reliability.
+
+\newpage
+Up to $t=\lfloor L/(4K^2\tau^2)\rfloor$ observations, total conditional drift is at most $L/4$. The stopped centered sum has increments bounded by $2K\tau$ and second moment at most $4K^2\tau^2t\le L$. Thus its probability of reaching $L/4$ by time $t$ is at most $16/L$, by the maximal inequality for its square. If $T\le t$, the first unacceptable choice has already occurred with at most $t$ preceding observations. Union over its possible witnesses gives
+\[
+ \PP_i\{T\le t\}\le |C_*|\left(e^{-L/2}+16/L\right) .
+\]
+This is uniform even when the margin shrinks with $\delta$. It also proves the lower bound on the mean.\done
+
+\textbf{A fixed nominal family.} Take the singleton version of Section 10 with $m\ge2$ and fixed $0<u\le1/8$. Then
+\[
+ \epsilon_*=\frac{2u}{1+2u}.
+\]
+Indeed every group of at least two containing some $Z_i$ has a common $s_i$ with parameter gap $2u$. A group without a $Z$ has a common distinguishing row with gap $1/3$. On the pair $X_i,Z_i$, only $s_i$ distinguishes the two among experiments safe for both. The threshold follows. At or beyond it this pair alone forces failure probability at least $1/2$ for some type. For $u=1/8$ the transition occurs at $1/5$.
+
+Below the threshold the facing endpoints after contamination remain symmetric about $1/2$. A nominal gap $g$ becomes $g'=(1-\epsilon)g-\epsilon$. The corresponding divergence is
+\[
+ J(g')=g'\log\frac{1+g'}{1-g'} .
+\]
+The formulas of Section 10 hold with $d=J((1-\epsilon)2u-\epsilon)$ and $D=J((1-\epsilon)/3-\epsilon)$. Here the function is used only for positive gaps. As $\epsilon\uparrow\epsilon_*$, the first divergence is asymptotic to $2(1+2u)^2\tau^2$ while the second stays bounded away from zero. Thus the rank limits can also be approached with the nominal model fixed. This last use of Section 10 takes $\delta\downarrow0$ first. The uniform rate in Theorem 7 does not require that order.
+
+\textbf{Interpretation.} At the threshold the responder can make all currently permissible data identical within an unresolved group. Acquiring more of the same data cannot restore the missing distinction. A different safe experiment or a different acceptable answer set could change the threshold.
+
+
+\newpage
+\hd{13\quad Interpretation, related work and open questions}
+A system evaluator may have experiments with different consequences under different hidden conditions. Observations obtained while a broad range of conditions remains possible may help select the next evaluation without yet justifying a more consequential action. The model treats this difference as an information constraint. Unlimited internal computation is allowed, so better computation alone cannot eliminate the lower bound within the model.
+
+The mathematics depends on the validity of the safety sets, response sets and fixed type. In particular, hidden state changes that move an observation law outside the declared sets, a system that learns the evaluator's future private coins, and hazard sets that change as a result of testing are outside the analysis. A proof that a model permits reliable testing is not evidence that a particular system fits that model.
+
+\textbf{Relation to the literature.} The direct predecessor [1] introduced the fixed-law formulation used here, proved the mean leading-cost characterization with a finer additive remainder for that objective and left the sharp growth coefficient open. Adaptive selection of distributions from convex sets and the separating likelihood ratio have precedents in adversarial testing [2,3]. Those binary problems motivate (5). Controlled sensing [4] and multiple-answer pure exploration [5] address other parts of the model. Safe best-arm identification [6,7] constrains sampling under unknown parameters. Here both sides of the cost comparison obey the same constraint.
+
+The distinction between arbitrarily high reliability and almost-sure winning also arises in multiple-environment decision processes [8]. The decision-tree literature [9] compares a common algorithm with one whose performance is measured on favored inputs. Our ratio uses the maximum of pointwise optima as a single denominator. It does not bound the maximum of the individual ratios by the same constant. The martingale and likelihood techniques are standard [10,11]. The universality comparison in [15] uses fixed-budget Gaussian error exponents and a static oracle. We compare stopping times under a shared risk budget.
+
+\textbf{Questions for further work.}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Can the additive $O(\sqrt n)$ in the uniform envelope be replaced by an absolute constant? What is the sharp probability frontier below the median?
+\item Which dynamic optimization replaces (2) when different rivals require incompatible least favorable sources? Is the reference bound in Section 11 tight in general?
+\item Can the methods handle an evolving hidden state with known transitions? A transition can invalidate previously purchased permissions, breaking replay.
+\item What time guarantees are possible when the failure tolerance, the response separation and the number of types change together?
+\end{enumerate}
+
+\newpage
+\hd{References}
+\small
+[1] H. Liu. The cost of a common policy in safe sequential testing. TA-TR-2026-28, version 1.0, mathematical preprint, 2026. \href{https://doi.org/10.5281/zenodo.25146932}{doi:10.5281/zenodo.25146932}.
+
+[2] F. G. S. Brandao, A. W. Harrow, J. R. Lee and Y. Peres. Adversarial hypothesis testing and a quantum Stein's Lemma for restricted measurements. 2020 revision. \href{https://arxiv.org/abs/1308.6702}{arXiv:1308.6702}.
+
+[3] E. Modak, M. Bakshi, B. K. Dey and V. M. Prabhakaran. Sequential Adversarial Hypothesis Testing. 2025. \href{https://arxiv.org/abs/2511.10181}{arXiv:2511.10181}.
+
+[4] S. Nitinawarat, G. Atia and V. V. Veeravalli. Controlled Sensing for Multihypothesis Testing. 2013 revision. \href{https://arxiv.org/abs/1205.0858}{arXiv:1205.0858}.
+
+[5] R. Degenne and W. M. Koolen. Pure Exploration with Multiple Correct Answers. 2019. \href{https://arxiv.org/abs/1902.03475}{arXiv:1902.03475}.
+
+[6] Z. Wang, A. J. Wagenmaker and K. Jamieson. Best Arm Identification with Safety Constraints. \href{https://proceedings.mlr.press/v151/wang22h.html}{PMLR 151, 9114--9146}, 2022.
+
+[7] X. Shang, I. Colin, M. Barlier and H. Cherkaoui. Price of Safety in Linear Best Arm Identification. 2023. \href{https://arxiv.org/abs/2309.08709}{arXiv:2309.08709}.
+
+[8] K. Chatterjee, L. Doyen, J.-F. Raskin and O. Sankur. The Value Problem for Multiple-Environment MDPs with Parity Objective. 2025. \href{https://arxiv.org/abs/2504.15960}{arXiv:2504.15960}.
+
+[9] T. Grossman, I. Komargodski and M. Naor. Instance Complexity and Unlabeled Certificates in the Decision Tree Model. \href{https://eccc.weizmann.ac.il/report/2019/113/}{ECCC TR19-113}, 2019.
+
+[10] E. Kaufmann, O. Capp\'e and A. Garivier. On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models. \href{https://jmlr.org/papers/v17/kaufman16a.html}{JMLR 17(1), 1--42}, 2016.
+
+[11] S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon. Time-uniform Chernoff bounds via nonnegative supermartingales. 2018. \href{https://arxiv.org/abs/1808.03204}{arXiv:1808.03204}.
+
+[12] M. Chen, C. Gao and Z. Ren. A General Decision Theory for Huber's $\epsilon$-Contamination Model. \href{https://arxiv.org/abs/1511.04144}{arXiv:1511.04144}.
+
+[13] A. Saha and A. Ramdas. Huber-robust likelihood ratio tests for composite nulls and alternatives. \href{https://arxiv.org/abs/2408.14015}{arXiv:2408.14015}.
+
+[14] I. Issa, A. B. Wagner and S. Kamath. An Operational Approach to Information Leakage. \href{https://arxiv.org/abs/1807.07878}{arXiv:1807.07878}.
+
+[15] P. Dewasurendra. The Universal Price of Best-Arm Identification. \href{https://doi.org/10.5281/zenodo.22061094}{doi:10.5281/zenodo.22061094}.
+
+\hd{Status and disclosure}
+This preprint extends [1] under a separate DOI. Hongju Liu is the author of record. OpenAI ChatGPT formulated and developed the new arguments, wrote the manuscript and code, and conducted internal checks. The work has not been independently refereed or formally verified. Priority is not asserted. Finite checks accompany the proofs. Original material is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} to the extent rights are held.
+\label{last}
+\end{document}
