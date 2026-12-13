@@ -1,0 +1,7 @@
+{
+  "state": "PUBLICATION_INTENT_FOR_RESERVED_RECORD",
+  "record_id": 25148176,
+  "doi": "10.5281/zenodo.25148176",
+  "expected_manifest_sha256": "92bdd3c4f40bb0124aabc4b8dd0debd6a41972d9fd7e8dcd7227b562f2dd7dd1",
+  "new_record_creation": false
+}
