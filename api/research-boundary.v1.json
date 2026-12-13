@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.research-boundary.v1",
-  "version": "1.6",
+  "version": "1.7",
   "updated_at": "2026-12-13",
   "status": "active_non_amending_relation_map",
   "canonical_authority": "three Bitcoin Originals only",
@@ -721,6 +721,24 @@
       ],
       "classification_reason": "This mathematical preprint studies geometric orders and linear sweeps on the Boolean cube.",
       "evidence_limit": "The lower bound holds for generic linear sweeps. Optimality and convergence are open. Internal checks do not establish peer review or priority."
+    },
+    {
+      "report": "TA-TR-2026-28",
+      "layer": "L4",
+      "relation": "adjacent_research",
+      "independent_corroboration": false,
+      "canonical": false,
+      "amends_canon": false,
+      "authoritative_interpretation": false,
+      "topic": "Cost of a common policy in safe sequential testing",
+      "index_entry": "/research/#safe-exploration-cost",
+      "method_types": [
+        "analytic_mathematical_proof",
+        "explicit_construction",
+        "finite_implementation_checks"
+      ],
+      "classification_reason": "This mathematical preprint studies statistical decisions under a joint safety and error constraint.",
+      "evidence_limit": "The results concern finite known models. The sharp asymptotic coefficient remains open. Internal checks do not establish peer review or priority."
     }
   ],
   "independent_external_scholarship": [],
@@ -781,8 +799,12 @@
     "catalog_refresh_20261213": {
       "scope": "Added TA-TR-2026-27 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
       "catalog": "/api/research-catalog.v1.json"
+    },
+    "catalog_refresh_20261213_ta28": {
+      "scope": "Added TA-TR-2026-28 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
+      "catalog": "/api/research-catalog.v1.json"
     }
   },
   "catalog": "/api/research-catalog.v1.json",
-  "distinct_research_works": 38
+  "distinct_research_works": 39
 }

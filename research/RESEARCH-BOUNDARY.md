@@ -7,7 +7,7 @@ permalink: /research/research-boundary/
 
 # Research Boundary
 
-**Catalog update, 13 December 2026: 38 published research works — 3 direct Accord studies and 35 adjacent studies. Revisions, translations and editorial supplements do not add research works. See the [complete catalog](/research/#published-paper-catalog) and [machine-readable catalog](/api/research-catalog.v1.json) for current titles, versions and DOIs. The dated evidence audit below retains its original scope.**
+**Catalog update, 13 December 2026: 39 published research works — 3 direct Accord studies and 36 adjacent studies. Revisions, translations and editorial supplements do not add research works. See the [complete catalog](/research/#published-paper-catalog) and [machine-readable catalog](/api/research-catalog.v1.json) for current titles, versions and DOIs. The dated evidence audit below retains its original scope.**
 
 **Status:** non-amending editorial and machine-routing policy, version 1.1, 22 September 2026. This is neither a research paper nor an independent review. [中文](/research/research-boundary/zh.html).
 
@@ -32,7 +32,7 @@ The existing six-role map is retained:
 
 ## Classify by research object and contribution
 
-**TA-TR-2026-01 through -03 remain First-party Accord Studies. The other 35 cataloged works belong to the Adjacent Research Program.** This classification is based on what each paper principally tries to establish, not simply its number or whether its conclusions favor the project.
+**TA-TR-2026-01 through -03 remain First-party Accord Studies. The other 36 cataloged works belong to the Adjacent Research Program.** This classification is based on what each paper principally tries to establish, not simply its number or whether its conclusions favor the project.
 
 **Papers 04–05 are case-grounded extensions**, not unrelated work: the fourth applies a general coexistence framework to the Star Ark Covenant; the fifth develops a bounded recovery framework motivated by the archive. Papers 06–16 address broader questions. A mixed paper may have both a general contribution and a case application; these are not competing claims to canonical membership.
 
@@ -101,6 +101,8 @@ This audit used main commit `bcdae1df7efe097bfe6fbe46250dddf13150d094` and the m
 The homepage's core explanation and layout remain unchanged. A small footer link exposes this boundary. Canonical closure is not a freeze on factual corrections, accessibility, broken-link repairs, or accurately dated status updates. Current AI news, speculative AGI dates, paper counts, and self-assigned quality grades should not become reasons to rewrite the fixed record or repeatedly redesign its front door.
 
 Paper 16 was added on 24 September 2026 as a distinct broader theoretical work; this addition does not extend the earlier dated audit to certify its conclusions.
+
+[Paper 28](/research/safe-exploration-cost/) compares common and pointwise policies in a finite model of safe sequential testing. The result does not certify any deployed system.
 
 [Paper 27](/research/rlc-constant-density/) is a separate mathematical follow-up to paper 22. It gives an explicit constant-density lower bound. The optimal constant remains open.
 
