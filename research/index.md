@@ -2,7 +2,7 @@
 reading_page: true
 reading_toc:
   - id: "published-paper-catalog"
-    title: "All 37 published papers"
+    title: "All 38 published papers"
   - id: "research-boundary"
     title: "Research boundary"
   - id: "research-positioning"
@@ -51,6 +51,8 @@ reading_toc:
     title: "Selecting and Tracking Conscious Subjects"
   - id: "unified-consciousness-theory-i"
     title: "Unified Consciousness Theory I"
+  - id: "rlc-constant-density"
+    title: "Constant-density lower bound"
   - id: "rlc-prefix-separable"
     title: "Exponential Run Complexity"
   - id: "open-inheritance"
@@ -99,19 +101,20 @@ permalink: /research/
 
 This page separates later scholarship from the fixed artifact. Research papers, technical reports, citations, and repository deposits are **non-amending scholarship**. They do not join, define, validate, or alter the three Bitcoin Originals.
 
-This index lists **37 distinct published first-party research papers**, catalog updated on **12 November 2026**: **3 First-party Accord Studies and 34 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
+This index lists **38 distinct published first-party research papers**, catalog updated on **13 December 2026**: **3 First-party Accord Studies and 35 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
 
-The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. This update does not reverify prior preservation receipts or certify external indexing.
+The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. All 13 files of TA-TR-2026-27 passed anonymous SHA-256 readback on 13 December 2026. This update does not reverify prior preservation receipts or certify external indexing.
 
 The complete catalog below gives the preferred paper edition and a direct PDF link for every work. Older editions remain available in the detailed entries and their original deposits. Publication does not establish peer review; OTS and Arweave completion must be checked in each edition's preservation receipt.
 
 ## Complete published-paper catalog
 {: #published-paper-catalog }
 
-**37 papers · catalog updated 12 November 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
+**38 papers · catalog updated 13 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
 
 | Published edition | Paper | Version | DOI / PDF |
 |---|---|---|---|
+| 2026-12-13 | [A constant-density lower bound for runs of prefix-separable cube orders](/research/#rlc-constant-density) | 1.0 | [10.5281/zenodo.25142319](https://doi.org/10.5281/zenodo.25142319) · [PDF](https://zenodo.org/api/records/25142319/files/rlc-constant-density-v1.0.pdf/content) |
 | 2026-10-13 | [Learning What to Preserve Without Silencing the Body: Adaptive Organization, Mutable Evaluation, and Reference-Calibrated Regulation](/research/#learning-what-to-preserve) | 1.1.0 | [10.5281/zenodo.23329883](https://doi.org/10.5281/zenodo.23329883) · [PDF](https://zenodo.org/api/records/23329883/files/Learning_What_to_Preserve_v1.1.0.pdf/content) |
 | 2026-10-13 | [What the Whole Adds Without Erasing Its Parts: Local Persistence, Overlap, and Relational Completion in Structural Accounts of Experience](/research/#what-the-whole-adds) | 1.1.0 | [10.5281/zenodo.23327394](https://doi.org/10.5281/zenodo.23327394) · [PDF](https://zenodo.org/api/records/23327394/files/What_the_Whole_Adds_v1.1.0.pdf/content) |
 | 2026-10-12 | [Before We Know What We Will Become: Historical Witness, Human Continuity, and Open Inheritance under Transformative AI](/research/#open-inheritance) | 3.1.0 | [10.5281/zenodo.23314212](https://doi.org/10.5281/zenodo.23314212) · [PDF](https://zenodo.org/api/records/23314212/files/Before_We_Know_What_We_Will_Become_v3.1.0.pdf/content) |
@@ -594,6 +597,20 @@ A foundational theory preprint that treats universal basal experience as an expl
 
 This paper does not claim empirical proof of universal experience or structural identity, a completed solution to the hard problem or subject-combination problem, R4 empirical validation, or certified global historical priority. DOI/OTS/Arweave preserve version identity and availability; they do not establish truth, peer review, originality, significance, or indexing.
 
+## Constant-density lower bound
+{: #rlc-constant-density }
+
+### A constant-density lower bound for runs of prefix-separable cube orders
+
+TA-TR-2026-27 · Version 1.0 · 13 December 2026 · Hongju Liu · English mathematical preprint
+
+For every positive dimension n, a single explicitly constructed prefix-separable order of the Boolean cube requires at least (147/4096) times 2^n monotone runs under every linear sweep with distinct scores. The proof restricts each sweep to eight rows and bounds coincidences of recursively assigned labels. This answers the constant-density question in Section 12 of TA-TR-2026-22 v1.1. The sharp constant remains open.
+
+This separate follow-up to [paper 22](/research/#rlc-prefix-separable) received substantial ChatGPT assistance. It has not undergone independent peer review and does not amend the Accord.
+
+- [DOI 10.5281/zenodo.25142319](https://doi.org/10.5281/zenodo.25142319) · [Read the paper](/research/rlc-constant-density/published/rlc-constant-density-v1.0.pdf) · [Overview and citation files](/research/rlc-constant-density/)
+- [Zenodo record](https://zenodo.org/records/25142319) · [Anonymous readback of all 13 files](/research/rlc-constant-density/publication-record.json)
+
 ## Exponential Run Complexity
 {: #rlc-prefix-separable }
 
@@ -601,9 +618,11 @@ This paper does not claim empirical proof of universal experience or structural 
 
 TA-TR-2026-22 · Version 1.0 · 2 October 2026. Human author of record and responsible depositor: Hongju Liu. English mathematical preprint; substantial ChatGPT (OpenAI) assistance is disclosed.
 
-**Linked revision, version 1.1 (3 October 2026):** [DOI 10.5281/zenodo.23118189](https://doi.org/10.5281/zenodo.23118189) · [Version overview and PDFs](/research/rlc-prefix-separable/versions/v1.1/). The all-weight liminf coefficient improves by `4 log 2` (about 2.77); scoped paired-family theorems and exact obstructions are added. The general `2^n/n^2` order is retained and the original constant-density target remains open. The version 1.0 record below is preserved.
+**Follow-up, 13 December 2026.** [TA-TR-2026-27 v1.0](/research/rlc-constant-density/) gives a constant-density lower bound for every generic sweep ([DOI 10.5281/zenodo.25142319](https://doi.org/10.5281/zenodo.25142319)). The open-question statements below describe the status at the time of this earlier edition.
 
-A complete analytic proof shows that prefix-separable Boolean-cube orders can require `Omega(2^n/n^2)` monotone runs under every generic additive sweep, with liminf constant `1/(8 log 3)`. Known signed-tree representations, alternating-run statistics and concentration tools are credited. The supplement records 5,161,156 finite rank-sequence checks, 7,898 prefix-separator checks and two barriers to directly substituting a prior separable-permutation mean theorem. The constant-density lower bound remains open.
+**Linked revision, version 1.1 (3 October 2026):** [DOI 10.5281/zenodo.23118189](https://doi.org/10.5281/zenodo.23118189) · [Version overview and PDFs](/research/rlc-prefix-separable/versions/v1.1/). The all-weight liminf coefficient improves by `4 log 2` (about 2.77); scoped paired-family theorems and exact obstructions are added. The general `2^n/n^2` order is retained and the original constant-density target was left open in v1.1. The version 1.0 record below is preserved.
+
+A complete analytic proof shows that prefix-separable Boolean-cube orders can require `Omega(2^n/n^2)` monotone runs under every generic additive sweep, with liminf constant `1/(8 log 3)`. Known signed-tree representations, alternating-run statistics and concentration tools are credited. The supplement records 5,161,156 finite rank-sequence checks, 7,898 prefix-separator checks and two barriers to directly substituting a prior separable-permutation mean theorem. Version 1.0 left the constant-density lower bound open.
 
 **Status:** Published open-access preprint; not peer reviewed; non-amending. All 13 deposited files passed anonymous exact-byte SHA-256 public readback and DOI resolution passed.
 
@@ -846,7 +865,7 @@ This category is reserved for work produced outside project control by independe
 ## Citation boundary
 {: #citation-boundary }
 
-Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 37 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
+Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 38 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
 
 For **TA-TR-2026-01 v1.1 only**, the preferred paper DOI is [10.5281/zenodo.21699878](https://doi.org/10.5281/zenodo.21699878). The earlier DOI `10.5281/zenodo.21675727` identifies a project-level metadata record, not the preferred citation for Paper 01 or the indexed series.
 

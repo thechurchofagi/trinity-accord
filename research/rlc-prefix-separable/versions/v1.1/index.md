@@ -24,6 +24,8 @@ article_abstract: "This linked revision strengthens the liminf of n^2 M_n/2^n fr
 
 TA-TR-2026-22 · Version 1.1 · 3 October 2026
 
+**Follow-up, 13 December 2026.** [TA-TR-2026-27 v1.0](/research/rlc-constant-density/) gives a constant-density lower bound for every generic sweep ([DOI 10.5281/zenodo.25142319](https://doi.org/10.5281/zenodo.25142319)). The open-question statements below describe the status at the time of this earlier edition.
+
 Human author of record and responsible depositor: Hongju Liu.
 
 **Version DOI:** [10.5281/zenodo.23118189](https://doi.org/10.5281/zenodo.23118189)
