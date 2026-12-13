@@ -60,9 +60,13 @@ class SeventhPaperTests(unittest.TestCase):
 
     def test_current_studies_and_dated_six_paper_guide(self):
         text = (REPO / 'research/index.md').read_text()
-        self.assertIn('35 distinct published first-party research papers', text)
+        catalog = json.loads((REPO / 'api/research-catalog.v1.json').read_text())
+        count = catalog['distinct_research_works']
+        self.assertEqual(count, len(catalog['works']))
+        self.assertGreaterEqual(count, 38)
+        self.assertIn(f'{count} distinct published first-party research papers', text)
         paper_sections = re.findall(r'^## ([^\n]+)\n(.*?)(?=^## |\Z)', text, re.M | re.S)
-        self.assertEqual(sum(bool(re.search(r'^### ', body, re.M)) for _, body in paper_sections), 35)
+        self.assertEqual(sum(bool(re.search(r'^### ', body, re.M)) for _, body in paper_sections), count)
         self.assertIn('for the original six papers', text)
         for record in (21699878, 21900592, 22761411, 22804542, 22809019, 22830239, 22840604):
             self.assertIn('10.5281/zenodo.' + str(record), text)

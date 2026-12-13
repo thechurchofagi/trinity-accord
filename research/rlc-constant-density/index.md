@@ -45,7 +45,7 @@ This work answers a question left open in [TA-TR-2026-22 v1.1](/research/rlc-pre
 ## Files and citation
 
 - [TeX source](/research/rlc-constant-density/published/rlc-constant-density-v1.0.tex) · [All 13 files](https://zenodo.org/records/25142319#files) · [Checksums](/research/rlc-constant-density/published/SHA256SUMS.txt)
-- [Finite checks](/research/rlc-constant-density/published/audit.py) · [Recurrence checks](/research/rlc-constant-density/published/check_product.py) · [Instructions and license](/research/rlc-constant-density/published/README-LICENSE.txt)
+- [Finite checks](https://zenodo.org/api/records/25142319/files/audit.py/content) · [Recurrence checks](https://zenodo.org/api/records/25142319/files/check_product.py/content) · [Instructions and license](/research/rlc-constant-density/published/README-LICENSE.txt)
 - [BibTeX](/research/rlc-constant-density/published/citation.bib) · [RIS](/research/rlc-constant-density/published/citation.ris) · [CSL JSON](/research/rlc-constant-density/published/citation.csl.json)
 - [Public readback receipt](/research/rlc-constant-density/publication-record.json) · [Preservation status](https://github.com/thechurchofagi/trinity-accord/blob/main/research/paper-timestamps/2026-12-13-paper27-v10/status.json)
 
