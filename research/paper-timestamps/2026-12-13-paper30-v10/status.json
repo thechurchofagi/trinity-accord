@@ -1,23 +1,30 @@
 {
+  "arweave_tx_id": "gHKXvFSxPAFDOj21vAjhUC99rZOjAp6ynVcxJiJHrcg",
+  "arweave_url": "https://arweave.net/gHKXvFSxPAFDOj21vAjhUC99rZOjAp6ynVcxJiJHrcg",
   "batch": "2026-12-13-paper30-v10",
+  "bundle_sha256": "d2c125d6e209babe341ee40fe129f024871be4f6510aad6a20675e6143dacb40",
   "files": [
     {
-      "bitcoin_heights": [],
+      "bitcoin_heights": [
+        979987,
+        980011,
+        980013
+      ],
       "bytes": 175124,
       "doi": "10.5281/zenodo.25156333",
       "name": "price-of-drift-v1.0.pdf",
       "pending_calendar_attestations": 4,
       "proof": "research/paper-timestamps/2026-12-13-paper30-v10/proofs/TA-TR-2026-30/price-of-drift-v1.0.pdf.ots",
-      "proof_sha256": "ee4ea7cb6c8f09ce528486715800f789580679ed2ebbe5ffea4660d731064df2",
+      "proof_sha256": "7f14acabffac7c1d78b47b970cb4b202fb65548132c58ff3e49029cb8dbc8407",
       "report": "TA-TR-2026-30",
       "role": "Complete English mathematical preprint",
       "sha256": "2b0f73c6263953fa2cfe6d153de6751c888459de7a6fef20d701d7ea3bad736c",
-      "state": "PENDING_BITCOIN"
+      "state": "BITCOIN_VERIFIED_REMOTE_HEADERS"
     }
   ],
   "paper_count": 1,
   "pdf_count": 1,
   "schema": "trinityaccord.paper-ots-status.v1",
-  "state": "WAITING",
+  "state": "ARWEAVE_READBACK_PASS",
   "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
 }
