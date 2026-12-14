@@ -1,23 +1,30 @@
 {
+  "arweave_tx_id": "guA5dBHJcsbYFj4foDL5MiWMJU0HBxhYfGcFhzBeQHc",
+  "arweave_url": "https://arweave.net/guA5dBHJcsbYFj4foDL5MiWMJU0HBxhYfGcFhzBeQHc",
   "batch": "2026-12-13-paper29-v10",
+  "bundle_sha256": "e2a2d4885206c2fa612091f1728468d47374e6fe3e24c35719f88596ed04905d",
   "files": [
     {
-      "bitcoin_heights": [],
+      "bitcoin_heights": [
+        979954,
+        979973,
+        980011
+      ],
       "bytes": 147373,
       "doi": "10.5281/zenodo.25148176",
       "name": "safe-testing-frontier-v1.0.pdf",
       "pending_calendar_attestations": 4,
       "proof": "research/paper-timestamps/2026-12-13-paper29-v10/proofs/TA-TR-2026-29/safe-testing-frontier-v1.0.pdf.ots",
-      "proof_sha256": "85ee1cbc279c9f579823accfdbf081b58cb4623fae998794011805b74da9565f",
+      "proof_sha256": "dcf93922e3b4b8d1cc7713b626b5cceec8461ccce01da9bc861587c43923517f",
       "report": "TA-TR-2026-29",
       "role": "Complete English mathematical preprint",
       "sha256": "d609fba5f7bb97ff1665426e23631ac7298cd43322a85704ebb2486b7fc59dc4",
-      "state": "PENDING_BITCOIN"
+      "state": "BITCOIN_VERIFIED_REMOTE_HEADERS"
     }
   ],
   "paper_count": 1,
   "pdf_count": 1,
   "schema": "trinityaccord.paper-ots-status.v1",
-  "state": "WAITING",
+  "state": "ARWEAVE_READBACK_PASS",
   "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
 }
