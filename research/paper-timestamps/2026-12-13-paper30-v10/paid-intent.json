@@ -1,0 +1,8 @@
+{
+  "state": "PAID_ATTEMPT_INTENT",
+  "payload_sha256": "d2c125d6e209babe341ee40fe129f024871be4f6510aad6a20675e6143dacb40",
+  "run_id": "49218639005",
+  "run_attempt": "1",
+  "report": "TA-TR-2026-30",
+  "doi": "10.5281/zenodo.25156333"
+}
