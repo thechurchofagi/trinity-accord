@@ -1,5 +1,6 @@
 {
-  "state": "SUBMITTED_AWAITING_READBACK",
+  "state": "PUBLISHED_AND_PUBLIC_READBACK_PASS",
+  "record_id": 25219474,
   "doi": "10.5281/zenodo.25219474",
-  "record_id": 25219474
+  "phase": "completed"
 }
