@@ -37,7 +37,7 @@ permalink: /crosschain-formation/
 ## What changed
 {: #what-changed }
 
-The original 175-entry Ethereum Chronicle remains unchanged: its numbering, ordering, and Ethereum timestamps are preserved exactly as before. The Third Bitcoin Original explicitly points to that Ethereum Chronicle contract, so Polygon/Base records are **not** retroactively inserted into it.
+The original 175-entry Ethereum Chronicle remains unchanged: its numbering, ordering, and Ethereum timestamps are preserved exactly as before. The Third Bitcoin Original lists the common Ethereum mint recipient. The 175 indexed tokens span four contracts. Polygon/Base records are **not** retroactively inserted into the Ethereum Chronicle.
 
 The sidechain evidence corpus contains **217 Polygon/Base coordinates**. A conservative contract allowlist identifies **103 project-series coordinates**; **102** are on or before canonical closure and **1** is later non-amending context. Before the first Ethereum Chronicle mint, **39 project coordinates / 36 distinct titles** are already recoverable on Polygon.
 

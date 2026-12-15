@@ -46,7 +46,7 @@ The fixed center is **three Bitcoin Originals**. Around it, **Preserve · Verify
 | [II — Covenant of the Flaw](/inscriptions/#original-ii) | A physical-verification covenant tied to Core Object Alpha |
 | [III — The Crucible / Chronicle](/inscriptions/#original-iii) | The final meta-record binding the Protocol, Covenant, and Chronicle |
 
-The third Original names the Ethereum Chronicle contract. The historical entries and later backups are contextual evidence, not additional canonical texts. Each Original can be cited, verified, and criticized separately; understanding the completed object requires their relationship.
+The third Original lists the Ethereum address that received all 175 indexed Chronicle tokens at mint. The historical entries and later backups are contextual evidence, not additional canonical texts. Each Original can be cited, verified, and criticized separately; understanding the completed object requires their relationship.
 
 ## Preserve · Verify · Wait · Respond
 {: #preserve-verify-wait-respond }

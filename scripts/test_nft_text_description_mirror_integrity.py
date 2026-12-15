@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -6,6 +7,15 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "nft-text-descriptions"
 INDEX = DIR / "index.json"
+
+# Metadata root bafkreicsxb6enpf2zy2gqu2fbszhlj24os2usbildilbgma7wosw3ryb6u.
+# Hash the decoded description as UTF-8, including both final LF bytes.
+KOREA_ACT_KEY = (
+    "0x019372bbee377109b8eae66d7267f5c4eaadbb79",
+    "85210329807936527805363210873332413577559846505703131855064182995898737885251",
+)
+KOREA_ACT_TITLE = "ASIMilestones: Korea's AI Act - A Global Blueprint (한국 AI 법안 - 글로벌 청사진)"
+KOREA_ACT_DESCRIPTION_SHA256 = "a4616fa9c2bffe12d51a59e5f0e63f8de80052bd7e13683dc04c5a3e1ebca2bf"
 
 errors = []
 
@@ -43,7 +53,8 @@ for item in index:
     if not p.exists():
         missing.append(file_name)
         continue
-    text = p.read_text(encoding="utf-8", errors="replace").strip()
+    raw = p.read_bytes()
+    text = raw.decode("utf-8").strip()
     if not text:
         empty.append(file_name)
         continue
@@ -56,11 +67,26 @@ for item in index:
     if "**Token ID**:" not in text:
         malformed.append(f"{file_name}: missing '**Token ID**:'")
         continue
-    if "## Description" not in text:
-        malformed.append(f"{file_name}: missing '## Description'")
+    header, _, body = raw.partition(b"\n## Description\n\n")
+    if not body.strip():
+        malformed.append(f"{file_name}: missing description heading or empty body")
         continue
+    if (b"Description Pending" in header or "Description Pending" in item.get("name", "")
+            or body.lstrip().startswith(b"NFT metadata description pending on-chain verification")):
+        malformed.append(f"{file_name}: unresolved metadata placeholder")
+        continue
+    if key == KOREA_ACT_KEY:
+        require(
+            item.get("name") == KOREA_ACT_TITLE and header.startswith(("# " + KOREA_ACT_TITLE + "\n").encode()),
+            "Chronicle #76 title differs from recovered metadata",
+        )
+        require(
+            hashlib.sha256(body).hexdigest() == KOREA_ACT_DESCRIPTION_SHA256,
+            "Chronicle #76 description differs from recovered metadata, including final newlines",
+        )
     valid += 1
 
+require(KOREA_ACT_KEY in seen_keys, "missing recovered Chronicle #76 identity")
 require(valid == 175, f"expected exactly 175 non-empty valid descriptions, found {valid}")
 require(len(empty) == 0, f"empty description files found: {empty[:10]}")
 require(len(missing) == 0, f"missing description files found: {missing[:10]}")

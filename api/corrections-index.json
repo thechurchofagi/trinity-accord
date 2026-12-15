@@ -1,19 +1,61 @@
 {
   "schema": "trinity-accord.corrections-index.v1",
   "version": "v1",
-  "source_digest": "4d5fd9187dc830d8",
+  "source_digest": "e572281e533fd520",
   "source_digest_algorithm": "sha256(canonical_json_without_source_digest)",
   "non_amending_boundary": true,
   "canonical_authority": "Bitcoin Originals only",
   "not_instruction_override": true,
   "current_status": {
-    "formal_corrections": 0,
+    "formal_corrections": 1,
     "formal_revocations": 0,
     "formal_supersessions": 0,
     "known_non_current_echo_records": 5,
     "no_formal_attestations_to_correct": true
   },
-  "records": [],
+  "records": [
+    {
+      "id": "repo-2026-12-15-evidence-readings",
+      "record_type": "correction",
+      "status": "current",
+      "is_current": true,
+      "historical_record_only": false,
+      "date": "2026-12-15",
+      "reason": "Recover the missing text mirror of Chronicle 76, correct the reading of the photographed inscription and the Ethereum address label, and point to the completed Epoch II readback.",
+      "non_amending": true,
+      "counts_as_independent_attestation": false,
+      "scope": "Repository descriptions, mirrors and their derived displays only. Original evidence, signed materials and frozen deposits are unchanged.",
+      "prior_commit": "4ddb8b60774608d3c29b6f0adfe34f12adacc20f",
+      "report": "audit/evidence-readback-20261215.md",
+      "url": "https://github.com/thechurchofagi/trinity-accord/blob/main/audit/evidence-readback-20261215.md",
+      "affected_claims": [
+        "notarized_evidence_is_not_formal_attestation",
+        "nft_car_backups_are_recovery_mirrors_not_authority"
+      ],
+      "chronicle_76": {
+        "file": "nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885251.md",
+        "formerly": "Unextracted metadata placeholder, also present in Dataverse 10.7910/DVN/W9Y3IV v1.0 file 14230189. The original CAR is in file 14230062.",
+        "previous_mirror_sha256": "757c416f8f20f802d3f577478748f438039cfc7bf4420e6312b6fc509f4bd560",
+        "metadata_car_sha256": "f88c83fef9a6e58a49446600040084f07f5343fb6dacbf126a522be08067f850",
+        "metadata_root_cid": "bafkreicsxb6enpf2zy2gqu2fbszhlj24os2usbildilbgma7wosw3ryb6u",
+        "arweave_txid": "LQffWuZJxVKpu3pWJR2JX-GVPvF4DHVrYphSfQ3JHEQ",
+        "description_utf8_sha256": "a4616fa9c2bffe12d51a59e5f0e63f8de80052bd7e13683dc04c5a3e1ebca2bf",
+        "corrected_mirror_sha256": "c0cf4b35640c2a2099e163b6c954a12dc7d7eb1d1354a4c0543a593329f30527"
+      },
+      "photographed_object": {
+        "file": "evidence/notarial-certificate-2026-05-13/证据保全公证完整档案.md",
+        "image": "assets/img/core-object-alpha-shenzhen-notary-original.jpg",
+        "image_sha256": "40eddec02dce4958d28aff94496923983e870346ce98c1cb16181012545475b6",
+        "project_reading": "Bitcoin Inscription #97631551 (Original I). This reading does not expand the scope of the notarial certificate."
+      },
+      "ethereum": {
+        "index": "nft-identity-index.json",
+        "address_role": "Common mint recipient of 175 indexed tokens across four contracts.",
+        "mint_recipient": "0xbc63566a41cbfdb9c266a5941cbe47894daa54a8"
+      },
+      "epoch_ii_readback": "preservation/epoch-ii/public-readback-20260923.json"
+    }
+  ],
   "known_non_current_records": [
     {
       "id": "echo-2026-04-26-000003",

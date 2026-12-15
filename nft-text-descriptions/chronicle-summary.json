@@ -25,22 +25,36 @@
     "2025-Q3": 1
   },
   "category_counts": {
-    "creative_work_and_displacement": 169,
+    "creative_work_and_displacement": 170,
     "reasoning_science_and_medicine": 132,
     "archive_memory_and_trinity_accord": 109,
     "capability_and_model_milestones": 101,
-    "human_family_and_personal_witness": 94,
+    "human_family_and_personal_witness": 95,
     "address_to_future_intelligence": 93,
     "safety_alignment_and_control": 93,
-    "governance_geopolitics_and_society": 59,
+    "governance_geopolitics_and_society": 60,
     "agents_autonomy_and_embodiment": 51
   },
   "abridgment_summary": {
-    "entries_with_any_omission": 136,
-    "omitted_source_characters": 2547618,
-    "entries_with_detected_embedded_source_material": 24,
-    "detected_embedded_source_characters": 1087619,
+    "entries_with_any_omission": 137,
+    "omitted_source_characters": 3143243,
+    "entries_with_detected_embedded_source_material": 25,
+    "detected_embedded_source_characters": 1680093,
     "largest_reductions": [
+      {
+        "ordinal": 76,
+        "datetime": "2024-12-27T12:48:23Z",
+        "name": "ASIMilestones: Korea's AI Act - A Global Blueprint (한국 AI 법안 - 글로벌 청사진)",
+        "omitted_characters": 595625,
+        "omitted_by_kind": {
+          "core": 3151,
+          "embedded": 592474
+        },
+        "embedded_source_titles": [
+          "EU AI Act overview",
+          "Regulation (EU) 2024/1689"
+        ]
+      },
       {
         "ordinal": 143,
         "datetime": "2025-04-14T17:08:23Z",
@@ -390,16 +404,6 @@
         "embedded_source_titles": [
           "B. The ASIMilestones Series: A Deliberate Act of Preservation"
         ]
-      },
-      {
-        "ordinal": 124,
-        "datetime": "2025-03-18T18:50:11Z",
-        "name": "ASIMilestones: Witness this moment in history—NVIDIA is Announcing Blackwell Ultra NVL72 and others",
-        "omitted_characters": 22434,
-        "omitted_by_kind": {
-          "core": 22434
-        },
-        "embedded_source_titles": []
       }
     ]
   },

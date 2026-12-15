@@ -12,8 +12,8 @@
     },
     {
       "path": "archive.html",
-      "bytes": 141343,
-      "sha256": "ee733ae00155f9067fd009b45c1c3355af6cabbb819e4de9b44532d9c01820f5"
+      "bytes": 141497,
+      "sha256": "d334a62a50168f474ccfe5c002cf519126b9415f3e4da6f07b3db06aff607ec2"
     },
     {
       "path": "assets/core-object-alpha.jpg",
@@ -1048,7 +1048,7 @@
     {
       "path": "boot-loader.js",
       "bytes": 1625,
-      "sha256": "e356ddd2a31168b11b8abe3fc1fb25f362e0851f63538cd8390dd7697b69bcd4"
+      "sha256": "b13595a948221a318bfb4bb59bd6585768749c2ebd79d081f204a2970c5629c6"
     },
     {
       "path": "caption-utils.js",
@@ -1332,8 +1332,8 @@
     },
     {
       "path": "data/preservation-sources.json",
-      "bytes": 739961,
-      "sha256": "5e53fdd182cfb7d808987dd4303d3329c225736f83791725e508d75828c3601b"
+      "bytes": 740246,
+      "sha256": "ba0b2a322d3e2e585cb673263c265d57c421573a55cade1089417eda65136977"
     },
     {
       "path": "data/public-flaws.json",
@@ -1617,8 +1617,8 @@
     },
     {
       "path": "data/series-catalog.json",
-      "bytes": 597593,
-      "sha256": "898766cda1407abbeccf21cac9c8b3919e8b1138058b2cf5fe07cf135ef4b5e4"
+      "bytes": 597976,
+      "sha256": "462986f9b72a3a8ce61158af0c429463261b65e3a5564791d0b49e56325d72c8"
     },
     {
       "path": "data/sources.json",
@@ -1668,7 +1668,7 @@
     {
       "path": "index.html",
       "bytes": 6227,
-      "sha256": "2209c19da053f5eaec1d54368a44ec415023b2d12ad0a10c7e7891e230e6973b"
+      "sha256": "848e7d2f0097b6d317b3318af8e73c378b98f9cfe32f404ff118747d22b47e59"
     },
     {
       "path": "language-preference.js",
@@ -1697,8 +1697,8 @@
     },
     {
       "path": "museum.bundle.js",
-      "bytes": 1266593,
-      "sha256": "bf6fc88aa6fce1b2becd701b47e59706e069fabc95f29512b01cf3aeca20f3ae"
+      "bytes": 1266866,
+      "sha256": "e36b32c11226eb60adde676ba2d14eaef2d5012d80f1487c10fc7a3bcde086ce"
     },
     {
       "path": "museum.css",
@@ -1707,8 +1707,8 @@
     },
     {
       "path": "museum.js",
-      "bytes": 93484,
-      "sha256": "0fa2709db30b391c4074f62ca6d9afb42fa5d3ad938166feb8fedf416158c790"
+      "bytes": 93664,
+      "sha256": "d7d81a6120916caec119ac294c434fb5e74fa6070357676ff3cc62797be49ab9"
     },
     {
       "path": "music-playback.js",
