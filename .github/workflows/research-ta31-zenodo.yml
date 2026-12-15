@@ -1,0 +1,65 @@
+name: TA31 limits of evaluating superintelligence preprint - reserve or publish exact edition
+on:
+  push:
+    branches: [research/limits-of-evaluating-superintelligence-v1-20261215]
+    paths:
+      - research/limits-of-evaluating-superintelligence/AUDIT-RECEIPT.json
+      - research/limits-of-evaluating-superintelligence/PUBLISH-AUTHORIZATION.json
+      - research/limits-of-evaluating-superintelligence/publication.py
+      - .github/workflows/research-ta31-zenodo.yml
+permissions:
+  contents: write
+concurrency:
+  group: ta31-limits-of-evaluating-superintelligence-zenodo-v1
+  cancel-in-progress: false
+jobs:
+  publication:
+    if: >-
+      github.repository == 'thechurchofagi/trinity-accord' &&
+      (contains(github.event.head_commit.message, '[ta31-prepare]') ||
+       contains(github.event.head_commit.message, '[ta31-publish]') ||
+       contains(github.event.head_commit.message, '[ta31-readback]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Record toolchain provenance
+        run: |
+          python3 scripts/toolchain_provenance.py > "$RUNNER_TEMP/toolchain-provenance.json"
+          cat "$RUNNER_TEMP/toolchain-provenance.json"
+      - name: Verify author policy, source and finite checks
+        working-directory: research/limits-of-evaluating-superintelligence
+        run: |
+          set -euo pipefail
+          python3 publication.py preflight
+          python3 core.py | diff -u core.txt -
+          python3 transfer.py | diff -u transfer.txt -
+          python3 clues.py | diff -u clues.txt -
+          python3 binding.py | diff -u binding.txt -
+          python3 batch.py | diff -u batch.txt -
+      - name: Reserve one DOI after source review
+        if: contains(github.event.head_commit.message, '[ta31-prepare]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/limits-of-evaluating-superintelligence/publication.py prepare
+      - name: Verify DOI-bound manifest and first page
+        if: contains(github.event.head_commit.message, '[ta31-publish]')
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 research/limits-of-evaluating-superintelligence/publication.py verify
+      - name: Publish only the reviewed reservation
+        if: contains(github.event.head_commit.message, '[ta31-publish]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/limits-of-evaluating-superintelligence/publication.py publish
+      - name: Anonymous public metadata, file and DOI checks
+        if: contains(github.event.head_commit.message, '[ta31-publish]') || contains(github.event.head_commit.message, '[ta31-readback]')
+        run: python3 research/limits-of-evaluating-superintelligence/publication.py readback
+      - name: Preserve operation receipts on this branch
+        if: always()
+        run: python3 research/limits-of-evaluating-superintelligence/publication.py persist

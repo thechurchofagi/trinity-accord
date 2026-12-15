@@ -1,0 +1,6 @@
+Exact field marginal comparisons = 417
+t=4 margins=(2,4) K*gap^2=0.94117647 Chebyshev bound=0.31250000
+t=16 margins=(8,16) K*gap^2=0.24975610 Chebyshev bound=0.01953125
+t=64 margins=(32,64) K*gap^2=0.06249905 Chebyshev bound=0.00122070
+t=256 margins=(128,256) K*gap^2=0.01562500 Chebyshev bound=0.00007629
+Rare batch common mass = 245/248 error lower bound = 245/496

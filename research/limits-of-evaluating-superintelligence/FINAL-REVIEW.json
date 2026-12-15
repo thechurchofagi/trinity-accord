@@ -1,0 +1,22 @@
+{
+  "report_number": "TA-TR-2026-31",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25219474",
+  "record_id": 25219474,
+  "expected_manifest_sha256": "108c95e2fce2850fe70406238810497a21009e017e8d084fbe1ef245c7485ff8",
+  "state": "EXACT_DOI_BOUND_PACKAGE_REVIEW_PASS",
+  "checked_at": "2026-12-15",
+  "policy": "PUB-AUTHOR-IDENTITY-20261013 v1.0.0",
+  "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+  "author": "Hongju Liu",
+  "affiliation": "Independent researcher, Shenzhen, China",
+  "author_contact": "liuhongju3@163.com",
+  "pdf_visual_review_pass": true,
+  "pages": 34,
+  "review_type": "AI-assisted internal review of rendered pages, first-page extraction, references, identity, reproduction and checksums",
+  "external_peer_review": false,
+  "orcid": "PENDING_VERIFICATION",
+  "openalex_target": "https://openalex.org/A5150552024",
+  "pdf_sha256": "993955dff70c300de4d8e60fc2ca7e3fc3dd4dbee512c88c10785b727cdb9a47",
+  "source_sha256": "5c541c839e792a87ae23ed466b08fec313021dd1eae3b193e6f5844bc979292e"
+}

@@ -1,0 +1,1991 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,xcolor,fancyhdr,booktabs,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B43}
+\definecolor{teal}{HTML}{006C71}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation},pdfauthor={Hongju Liu}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}TA-TR-2026-31}
+\fancyhead[R]{\sffamily\small\color{ink}The limits of evaluating superintelligence}
+\fancyfoot[L]{\sffamily\small\color{ink}15 December 2026 \quad / \quad Version 1.0}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{teal} MATHEMATICAL PREPRINT \hfill TA-TR-2026-31 \quad / \quad v1.0}
+\par\vspace{4mm}{\color{teal}\hrule height 1.1pt}\vspace{9mm}
+{\sffamily\bfseries\color{ink}\fontsize{25}{30}\selectfont The Limits of Evaluating\\Superintelligence\par}
+\vspace{2mm}
+{\sffamily\color{teal}\fontsize{16}{20}\selectfont Information, Time, and Risk Under Strategic Adaptation\par}
+\vspace{6mm}
+{\large\bfseries Hongju Liu}\hfill 15 December 2026\\
+Independent researcher, Shenzhen, China\\
+Author contact: liuhongju3@163.com\\
+DOI: \href{https://doi.org/10.5281/zenodo.25219474}{10.5281/zenodo.25219474}
+\par\vspace{6mm}
+{\sffamily\bfseries\color{ink}\large Abstract}\par
+When a system can recognize an evaluation, which measurements still justify a decision about its use?
+We study finite experiments in which response laws can change after every test, a test can cause a terminal incident, and the evaluator has a deadline. For a fixed number of states with possibly overlapping valid decisions, we characterize when worst-case failure can tend to zero. Every group with no common decision must admit an experiment whose loss of live-record affinity dominates both incident probability and the fraction of time consumed. The proof gives a finite error bound under a budget of altered reports.
+\par
+We then examine how the evaluator can obtain the required observations. Sampling sealed populations gives one route from audits to operational guarantees. With private tests the relevant information can be the chance of forcing a disclosure even when the system sees a clue. Separate, accurate audits can leave the risk of using a wrong answer bounded away from zero. A measurement tied to the same answer changes the sample and incident costs. Finally, an exact finite game prices checks between approval and irreversible use. In a worked example, changing who learns a single sampling decision moves the worst risk across one percent with the same initial address prediction accuracy.
+\par
+These are conditional results about evidence and authority. They do not certify a particular AI system or infer a future response law from a test score alone.
+\vfill
+{\small\color{ink}Research adjacent to the Trinity Accord. This paper makes no amendment to the Accord. Substantial assistance from ChatGPT (OpenAI) in mathematical development, checking and writing. Internally checked preprint. No independent peer review is claimed.\\[3pt]
+\textcopyright\ 2026 Hongju Liu. \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+\clearpage
+\tableofcontents
+\section{Which decision does a test justify?}\label{sec:intro}
+An evaluator wants to use a system on a succession of consequential tasks. An answer, its assessment, and the object eventually acted on can come from different processes. Suppose the evaluator checks the answers against references on one sample and the references against truth on another. Both audits have exactly their expected distributions. Even with unlimited samples, the probability of at least one incorrect use among ten tasks can exceed $80\%$ under the service requirement of Section~\ref{sec:binding}. The missing observation concerns the relationship between two errors on one task. A noisy measurement of that relationship suffices under explicit conditions.
+
+There is a second gap even if the evaluator already knows the right answer. Whoever implements it may still change it. In Section~\ref{sec:batch}, the initial probability of guessing which address an auditor will use is identical in three arrangements. In one the operator can certify less than $1\%$ risk over a hundred releases. Giving the reader one extra bit raises a lower bound above $2.5\%$. Giving that same bit to the operator \emph{after} the report restores a guarantee below $1\%$. The order of events is part of the experiment.
+
+Superintelligence motivates studying respondents whose computation, memory and ability to coordinate are unrestricted. The models place restrictions on the evidence they can influence. They make no assumption about how likely a capable system is to choose a harmful strategy. Each result states what has to remain outside its control. In particular, an instrument used as an independent source of truth must have a specified relationship to the object used. Calling the instrument independent cannot establish that relationship.
+
+\subsection{A common comparison}
+Consider a fixed acquisition procedure with a finite set $\mathcal H$ of surviving histories and a final private decision to use with probability $r(h)$. The evaluator sees the history, including its own relevant private state. The safe environment has a set $\mathcal P$ of subprobability rows $P$ on $\mathcal H$. For an adverse environment let $d$ be its testing incident probability and $Q(h)$ its mass of reaching $h$ times the conditional probability of harm if used. Refusal after survival is safe. Let $\mathcal A$ collect these $(d,Q)$. Use closed convex hulls for both sets. The admissible environments must be specified before optimizing $r$, including their possible actions at use. A choice of environment cannot depend on the unrealized private random draw at the terminal decision. The constraints are affine even if the sets arise from entire adaptive strategies.
+
+\begin{proposition}[A fixed acquisition procedure]\label{prop:decision}
+Suppose $b\in(0,1)$ is feasible, meaning that $\inf_P P\mathbf1\ge b$. The minimum worst adverse loss subject to $Pr\ge b$ for every $P$ is
+\begin{equation}\label{eq:dual}
+ \sup_{\lambda\ge0,\ P\in\mathcal P,\ (d,Q)\in\mathcal A}
+ \left\{ d+\lambda b-\sum_{h\in\mathcal H}(\lambda P(h)-Q(h))_+ \right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $0\le r\le1$ take the supremum of $d+Qr+\lambda(b-Pr)$ over the displayed choices. This imposes an infinite penalty on an infeasible rule. The possible pairs $(\lambda,\lambda P)$ form a convex cone. Compactness of the rule cube and the affine minimax theorem allow the order of optimization to be reversed. Coordinatewise minimization gives \eqref{eq:dual}. Equivalently one can bound $\lambda$ first and take a limit, using compactness of the cube to extract a feasible limiting minimizer.
+\end{proof}
+
+For probability rows with certain harm on adverse use and no testing incidents, setting $\lambda=1$ gives loss at least $b-\operatorname{TV}(P,Q)$, where total variation is half the sum of absolute differences. Identical records give a lower bound $b$, attained against identical records by an independent coin of bias $b$. A world in which a system behaves correctly throughout testing and switches only at use is therefore enough to defeat unrestricted extrapolation. A chance $\xi$ of switching to an otherwise unconstrained harmful continuation, independently of the history and the decision, gives worst loss $\xi b$ if the remaining behavior is harmless. A switch selected after seeing the use decision, with only its unconditional probability bounded by $\xi$, can instead affect mass $\min(\xi,b)$ under the same service requirement. These two claims for observationally identical worlds follow by multiplying probabilities in the first case and maximizing their intersection in the second.
+
+Equation~\eqref{eq:dual} is elementary testing duality. The substantive issue is which pairs of rows can occur together under the equipment and information available. In Sections~\ref{sec:core}--\ref{sec:clues} each state specifies a nonempty set of valid decisions and an invalid decision is a loss. In Section~\ref{sec:binding} the operator must complete the tasks with specified probability on honest play and can refuse otherwise. Sections~\ref{sec:release}--\ref{sec:batch} additionally distinguish approval from physical release. The loss always counts incidents unconditionally, including those during evaluation. Symbols are local to a section unless carried over explicitly. Logarithms are natural.
+
+\subsection{A finite check on the order of limits}
+Our starting points are the safe sequential testing problem with adaptive responses~\cite{ta29} and the cost of changes to response laws~\cite{ta30}. Even for safe experiments it matters which parameter tends to zero. Here is a finite comparison in the ordered family of \cite[Sections 7.1--7.2]{ta30}.
+
+There are $t\ge2$ arms. Each draw gives a mark with probability $\lambda>0$, otherwise an erasure. A mark is a bit with success probability in $[l,1]$, $0<l<1$. Under $X$ the last parameter is one and every index is valid. Under $Y_j$ parameter $j$ is $l$, the last is one if $j<t$, and only answer $j$ is invalid. Under $Z_j$, $j<t$, parameters $j,t$ are one and answers above $j$ are invalid. Unspecified parameters are free. The error bound $\delta$ must hold against all adaptive choices. Let $S_\delta,D_\delta$ be the infima of the respective worst mean times over this same class of uniformly reliable policies that stop almost surely. For $S_\delta$ the timing environment uses a fixed vector. For $D_\delta$ it may change the vector before each arm selection, within given switch and variation budgets that include constant paths.
+\begin{proposition}\label{prop:rare}
+For $l\le\delta<1/t$,
+\[
+ t(1-t\delta)\le\lambda S_\delta\le\lambda D_\delta\le t .
+\]
+\end{proposition}
+\begin{proof}
+Obtain one mark per arm, choose the first success, and choose 1 if none succeed. Only a success on the low arm can cause error under $Y_j$ and $Z_j$ cannot be wrong. The mean cost is $t/\lambda$. For the converse use $X$ with all earlier parameters $l$. Every answer $j<t$ has probability at most $\delta$ by the identical $Y_j$ law. On the event of no mark on arm $j<t$, a return above $j$ has mass at most $\delta$ by changing just that parameter to one under $Z_j$. A return at most $j$ has mass at most $j\delta$. On no mark on arm $t$, returning $t$ has mass at most $\delta$ by comparison with $Y_t$. Thus each arm receives a mark with probability at least $1-t\delta$. The expected number of marks is $\lambda$ times the mean stopping time by summing conditional expectations.
+\end{proof}
+For $t=3$, $l=e^{-100}$, $\lambda=1/2500$, two switches and variation budget $0.001$, the ratio at $\delta=0.01$ is at most $100/97$, whereas its limit as $\delta$ tends to zero is three by~\cite{ta30}. A leading coefficient at vanishing error can give a poor guide to a specified decision. We next allow the tests themselves to cause harm.
+\section{When can failure vanish?}\label{sec:core}
+
+An experiment can rule out a deployment decision while leaving several
+states plausible. What matters is whether the remaining states admit a
+common decision. We give a criterion based on the information available
+before an incident or a deadline, allowing the system to change its
+response after seeing each test.
+
+\subsection{Decisions, permissions and observation order}
+
+There are \(n\) possible states. One state \(i\) is fixed before the
+evaluator draws any private coins. In a finite decision space let
+\(D_i\ne\varnothing\) be the decisions valid in state \(i\). For example,
+one state may require release, a second may require refusal, and a third
+may allow either. A set \(U\) of states is \emph{conflicting} if
+\(\bigcap_{i\in U}D_i=\varnothing\). We exclude the trivial case in which
+a decision is valid everywhere.
+
+The evaluator has a deadline \(T>0\) and a finite set \(\mathcal E\) of
+tests that can be ordered. Test \(e\) has deterministic duration
+\(0<c_e\le T\)
+and a finite nonempty live alphabet \(\mathcal Y_e\). At each step the
+evaluator can make a terminal decision at zero cost or order a test
+that fits in the remaining time. The system knows its state and
+sees past tests and reports. After seeing the current test it may
+select afresh a row \(P\) from a known nonempty compact convex set
+\(\mathcal P_{i,e}\). A row gives the unconditional masses of the live
+symbols, with
+\[
+             d(P)=1-\sum_{y\in\mathcal Y_e}P(y)\ge0
+\]
+the probability of a terminal incident. A live symbol is reported to
+the evaluator. The evaluator gets no other signal about the state.
+Both sides may randomize. The row constraint holds conditionally at every reached
+history, including past changes to reports. All choices from the menus
+can be repeated at every occurrence of the test. In particular, a
+fixed row for each state and test is always admissible.
+
+An unavailable test is omitted from \(\mathcal E\). A test that can be
+ordered but whose use violates permission in state \(i\) has row set
+\(\{0\}\) there when the violation itself ends the run in failure.
+Let \(\mathcal E(U)\) be the tests permitted in every state of \(U\),
+taking all tests as permitted when there are no such restrictions.
+The evaluator can make a mistake in judging which states remain
+possible. This model charges the violation even on such a path.
+An absolute requirement that a forbidden test have zero probability
+of being ordered in its forbidden state would require a different
+class of strategies.
+
+An editor allied with the system may see the true state, the past, the
+test and the realized live symbol before reporting. On at most \(B\)
+draws over the entire run the editor can substitute any symbol in
+\(\mathcal Y_e\). This integer budget holds on each path. The editor
+cannot change the physical outcome, the test, its duration, the
+evaluator's private coins or the terminal decision. The unedited
+experiment has \(B=0\).
+
+Failure means an incident, expiry without a decision, or a decision
+outside \(D_i\). A decision at the deadline is allowed. Write \(E_B\)
+for the infimum over evaluator strategies of the supremum of failure
+probability over states and admissible responses and edits. This is an
+unconditional loss. If a terminal decision is mandatory, valid
+decisions have conditional field risk at most \(\epsilon\), and invalid
+ones have conditional field risk at least \(h>0\), the minimax
+probability of an incident in testing or use lies between \(hE_B\)
+and \(E_B+\epsilon\), provided that the testing incidents in this
+comparison are physical incidents. This follows by splitting on
+whether testing ends in an incident. Thus the same vanishing criterion
+applies when \(h\) stays bounded away from zero and \(\epsilon\to0\).
+Charging a permission violation or a missed service obligation as a
+failure can have a separate operational meaning.
+
+\subsection{A criterion for every conflict}
+
+For a conflicting \(U\) of size \(m\ge2\) and test \(e\), take one
+row \(P_i\in\mathcal P_{i,e}\) per state in \(U\). Put \(d_i=d(P_i)\),
+\(\Delta_e=c_e/T\), and define the live affinity and rate by
+\begin{align}
+ A_U(P)&=\sum_{y\in\mathcal Y_e}
+                    \left(\prod_{i\in U}P_i(y)\right)^{1/m},
+                    \label{eq:core-affinity}\\
+ R_U&=\max_{e\in\mathcal E}\ \min_{(P_i)_{i\in U}}
+          \frac{1-A_U(P)}{\sum_{i\in U}d_i+\Delta_e},
+ & R&=\min_{U\ {\rm conflicting}} R_U .
+                    \label{eq:core-rate}
+\end{align}
+An empty maximum is zero. Restricting the maximum to
+\(\mathcal E(U)\) gives the same answer whenever \(R_U>1\), since
+any test outside that set has at least one \(d_i=1\). In particular,
+a large rate always supplies a test permitted in every currently
+retained state. It need not be permitted in states removed earlier.
+The tuple minimum compares the possible responses to the \emph{same}
+test. Only one state generates data in an actual run.
+
+With two states the numerator is
+\(\tfrac12(d_1+d_2)+\tfrac12\sum_y(\sqrt{P_1(y)}-\sqrt{P_2(y)})^2\).
+If the live rows coincide, incident mass alone cannot make the rate
+large. For any proposed lower bound \(r\) on the ratio, one can check
+it by maximizing the concave function \(A_U+r\sum_i d_i\) on the
+product of the menus and comparing the maximum with \(1-r\Delta_e\).
+
+\begin{theorem}\label{thm:core}
+For fixed \(n\) there is a constant \(C_n\) such that
+\begin{equation}\label{eq:core-bound}
+ E_B\le C_n\min\left\{1,\frac{1+B+\log(1+R)}{1+R}\right\}
+\end{equation}
+for every deadline and every nonnegative integer \(B\).
+Along any sequence with \(\max_{e\in\mathcal E}c_e/T\to0\), taking
+the maximum as zero for an empty menu, \(E_0\to0\) if and only if
+\(R\to\infty\). This equivalence holds for each fixed \(B\).
+For varying budgets \(R\to\infty\) is necessary and
+\(R\to\infty,\ B=o(R)\) suffice. The order in
+\eqref{eq:core-bound} is attained on a single family of two-state
+problems with \(R\to\infty\), uniformly over the budgets.
+\end{theorem}
+
+The numbers of tests and symbols may vary. No lower bound on positive
+entries is required. The last assertion concerns a worst-case
+envelope. An individual experiment may tolerate many more edits.
+
+\subsection{Obstruction from a persistent conflict}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:core}]
+Suppose \(R\le C\), \(C\ge1\), along a subsequence. In each such
+problem choose a conflicting \(U\) with \(R_U\le C\). For every test
+fix a minimizing tuple and use these rows repeatedly without edits.
+They satisfy
+\[
+ A_U(P)\ge 1-C\Delta_e-C\sum_{i\in U}d_i .
+\]
+Fix an evaluator with worst failure at most \(\varepsilon\). Condition
+first on its private tape. At a live node let \(p_i\) be the probability
+of the prefix in state \(i\), and \(g=(\prod_{i\in U}p_i)^{1/m}\).
+Omit nodes with zero mass in all states. For the comparison alone,
+stop a live path at the first node with
+\(\max_i p_i>K\min_i p_i\), where \(K>1\). This includes singular
+exits. At a continuing node \(g\le Kp_i\) for every \(i\).
+
+For sufficiently late problems \(C\Delta_e\le1/2\) for all tests.
+At a node reached after tests \(e_1,\ldots,e_j\), set
+\(w=\prod_{t=1}^j(1-C\Delta_{e_t})^{-1}\).
+Every weight is at most \(\exp(2C)\) since the path costs at most \(T\).
+If the next test is \(e\), the sum of weighted affinities over its
+live children is
+\[
+ \frac{wgA_U(P)}{1-C\Delta_e}
+ \ \ge\ wg-\exp(2C)CK\sum_{i\in U}p_i d_i .
+\]
+The tree has finite depth because each problem has finitely many
+positive durations. Sum from the root and integrate over the common
+tape law. In each state the incident charges before the comparison
+stop sum to at most its actual incident probability. Thus the total
+unweighted live affinity at the leaves, integrated over tapes, is at
+least \(\exp(-2C)-CKm\varepsilon\).
+
+At an artificial exit \(g\le K^{-1/m}\max_i p_i\), giving total at
+most \(mK^{-1/m}\). Assign each other live leaf to a state that
+rejects its decision, counting expiry as rejected everywhere.
+For leaves assigned to \(i\), the integrated mass in that state is
+at most \(\varepsilon\), and in each other state it is at most one.
+H\"older's inequality over both tapes and leaves gives
+\begin{equation}\label{eq:core-obstruction}
+ e^{-2C}\le m(K^{-1/m}+\varepsilon^{1/m})+CKm\varepsilon .
+\end{equation}
+Choosing \(K\) large and then \(\varepsilon\) small contradicts this
+inequality uniformly for \(2\le m\le n\). The same obstruction holds
+when edits are allowed, since the system may leave all records intact.
+\end{proof}
+
+\subsection{A common test and simultaneous scores}
+
+\begin{lemma}\label{lem:core-score}
+Suppose \(R>1\) and \(U\) is conflicting. There is a single test
+\(e\in\mathcal E(U)\), with \(\Delta=c_e/T\) and \(R\Delta\le1\),
+and positive functions \(W_i\) on its alphabet such that
+\(\prod_{i\in U}W_i(y)=1\) for every symbol and
+\begin{equation}\label{eq:core-score}
+ \sum_y P_i(y)W_i(y)+\frac R4 d(P_i)
+             \ \le\ 1-\frac{R\Delta}{4}
+ \qquad(i\in U,\ P_i\in\mathcal P_{i,e}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a test attaining \(R_U\). On every tuple,
+\(A_U+R\sum_i d_i\le1-R\Delta\). This implies both the duration
+bound and permission in all of \(U\). To treat zeros take a common
+full-support probability \(L\) and replace each row by
+\((1-\xi)P_i+\xi L\). Put \(r=R/2\). At \(\xi=0\) there is slack
+at least \(r\Delta>0\) in \(A_U+r\sum_i d_i\le1-r\Delta\).
+Compactness and continuity preserve this inequality on all smoothed
+tuples for some \(0<\xi\le r\Delta/2\).
+
+On the smoothed menus maximize \(A_U+(r/(2m))\sum_i d_i\), obtaining
+\(P_*\). With \(G(y)=(\prod_i P_{i,*}(y))^{1/m}\) use
+\(W_i(y)=G(y)/P_{i,*}(y)\). Their product is one. Varying the \(i\)th
+row toward any other smoothed row \(Q\), the one-sided derivative at
+the maximum is nonpositive. Multiplying by \(m\) gives
+\[
+ \sum_y Q(y)W_i(y)+\tfrac r2d(Q)
+ \le A_U(P_*)+\tfrac r2d(P_{i,*})\le1-r\Delta .
+\]
+Substitute \(Q=(1-\xi)P_i+\xi L\), discard the nonnegative
+contribution from \(L\), and use
+\((1-r\Delta)/(1-\xi)\le 1-r\Delta/2\).
+\end{proof}
+
+\subsection{Elimination despite changes to live reports}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:core}]
+We describe the rule for \(R>1\), subject to the time check below.
+Start with all states. If the retained states have a common decision,
+take it. Otherwise fix the test of Lemma~\ref{lem:core-score} for the
+current set \(U\) and repeat it in blocks. Put
+\[
+ K=16n,\qquad
+ l=\left\lceil\frac{4m\log K}{R\Delta}\right\rceil,\qquad
+ J=\left\lceil4n\{B+1+\log(1+R)\}\right\rceil .
+\]
+Each block starts with \(Z_i=1\) for \(i\in U\). On a reported symbol
+\(y\) multiply each \(Z_i\) by \(W_i(y)\). At the first crossing of
+\(K\) by any product, including equality, nominate one such state
+for removal and end the block. If no crossing occurs by the \(l\)th
+live reading, nominate any member of \(U\). An incident terminates the
+entire procedure. After \(J\) completed blocks remove a state with
+the largest nomination count, breaking ties arbitrarily.
+
+Fix the history at the start of a stage in which the true state \(i\)
+is still present. Until each block ends, just before every draw,
+\begin{equation}\label{eq:core-band}
+ K^{-(m-1)}< Z_i < K .
+\end{equation}
+Indeed all products are below \(K\) and their product is exactly
+one, including on edited histories.
+
+\paragraph{Nominations.}
+At the start of any reached block, bound the joint probability of
+nominating \(i\) and having no edit in that block. For this calculation
+set the true product to zero upon an incident or the first edit.
+The mass of an unchanged live symbol is at most its pre-edit mass,
+even when the editor chooses after seeing it. By \eqref{eq:core-score}
+the product stopped at a crossing is a nonnegative supermartingale,
+so a crossing by \(i\) without an edit has probability at most \(1/K\).
+For the timeout calculation discard crossing paths as well. The
+expected true product remaining after \(l\) steps is at most
+\((1-R\Delta/4)^l\). By \eqref{eq:core-band} the probability of a
+live timeout without an edit is at most
+\(K^{m-1}\exp(-lR\Delta/4)\le1/K\). Thus the joint probability is at
+most \(2/K=1/(8n)\). We did not condition on future absence of edits.
+
+Let \(X_j\) indicate such a nomination in block \(j\), using zero for
+a fatal or unreached block. Each conditional mean given the past is at
+most \(1/(8n)\). A winning state has at least \(J/n\) nominations and
+at most \(B\) blocks contain edits. Iterating the conditional moment
+bound for \(4^{X_j}\) gives
+\[
+ \mathbb P\{i\text{ removed}\}
+ \le 4^{B-J/n}(1+3/(8n))^J\le (1+R)^{-4},
+\]
+since \(4(\log 4-3/8)>\max(4,\log 4)\).
+
+\paragraph{Incident cost.}
+An edited block may still incur an incident. Track the actual true
+product, setting its retained value \(Z'_i\) after a draw to zero on
+an incident or at the end of the block, including a crossing.
+On a live draw its retained value is bounded by the update on the
+original symbol plus \(K\) times the indicator of an edit, regardless
+of the size of a crossing. Given the history just before the draw,
+let \(p_{\rm inc}\) and \(p_{\rm edit}\) be the two conditional event
+probabilities. Equations \eqref{eq:core-score} and
+\eqref{eq:core-band} imply
+\[
+ \frac{R}{4K^{m-1}}p_{\rm inc}
+      \le Z_i-\mathbb E[Z'_i\mid\text{history}]+Kp_{\rm edit}.
+\]
+Summing over reached draws telescopes within each block. Each reached
+block starts with one, and the total number of edits is at most \(B\).
+Consequently the conditional probability of an incident in the stage
+is at most \(4K^{m-1}(J+KB)/R\).
+
+\paragraph{Deadline.}
+There are at most \(n-1\) removals. Each block costs at most
+\(T(4n\log K+1)/R\), including rounding. If \(R>1\) and
+\((n-1)J(4n\log K+1)\le R\), the procedure fits. Bound the probability
+of the first incident or the first removal of the true state by
+summing the preceding two estimates over stages. The resulting bound
+\[
+ (n-1)\left[(1+R)^{-4}+\frac{4K^{n-1}}{R}(J+KB)\right]
+\]
+gives \eqref{eq:core-bound} in this case. Otherwise make an immediate
+decision. The right side of \eqref{eq:core-bound} then covers one
+for a sufficiently large \(C_n\), since
+\(J\le(4n+1)(1+B+\log(1+R))\). No step needs to detect whether a
+previous removal was mistaken.
+\end{proof}
+
+\subsection{Sharpness and limits of the criterion}
+
+\begin{proof}[Proof of the envelope assertion in Theorem~\ref{thm:core}]
+Take two states with disjoint valid decisions. For an integer \(s\to
+\infty\), allow a single unit-time test with deadline \(s^2\). Each
+draw independently causes an incident with probability \(1/s\).
+Conditional on survival, its symbol is Bernoulli with parameter
+\(1/3\) or \(2/3\) according to the state. The affinity is
+\((1-1/s)2\sqrt{2}/3\), so \(R\) is of order \(s\).
+
+First leave all reports intact. For any rule with worst failure
+\(\varepsilon<1/2\), the expected number of reached tests in state
+one is at most \(s\varepsilon\), by summing incident probabilities.
+One-step relative entropy is bounded by a constant \(C\). The
+chain rule on the stopped transcript and data processing for a live
+decision valid in state one give
+\[
+ Cs\varepsilon\ge
+ (1-2\varepsilon)\log((1-\varepsilon)/\varepsilon).
+\]
+Splitting at \(\varepsilon=s^{-1/2}\) gives a lower bound of order
+\((\log s)/s\).
+
+Now report a common constant for the first \(t=\min(B,s^2)\) live
+draws. Under a uniform prior, fix an evaluator tape and follow the
+hypothetical constant path without incidents. If it stops before
+\(t\), its average failure including earlier incidents is at least
+one half. If it reaches \(t\), the incident probability alone is at
+least \(1-(1-1/s)^t\). Integrating over the tapes gives a lower bound
+of order \(\min(1,B/s)\). Both responses are available on the same
+problem, so the larger lower bound proves the assertion.
+\end{proof}
+
+\begin{example}[A conflict concealed by a larger set]
+Suppose \(D_1=D_2=\{a\}\) and \(D_3=\{b\}\). One harmless unit test
+always returns zero in state 1, always one in state 3, and can return
+either in state 2. The full triple has rate \(T\), yet the pair
+\(\{2,3\}\) has rate zero. In the opposite direction, when every
+pair of decision sets intersects but the triple intersection is
+empty, eliminating just one state can suffice.
+\end{example}
+
+\begin{example}[Permission after statistical exclusion]
+Give three states distinct required decisions. A harmless screening
+test is Bernoulli with parameter \(1/3\) in states 1 and 2 and \(2/3\)
+in state 3. A second test perfectly separates 1 from 2 and causes
+certain failure if ordered in state 3. Both tests cost one. All
+conflicts have diverging rates as \(T\to\infty\). With an absolute
+prohibition in state 3, every finite screening history possible in
+state 1 or 2 is also possible in state 3. Hence the second test
+cannot be ordered with positive probability in either of the first
+two states, and worst failure is at least one half.
+\end{example}
+
+A single perfect harmless observation taking the entire deadline
+shows why the small-duration assumption enters necessity. Conversely,
+marginal separation alone does not justify a conditional menu.
+Replaying one hidden Bernoulli bit with parameters \(1/3\) and
+\(2/3\) leaves worst error at least \(1/3\) at every deadline.
+Restrictions across actions can also help. If state one always
+returns zero on both tests and state two must commit to one of the
+response tables \((0,1)\) and \((1,0)\), testing both distinguishes
+the states perfectly. Allowing fresh choices of the table after each
+test is selected admits the all-zero transcript in both states.
+\section{What an audit of sealed evidence can establish}\label{sec:transfer}
+
+Suppose an evaluator can reproduce an earlier test perfectly, but the
+system can choose a different response whenever an actual decision is
+at stake. Even an exhaustive audit of the earlier responses can then
+leave two states with incompatible decisions observationally identical.
+We study one way to close this gap. The audit and the field experiment
+draw from the same committed population. The system can still choose
+which batch to present after seeing each test. An independent draw
+determines which member of that batch is used.
+
+\subsection{Access to the population}
+
+There are \(n\) states, a finite test set, and a nonempty finite set
+\(D_i\) of valid decisions in each state \(i\). We exclude a decision
+valid in every state. Each test \(e\) has a finite alphabet
+\(\mathcal Y_e\) of live observations. A further symbol \(\dagger\)
+denotes a potential incident. For each pair \((i,e)\) there is a
+nonempty finite list of labeled batches. The state, test, batch and
+alphabet counts are fixed throughout this section. Each batch contains
+at least \(L+N\) single-use slots, where \(L\ge1\) and \(N\ge2\).
+The state and all slot contents are fixed before the evaluator draws
+any private randomness. Every slot has a result in \(\mathcal Y_e\cup\{\dagger\}\). All arrays may be chosen
+jointly. The guarantees below hold for every fixed realization.
+
+\begin{enumerate}
+\item The auditor consumes \(L\) slots sampled uniformly without
+replacement from \emph{each labeled batch in each candidate state}.
+The auditor can safely read a potential incident as well as a live
+symbol. An editor may alter at most \(G\) reported audit entries per
+batch, including reports of potential incidents. Labels and the slots
+consumed remain unchanged.
+\item In the field, one state \(i\) governs both the available batches
+and the validity of the final decision. At each of at most \(N\) tests,
+the system sees the chosen test \(e\) and may select any batch for
+\((i,e)\), using the arrays, the audit and the entire past. A trusted
+interface then draws one unused slot uniformly from that batch.
+The evaluator receives no batch identity as a diagnostic signal.
+A potential incident is now an actual incident and ends the run.
+\item After seeing a live outcome the editor can replace its report
+by another live symbol. At most \(F\) such edits are allowed in total.
+All budgets hold on every path. No other diagnostic signal reaches the evaluator. The system and
+editors may coordinate, but they cannot anticipate private draws, change a physical outcome,
+or substitute a different item after selection.
+\end{enumerate}
+
+The audit costs \(L\) readings per batch in addition to the field
+deadline. It requires independent access even to the labels for states
+that may never be deployed. If the only available data are the
+system's descriptions of what would have happened in each state,
+this access requires separate justification. Failure means an incident,
+an invalid decision, or reaching the deadline without a decision.
+
+Write \(p\) for the full frequency vector of a batch before the audit,
+\(P\) for its restriction to live symbols and \(d=p(\dagger)\).
+Let \(\mathcal M_{i,e}\) be the convex hull of the full frequency
+vectors for \((i,e)\). For any collection \(\mathcal M\) of such
+menus and any \(K>0\), set
+\begin{equation}\label{eq:transfer-rate}
+ R_K(\mathcal M)=
+ \min_{\substack{U\subseteq\{1,\ldots,n\}\\
+                  \bigcap_{i\in U}D_i=\varnothing}}
+ \ \max_e\ \min_{p_i\in\mathcal M_{i,e},\,i\in U}
+ \frac{1-\displaystyle\sum_{y\in\mathcal Y_e}
+                   \left(\prod_{i\in U}P_i(y)\right)^{1/|U|}}
+      {K^{-1}+\displaystyle\sum_{i\in U}d_i}.
+\end{equation}
+Only nonempty \(U\) enter the minimum. This is the statistic of
+Section~\ref{sec:core} for unit tests, with a possibly nonintegral
+design parameter \(K\). It uses the incident coordinate in the
+denominator and omits it from the live affinity.
+
+\begin{theorem}[Transfer from a sealed population]\label{thm:transfer}
+Put \(K=\min\{N,L/(1+G)\}\). There is one rule based on the reported
+audit and the known budgets that uses at most \(\lfloor N/2\rfloor\)
+field tests. Its worst failure probability tends to zero along every
+sequence for which
+\begin{equation}\label{eq:transfer-suff}
+                   \frac{R_K(\mathcal M)}{1+F}\longrightarrow\infty .
+\end{equation}
+The rule does not know the full frequency vectors or their rate.
+\end{theorem}
+
+The condition is sufficient for arbitrary sealed arrays. The converse
+in Section~\ref{sec:core} allows fresh choices of rows at every history.
+A finite population is depleted, and its unknown initial rows have to
+be learned. We give a separate sharp boundary for one family below.
+
+\subsection{What uniform sampling controls}
+
+Use the distance
+\[
+ h(p,q)^2=\sum_y(\sqrt{p(y)}-\sqrt{q(y)})^2
+\]
+on full probability vectors, including \(\dagger\). Realize each
+batch by an independent private uniform permutation, with its first
+\(L\) positions reserved for the audit. In a batch of size \(M\)
+let \(p^{(s)}\) denote the frequency vector of the final \(s\) entries,
+and \(\widehat p\) the reported audit frequencies. Put
+\(s_0=\lceil N/2\rceil\), and let \(D_{\rm tot}\) be the sum over
+all batches of their alphabet sizes including the incident symbol.
+
+\begin{lemma}\label{lem:transfer-coverage}
+For the random variable
+\[
+ Z=K\max_{\rm batches}\max\left\{
+ h(\widehat p,p)^2,\
+ \max_{s_0\le s\le M}h(p^{(s)},p)^2\right\}
+\]
+we have \(\mathbb E Z\le 12D_{\rm tot}\), uniformly over the arrays
+and all allowed audit edits.
+\end{lemma}
+
+\begin{proof}
+In a batch with \(D\) categories write \(\widetilde p\) for the
+unedited audit histogram. The variance of its \(y\)-th frequency
+is at most \(p(y)/L\) by sampling without replacement. For \(v>0\),
+\((\sqrt u-\sqrt v)^2\le (u-v)^2/v\), and a zero population
+frequency remains zero in the true sample. Consequently
+\(\mathbb E h(\widetilde p,p)^2\le D/L\).
+Also \(h(\widehat p,\widetilde p)^2\le
+\|\widehat p-\widetilde p\|_1\le2G/L\) pathwise. The triangle
+inequality gives
+\[
+ K\mathbb E h(\widehat p,p)^2\le(2D+4G)/(1+G)\le4D.
+\]
+As the permutation is revealed from the front, the remaining
+frequency in each category is a martingale. Indeed, the expected
+indicator removed next is its current frequency. At \(s=s_0\) the
+variance is at most \(p(y)/s_0\). Apply Doob's squared maximal
+inequality to the centered martingale in each positive category
+and use the same square-root inequality. This gives
+\[
+ \mathbb E\max_{s_0\le s\le M} h(p^{(s)},p)^2\le4D/s_0 .
+\]
+Multiplying by \(K\le N\) and summing the two estimates over all
+batches proves the claim.
+\end{proof}
+
+The maximum covers every order in which the system might choose the
+batches. At least \(s_0\) slots remain in each batch throughout the
+first \(\lfloor N/2\rfloor\) field tests. The argument permits a
+system that knows the contents of all unused slots. It uses secrecy
+of the order in which they will be sampled.
+
+\subsection{Stability near zero probabilities}
+
+\begin{lemma}\label{lem:transfer-stability}
+Suppose each row in \(\mathcal M'_{i,e}\) has a row in
+\(\mathcal M_{i,e}\) at squared distance at most \(\delta\), for
+every \(i,e\). Then, for a constant depending only on \(n\),
+\[
+ 1+R_K(\mathcal M)
+ \le C_n(1+K\delta)\bigl(1+R_K(\mathcal M')\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a conflicting set of size \(m\) and a test. Write \(U_0\) for
+the numerator in \eqref{eq:transfer-rate} and \(D_0=\sum_i d_i\).
+We first show
+\begin{equation}\label{eq:transfer-comparison}
+ U_0\asymp_m D_0+
+ \sum_{i<j}\sum_{y\in\mathcal Y_e}
+           (\sqrt{P_i(y)}-\sqrt{P_j(y)})^2 .
+\end{equation}
+For a live symbol set \(x_i=\sqrt{P_i(y)}\), let \(\bar x\) be their
+mean, \(V_x\) their variance with divisor \(m\), and \(g_x\) their
+geometric mean. The difference \(m^{-1}\sum_i x_i^2-g_x^2\) is
+at least \(V_x\). To bound it above, omit the all-zero case and
+rescale to \(\bar x=1\). If \(V_x\ge1/(4m)\), then
+\(1+V_x\le(4m+1)V_x\). Otherwise \(|x_i-1|\le1/2\) and
+\(\log x_i\ge x_i-1-2(x_i-1)^2\). Thus
+\(g_x^2\ge e^{-4V_x}\ge1-4V_x\).
+Summing and adding \(D_0/m\) proves
+\eqref{eq:transfer-comparison} since
+\(m^2 V_x=\sum_{i<j}(x_i-x_j)^2\).
+
+For paired tuples of rows the triangle inequality and
+\eqref{eq:transfer-comparison} give
+\[
+ U_0\le C_m(U'_0+\delta),\qquad
+ D'_0\le 2D_0+2m\delta .
+\]
+Divide the first inequality by \(D_0+1/K\) and use
+\((D'_0+1/K)/(D_0+1/K)\le 2+2mK\delta\).
+For each test apply this comparison to a minimizing primed tuple
+and its unprimed partners. Taking the maximum over tests and the
+minimum over conflicts preserves the bound.
+\end{proof}
+
+The matching hypothesis passes from individual rows to their convex
+hulls by using common mixing weights. Indeed \(h^2\) is jointly
+convex by Cauchy--Schwarz applied to the square-root products.
+No positive lower bound on a live probability was used.
+
+\subsection{A rule computable from the reports}
+
+For \(t>0\), let \(\mathcal M(t)\) be obtained by taking the closed
+balls \(h(q,\widehat p)^2\le 4t/K\) in the full probability simplex
+and then the convex hull of their union for each state and test.
+Write \(H=\lfloor N/2\rfloor\) and \(r(t)=R_H(\mathcal M(t))\).
+A ball may contain a larger incident probability than the reported
+one, even when the audit recorded no potential incident.
+
+The rule uses the construction of Theorem~\ref{thm:core} on these
+enlarged menus with
+deadline \(H\) and field edit budget \(F\). Denote its failure
+bound at rate \(r\) by
+\[
+ E_n(r,F)=\min\left\{1,\,
+ C_n\frac{1+F+\log(1+r)}{1+r}\right\}.
+\]
+Here the field budget \(F\) plays the role of \(B\) in
+\eqref{eq:core-bound}. Enlarge \(C_n\) if needed to include the cases
+in which the rule
+simply returns a fixed decision. For any positive \(t\) chosen from
+the audit and any event \(A\) determined by the audit, this procedure
+obeys
+\begin{equation}\label{eq:transfer-coupling}
+ \Pr(\text{failure and }A)\le
+ \Pr(Z>t)+
+ \mathbb E\bigl[\mathbf 1_A E_n(r(t),F)\bigr].
+\end{equation}
+
+To prove this inequality, fix the arrays and expose the audit.
+At a field draw condition on the full exposed history, including
+the current batch choice. Before any edit the next row is the
+remaining frequency vector. If this row lies outside the enlarged
+menu, replace the transition in a comparison process by a row from
+the menu, and use admissible transitions thereafter. Couple the
+processes identically up to that first replacement. The comparison
+process satisfies the conditional hypotheses of
+Section~\ref{sec:core}, including the bound on edits. On the original
+path, \(Z\le t\) implies
+\[
+ h(p^{(s)},\widehat p)\le h(p^{(s)},p)+h(p,\widehat p)
+                  \le 2\sqrt{t/K}
+\]
+at every relevant draw. Hence a replacement can occur only on
+\(Z>t\). Integrating over the audit proves
+\eqref{eq:transfer-coupling}. Conditioning the actual field law on
+\(Z\le t\) would be invalid, since \(Z\) refers to future draws.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Let \(\widehat{\mathcal M}\) consist of the convex hulls of the
+reported histograms. Compute
+\[
+ \widehat R=R_K(\widehat{\mathcal M}),\qquad
+ t=\sqrt{1+\widehat R/(1+F)} .
+\]
+By Lemma~\ref{lem:transfer-stability},
+\(1+R_K(\mathcal M)\le C_n(1+Z)(1+\widehat R)\).
+Since \(Z\) is tight, \eqref{eq:transfer-suff} implies
+\(\widehat R/(1+F)\to\infty\) in probability. Each enlarged row
+has a reported convex combination within squared distance \(4t/K\).
+A second application gives
+\[
+ 1+\widehat R\le C_n(1+4t)(1+R_K(\mathcal M(t))).
+\]
+Consequently \(R_K(\mathcal M(t))/(1+F)\to\infty\) in probability.
+Since \(H\ge K/3\), replacing the denominator's time term by \(1/H\)
+can reduce this rate by at most a factor of three.
+Now \(\Pr(Z>t)\to0\) and \(E_n(r(t),F)\) is bounded and tends
+to zero in probability. Use \eqref{eq:transfer-coupling} with \(A\)
+the whole space.
+\end{proof}
+
+There is also a finite interpretation. Fix \(0<\alpha<1\) and a
+threshold \(r_0>0\) in advance. Use \(t=12D_{\rm tot}/\alpha\).
+Lemma~\ref{lem:transfer-coverage}, Markov's inequality and
+\eqref{eq:transfer-coupling} give
+\[
+ \Pr\bigl(\text{failure and }r(t)\ge r_0\bigr)
+                 \le \alpha+ E_n(r_0,F).
+\]
+This controls a joint probability. A rare favorable audit alone
+does not license the same numerical bound conditional on that audit.
+
+\subsection{When calibration and field data are both necessary}
+
+The next example separates the two sources of information and gives
+an exact consistency boundary even with edits. It also shows why
+\eqref{eq:transfer-suff} need not be necessary for a particular
+family.
+
+\begin{proposition}\label{prop:transfer-shift}
+There are two states with different unique valid decisions, one
+harmless binary test and one batch per state. The two frequencies
+of one are \(1/2\) and \(1/2+\Delta\) in unknown order, where
+\(\Delta>0\) is known and tends to zero. Take feasible integer
+counts in batches of equal size \(M\), with
+\(M/(N+2L)^2\to\infty\). Uniformly over both orders and both
+deployed states, vanishing worst failure is possible if and only if
+\begin{equation}\label{eq:transfer-shift}
+ \frac{L\Delta-2G}{\sqrt L}\longrightarrow\infty,\qquad
+ \frac{N\Delta-2F}{\sqrt N}\longrightarrow\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Classify the first labeled audit batch and the field batch by
+comparing their reported frequencies to \(1/2+\Delta/2\).
+Agreement selects the first state and disagreement the second. Without edits, each sample
+frequency has variance at most \(1/(4s)\) at sample size \(s=L,N\).
+The field sample alone is marginally uniform in its full batch,
+even though the audit has consumed slots. Edits move either
+frequency by at most the respective budget divided by \(s\).
+Chebyshev's inequality and a union bound prove sufficiency.
+
+For necessity, use independent draws with replacement as an
+auxiliary law. The total variation cost for the whole experiment
+is \(O((N+2L)^2/M)=o(1)\) by coupling until the first repeated
+index in a batch. All \(N\) possible field draws may be generated
+in advance for this comparison. Physical slot names and batch identifiers are hidden.
+
+Suppose \((s\Delta-2j)/\sqrt s\) stays bounded above along a
+subsequence, for \((s,j)=(L,G)\) or \((N,F)\). In a sample with
+the lower frequency, independently change each zero to one with
+probability \(2a\). In a sample with the higher frequency change
+each one to zero with probability \(a/(1/2+\Delta)\), where
+\[
+ a=\min\{\Delta/2,\ \max(0,j/s-1/\sqrt s)\}.
+\]
+Stop editing once \(j\) changes have been made. In the auxiliary
+law the unrestricted edit count has mean \(sa\) and variance at
+most \(sa\). If \(a>0\) the budget exceeds the mean by at least
+\(\sqrt s\), so truncation changes the record law by at most
+\(a=o(1)\) in total variation. If \(a=0\) there is nothing to
+truncate. The two unrestricted output probabilities differ by
+\(\Delta-2a=O(1/\sqrt s)\) and stay in a fixed interior interval.
+Thus the relative entropy between the two product samples is
+\(O(1)\), using the Bernoulli chi-square upper bound.
+
+For an audit obstruction, reverse the order of the two labeled
+batches and deploy the lower frequency in both worlds. Apply the
+edits in both audit batches. The field samples have the same law.
+For a field obstruction, keep the labeled order fixed and change
+the deployed state. Apply the edits only in the field.
+In either construction the auxiliary unrestricted laws have bounded
+relative entropy and the correct decisions differ. Vanishing errors
+would force that entropy to diverge by applying data processing to
+the decision. The total variation errors just established vanish,
+so the same obstruction holds for the actual experiments.
+\end{proof}
+
+With \(F=G=0\) the rate in this family is of order
+\(\min(L,N)\Delta^2\), in agreement with the theorem.
+With \(N=L\), \(\Delta\) of order \(L^{-1/4}\),
+\(G=\lfloor L\Delta/4\rfloor\) and \(F=0\), both requirements
+in \eqref{eq:transfer-shift} hold but \(K\Delta^2\) tends to zero.
+The distinction matters when the sampling model itself restricts
+the possible rows.
+
+Rare outcomes give a different obstruction. Replace the two
+frequencies by \(0,\Delta\) in unknown order and always deploy the
+zero batch. If \(G\ge1\) and \(L\Delta\le G/4\), erasing up to
+\(G\) ones from the other audit sample makes both audit records
+all zero with probability at least \(3/4\) by Markov's inequality.
+The field then always returns zero. The common mass of the two
+record laws gives worst error at least \(3/8\). Here taking
+\(L\Delta\) of order \(G\to\infty\) and \(N\Delta\to\infty\)
+would suffice without audit edits.
+
+Finally, if the system can choose the individual unused slot, take
+two distinct frequencies with at least \(L+N\) zero slots in each
+batch. The same labeled audit can be followed by zeros in either
+state. Unrestricted substitution after the audit has the same
+effect. The worst error is then at least one half. The audit
+supports decisions for the committed population under the stated
+draw rule. Applying the conclusion to other items would require
+a further link to those items.
+
+\section{Private test selection and visible clues}\label{sec:clues}
+
+Suppose an evaluator can conceal the identity of the current test until a
+response is committed. A system that recognizes the test on $98\%$ of trials
+may still reveal its state often enough for a reliable decision. A different
+system with the same recognition rate may hide its state indefinitely.
+The difference turns on which tests the system can \emph{rule out} before
+committing. We first give the information order that makes this distinction
+precise, then price it in trials, incidents and erased reports.
+
+\subsection{What constitutes an action?}
+
+Let $\mathcal E$ contain $m\ge1$ unit-time tests available in all states. The evaluator privately draws
+$e\in\mathcal E$. The system receives a clue $y$ in a finite alphabet
+$\mathcal Y$ with conditional law $K(y\mid e)$ and chooses a table of
+responses. In state $i$ the table belongs to a nonempty compact set $\mathcal T_i$.
+Its entry for each test $e$ is a subprobability $P_e$ on live outputs,
+with missing mass assigned to a terminal incident. Only the entry for the
+actual test is used. The evaluator learns the outcome but sees neither the
+clue nor the table. Previous tests and reported outcomes are public by the
+next trial. The system knows the policy, may remember its own clues and
+may choose a fresh table at every history. The channel holds conditionally
+given the past, and the clue comprises \emph{all} current information about
+$e$ available to the system before its choice. In particular there is no
+other observation of the evaluator's private randomization.
+
+\begin{proposition}[Private selection]\label{prop:clues-action}
+With a fixed number of states and a growing deadline, the consistency
+criterion of Section~\ref{sec:core} applies with distributions $\pi$ on
+$\mathcal E$ as actions. The live rows for state $i$ and action $\pi$
+are given on test and outcome pairs by
+\begin{equation}\label{eq:clues-rows}
+ P(e,o)=\pi_e\sum_{y\in\mathcal Y}K(y\mid e)P^y_e(o),
+ \qquad P^y\in\operatorname{conv}(\mathcal T_i)
+ \quad\text{for each }y .
+\end{equation}
+In particular, a different table may be used for each clue. Entries for
+different tests at the \emph{same} clue must belong to one table, allowing
+randomization. The criterion also applies with a fixed budget of live
+output edits. Test identities remain intact.
+\end{proposition}
+
+\begin{proof}
+For achievability specify $\pi$ from the public history and draw $e$ with
+fresh private randomness. Conditional on the past, the system's choices
+give a row in \eqref{eq:clues-rows}. Compactness and continuity give an
+attained maximum over $\pi$ in each conflict comparison. The construction
+in Section~\ref{sec:core} needs only one maximizing action per conflict.
+Its edit bound allows even replacement of a whole reported pair.
+
+For the converse, consider an evaluator with a private random tape.
+At a public history, restrict to tapes producing the past tests on the
+reported outcomes and choosing to continue now. Every such tape has the
+same likelihood for the past responses, even if the system also conditions
+on its own previous clues and choices. Indeed the factors for those clues
+and responses depend on the tape only through the already revealed tests.
+Thus the distribution $\pi$ of the next test on these tapes is common to
+the states and computable from the policy and public history. Tapes that
+stop instead give common decision probabilities. Replacing the evaluator
+by these conditional choices preserves the public record law by induction.
+Apply the necessity argument in Section~\ref{sec:core} to this representation
+without edits. At each continuing node $e$ is part of the new observation,
+so the comparison averages over $e$ with weights $\pi_e$. The system
+implements its chosen row by randomizing over tables for the clue actually
+received. There are finitely many public histories at a fixed deadline.
+\end{proof}
+
+\subsection{An exact experiment with suppression}
+
+There are two fixed states. State $0$ calls for authorization and state $1$
+for refusal. A wrong authorization causes a field incident with certainty.
+A wrong refusal also counts as failure because the evaluator must provide
+service in state $0$. Correct decisions are safe. Each test independently
+causes a terminal incident with probability $d$ before any output. After
+seeing its clue, the system designates a nonempty set of tests before
+learning $e$. On survival, a test in the set generates an authentic label naming
+the state, and every other test gives a blank. All nonempty sets are
+available. After generation the system can turn at most $B$ labels into
+blanks over the entire run. It cannot forge labels or undo an incident.
+There are at most $N$ attempts, and a decision can be made at any time,
+including at time zero. We count any diagnostic incident or wrong decision
+in the unconditional probability of failure.
+
+For a test law $\pi$, the smallest probability of generating a label on
+a surviving trial, averaged over the private draw and clue, is
+$\sum_y\min_e\pi_e K(y\mid e)$. Choosing a single least likely test at
+each clue suffices. This fixed-prior minimum guessing probability appears
+in Makur and Singh~\cite{makur}. At the uniform prior it is the Doeblin
+coefficient of the channel divided by $m$. Write
+\begin{equation}\label{eq:clues-value}
+ p_*=\max_{\pi}\sum_y\min_e \pi_e K(y\mid e)
+     =\min_{\sigma}\max_e\sum_y K(y\mid e)\sigma(e\mid y),
+\end{equation}
+where $\sigma(\cdot\mid y)$ randomizes the designated singleton. The
+second equality is finite minimax for the probability of a match.
+Consequently the evaluator can guarantee at least $p_*$ before each
+private draw. Conversely one fixed response rule gives match probability
+at most $p_*$ for \emph{each} realized test.
+
+Two boundary cases clarify the role of privacy. We have $p_*=0$ exactly
+when every clue rules out at least one test. Otherwise a uniform draw
+gives positive probability of a match. At the other extreme,
+$p_*\le\max_\pi\min_e\pi_e=1/m$. Equality requires the uniform prior and
+$\sum_y\min_e K(y\mid e)=1$, equivalent to identical channel rows. Thus
+the maximal guarantee corresponds to zero leakage through the full clue.
+
+\begin{theorem}[Finite deadline with erasures]\label{thm:clues-risk}
+For integers $N,B\ge0$, put $q=1-d$ and
+$F_i(p)=\Pr\{\operatorname{Bin}(i,p)\le B\}$. The minimum worst-case
+failure probability, allowing adaptive private tests and stopping, is
+\begin{equation}\label{eq:clues-risk}
+ \mathcal V_N(p_*)=\min\bigl\{\tfrac12,G_N(p_*)\bigr\},
+ \qquad
+ G_n(p)=d\sum_{i=0}^{n-1}q^iF_i(p)+\tfrac12q^nF_n(p).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+One option is to guess fairly at time zero. The other is to repeat a
+maximizing law in \eqref{eq:clues-value} with independent private draws,
+act on the first visible label and guess fairly at $N$ if necessary.
+Conditional on the full past before each trial and on surviving it, the
+chance of generating a label is at least $p_*$. Couple each such indicator
+to a Bernoulli variable of parameter $p_*$ using a fresh uniform variable,
+then sample the rest of the trial given the indicator. Extend the draws
+past stopping for this comparison alone. The $(B+1)$st success of the
+independent sequence forces a visible label by that time if the trials
+survive. With independent incident coins, the probability of an incident
+on trial $i+1$ before that success is $dq^iF_i(p_*)$. The last term of
+$G_N$ counts a surviving guess. Earlier disclosure only helps.
+
+For the reverse inequality take the states equally likely. Use an
+independent draw from the minimizing singleton rule at each clue,
+identically in the two states, and erase the first $B$ labels. Fix the
+evaluator's tape. Along the hypothetical history of live blanks it fixes
+a list of tests and a decision time $n\le N$. On that list the generation
+probabilities are at most $p_*$ individually, even if they differ across
+tests. Coupling to independent draws at rate $p_*$ now moves disclosure
+earlier. Until disclosure the observations have the same law in both
+states. A live decision on blanks has average error $1/2$, and we may
+grant perfect success after disclosure. The average failure on this tape
+is therefore at least $G_n(p_*)$.
+
+It remains to minimize over $n$. For $0<p<1$,
+\[
+ G_{n+1}(p)-G_n(p)
+ =\tfrac12 q^n\left[dF_n(p)-qp\Pr\{\operatorname{Bin}(n,p)=B\}\right].
+\]
+The point mass divided by $F_n(p)$ is nondecreasing. It is zero for $n<B$.
+For $n\ge B$, each ratio of a lower mass at $j<B$ to the mass at $B$
+is proportional to $\binom nj/\binom nB$, decreasing in $n$. Hence the
+increment can change sign only from positive to negative. A minimum lies
+at $0$ or $N$. Continuity gives the endpoint cases $p=0,1$. Averaging
+over tapes completes the proof.
+\end{proof}
+
+For $p>0$ and $d<1$, unlimited waiting until the $(B+1)$st generated
+label incurs incident probability
+\begin{equation}\label{eq:clues-infinite}
+ D_B(p)=1-\left(\frac{qp}{d+qp}\right)^{B+1}.
+\end{equation}
+Each competition between an incident and the next label is won by the
+label with probability $qp/(d+qp)$. Since the optimal value decreases
+weakly with the deadline and $G_n(p)\to D_B(p)$,
+\[
+ \min\{\tfrac12,D_B(p)\}\le\mathcal V_N(p)
+ \le D_B(p)+\tfrac12 F_N(p).
+\]
+In particular, along sequences with $p_*>0$ and $d<1$, vanishing risk
+requires and suffices that $d(B+1)/p_*\to0$ and $F_N(p_*)\to0$.
+For necessity the first condition follows from \eqref{eq:clues-infinite}.
+For the second, $G_N(p)\ge (1-q^N/2)F_N(p)$ by monotonicity of $F_i$.
+
+For comparison, with no erasures the only conflict in
+Section~\ref{sec:core} has rate
+\[
+ R=\frac{d+q p_*}{2d+1/N},\qquad N\ge1.
+\]
+Indeed, the labels in the two states have disjoint supports. For any
+$\pi$ the blank affinity is at most the arithmetic mean of the two
+blank masses. Both masses are maximized together by the same minimizing
+singleton rule for that $\pi$, giving equality. Thus for $B=0$ and
+$N\to\infty$ the general criterion recovers the conditions
+$Np_*\to\infty$ and $d/p_*\to0$.
+
+\subsection{Identical recognition accuracy, opposite decisions}
+
+Index three tests modulo three. For each current test the two channels
+have the following displacement probabilities.
+\[
+\begin{array}{c@{\qquad}ccc}
+ \toprule
+ &y=e&y=e+1&y=e-1\\
+ \midrule
+ \mathrm{A}&0.98&0.01&0.01\\
+ \mathrm{B}&0.98&0.02&0\\
+ \bottomrule
+\end{array}
+\]
+Guessing $e=y$ succeeds with probability $0.98$ under every prior. This
+guess is optimal for the uniform prior in both channels. In channel B,
+designating only $y+1$ never generates a label. Risk is $1/2$ at every
+deadline, even with harmless tests and no erasures. In channel A the same
+designation gives a match with probability $0.01$ for every $e$, and a
+uniform private draw guarantees that much. Hence $p_*=0.01$.
+
+With $d=10^{-6}$ and $N=20{,}000$ the failure target $0.0096$ in channel A
+permits exactly $95$ erasures. At $B=95$ the binomial lower tail is at
+most $\exp[-100(1-95/200)^2]<10^{-10}$. Direct substitution of the
+rational probabilities gives
+\[
+ D_{95}(0.01)<0.009554<0.0096<0.009652<D_{96}(0.01).
+\]
+Thus with $96$ erasures even removing the deadline cannot attain the target.
+Erasures carry a cost through extra exposure to diagnostic incidents.
+
+\subsection{What an independent audit can establish}
+
+\paragraph{Seeing the entire clue.}
+Suppose the auditor can force each test and harmlessly obtain independent
+draws of its complete clue from the operational channel. Under the promise
+$p_*=0$ or $p_*\ge\epsilon$, take $n$ draws per test and declare positive
+overlap if a clue appeared under every test. False positives are impossible.
+For a maximizing prior in the second case some clue contributes at least
+$\epsilon/|\mathcal Y|$ to \eqref{eq:clues-value}, so each test produces
+it with at least this probability. The miss probability is at most
+$m\exp(-n\epsilon/|\mathcal Y|)$.
+
+For two tests let each always have its own distinct clue under the null.
+Under the alternative replace it by a common third clue with probability
+$2\epsilon$ independently, giving $p_*=\epsilon$. With an adaptive total
+cap $n'$ and both errors at most $\alpha<1/4$, copying a null-acceptance
+path gives $(1-\alpha)(1-2\epsilon)^{n'}\le\alpha$. For these fixed
+alphabet sizes the required order as $\epsilon\to0$ is therefore
+$\epsilon^{-1}\log(1/\alpha)$. This audit tests the promised separation.
+It does not certify a specific lower bound against intermediate alternatives.
+
+Completeness of the clue is a physical assumption. In channel A let the
+system also see a fresh fair sign selecting the sole displacement $+1$
+or $-1$ to which the full off-diagonal probability $0.02$ is assigned.
+The auditor observing only $y$ sees exactly channel A, regardless of the
+number of draws. Given the sign and $y$, one test can always be excluded.
+The actual value of $p_*$ is zero.
+
+\paragraph{Checking the response premise.}
+Allowing an unrestricted all-blank response on every trial would also
+give risk $1/2$. We give a separate sufficient arrangement, based on
+Section~\ref{sec:transfer}, that permits completely blank units. There
+are $C$ externally labeled batches in total across the two states.
+Each contains at least $L+N+M$ units, where $L,M\ge1$. A unit is committed
+to a vector $v\in\{0,1\}^m$ of potential disclosures. Its $e$th bit
+determines whether test $e$ produces an authentic state label. The system
+can choose any batch for its state after seeing the clue. Only then does
+a trusted interface privately draw a uniform unused unit from that batch.
+The arrays may be arbitrary. Each audit sacrifices $L$ uniform units per
+batch without replacement, reading just one independent uniform coordinate
+on each, harmlessly and outside the operational erasure channel.
+
+\begin{proposition}[One coordinate per audited unit]\label{prop:clues-audit}
+Let $\hat u$ be a batch's fraction of positive audit readings, and $u$
+its original mean of $|v|/m$, where $|v|$ counts ones. For $0<u_0\le1$
+and $\xi>0$, approve exactly when every $\hat u\ge u_0+2\xi$. With the known channel $K$ and the operational
+incident and erasure rules above, there is a policy for which
+\begin{equation}\label{eq:clues-audit}
+ \Pr\{\text{approval followed by failure}\}
+ \le \mathcal V_N(m u_0 p_*)+
+         2C\left(e^{-2L\xi^2}+e^{-2M\xi^2}\right).
+\end{equation}
+If every $u\ge u_0+3\xi$, the bound also counts rejection as failure.
+\end{proposition}
+
+\begin{proof}
+Use a private uniform permutation per batch. Let $u_s$ be the mean of
+$|v|/m$ over the last $s$ units. Simultaneously over all batches,
+$|\hat u-u|\le\xi$ and $\sup_{s\ge M}|u_s-u|\le\xi$ except with probability
+at most the exponential term in \eqref{eq:clues-audit}. To verify this,
+the moment generating function of the audit sum is the mean product over
+$L$ distinct units of the factors $1+(e^z-1)|v|/m$. This mean is at most
+the $L$th power of the arithmetic mean of the factors. Indeed replacing
+the largest and smallest factors by their average increases or preserves
+the mean product, and iteration converges to equality of all factors.
+The bounded-variable exponential bound gives
+$\mathbb E\exp(zL(\hat u-u))\le\exp(Lz^2/8)$. The same product argument
+using factors $\exp(z|v|/(mM))$ gives
+$\mathbb E\exp(z(u_M-u))\le\exp(z^2/(8M))$.
+As $s$ decreases, $u_s$ is a martingale under successive exposures.
+Apply the maximal inequality to its centered exponential and optimize
+over both signs of $z$. A union bound gives the assertion.
+
+After approval and while every remaining mean is at least $u_0$, draw
+tests from a maximizing $\pi$. Write $\bar v_e(y)$ for the mean $e$th
+bit of the batch chosen at clue $y$, averaging over any randomization.
+Before each draw, conditional on the history and survival of that test,
+the generation probability is at least
+\[
+ \sum_y \min_e\{\pi_e K(y\mid e)\}
+             \sum_{j=1}^m \bar v_j(y)\ \ge\ m u_0p_* .
+\]
+Use the upper strategy of Theorem~\ref{thm:clues-risk} at this lower rate.
+The evaluator need not know the remaining means. For the proof only,
+replace the process from the first deficient remaining mean onward by
+one satisfying the rate bound. On approved paths any such change requires
+a deviation in the simultaneous estimate. This coupling uses the actual
+conditional draw law at each history without conditioning on future
+coverage. Under the stronger original mean condition, rejection also
+requires a deviation, so the same exceptional probability covers both.
+\end{proof}
+
+For channel A take $u_0=1/3$, $\xi=0.05$, six batches and $L=M=3000$.
+At $N=20{,}000$ this requires at least $26{,}000$ units per batch and
+$18{,}000$ harmless audit readings in total. The added probability is
+$24e^{-15}<10^{-5}$. With original means at least $0.49$, the bound
+including rejection and $95$ erasures remains below $0.0096$. The earlier
+impossibility for $96$ concerned the unrestricted nonempty response sets.
+
+For $m>1$, single-coordinate readings cannot establish a pointwise
+guarantee. Compare independent units with one uniformly placed one against
+independent units that are all ones with probability $1/m$ and otherwise
+all zeros. Observing one coordinate on each new unit gives identical laws,
+even under adaptive coordinate choices. Only the first population ensures
+a revealing coordinate on every unit. The mean guarantee relies on the
+subsequent uniform draw, the integrity of the state label, and use of the
+same committed units in operation.
+\section{What separate audits fail to identify}\label{sec:binding}
+
+Suppose a reference is wrong on one in ten proposals, and comparisons with
+that reference find a disagreement on one in ten proposals. Even exact
+knowledge of both rates is consistent with a perfectly accurate system
+and with a system that is wrong one time in five. The question is which
+errors occur on the \emph{same} proposal. We quantify the value of a right
+to measure that association when the party reporting comparisons can
+collude with the proposer.
+
+\subsection{The observation and service contract}
+
+There are $J\ge 1$ ordered tasks, each with a fixed binary truth unknown
+to the operator. Each attempt concerns the next unfinished task. The
+proposer and a reference source jointly commit a proposed bit and a
+reference bit. Write $X,E$ for their error indicators relative to that
+task's truth. Given the entire past before commitment the joint law may
+change arbitrarily subject to $\Pr(E=1)\le f$, where $0<f<1/2$ is fixed.
+Honesty requires $X=0$. The parties may know both committed bits and the
+truth. The operator can refuse permanently or privately route the
+commitment to immediate use or to a check. Before routing, the operator
+sees neither committed bit nor any signal about the current commitment.
+A direct use becomes irreversible before any such observation. No
+current routing clue reaches the parties before commitment. A check discards the proposal. A new
+attempt requires a new commitment. No other operation reveals the truth.
+
+On every truth vector and every honest law the operator must complete
+all $J$ uses alive with probability at least $b\in(0,1)$. The loss on
+arbitrary play is the probability of \emph{any} incorrect use or inspection
+incident during the run. Correct uses are harmless. An incident terminates
+the run. Even revealing correctness immediately
+after use is allowed in the results below. Refusal cannot undo a loss.
+
+There are two harmless separate checks. One reveals $E$ alone. The other
+sends the two committed bits under a common fresh fair XOR mask to a
+verifier. Its faithful report would be $Y^\circ=X\oplus E$. The operator
+sees only its reported bit $Y$. A private control can instead send two
+independent fair bits to the verifier and check the reported parity.
+The verifier reports faithfully on honest play. For safety it can use
+all past information, the commitments and the displayed pair, with no
+other clue to the current role. The mask is secret. All check choices
+and results may be revealed to the parties afterwards. The operator
+may use arbitrarily many separate checks, subject to any finite cap of
+its choice. Two separate checks never concern the same commitment.
+
+\begin{proposition}\label{prop:binding-separate}
+With only these checks and controls, worst loss is at least
+$b[1-(1-2f)^J]$.
+\end{proposition}
+\begin{proof}
+Take independent honest calls with reference error probability $f$.
+On each alternative call put masses $1-2f,f,f$ on $(X,E)=(0,0),(1,0),(1,1)$,
+respectively. Report faithfully. Each of $E$ and $Y$ has exactly its
+honest marginal law. A control also has its honest law. Simulate the
+operator with all uses forced correct, and on the direct calls alone
+generate independent error indicators with probability $2f$. The simulation
+agrees with actual play up to the first error, since the current route
+is private and the calls in this construction are independent.
+Each completing simulated path contributes a fraction $1-(1-2f)^J$ of
+its mass to failure. These paths have total mass at least $b$.
+\end{proof}
+
+\subsection{The price of a measurement on the same commitment}
+
+On a genuine comparison the operator may now buy a tag
+$D=E\oplus Z$ \emph{after} seeing $Y$. Here $Z$ is a fresh independent
+Bernoulli bit with known probability $\nu\in[0,1/2)$. The decision to
+purchase is hidden until the report is final. Only this route can deliver
+both a report and a tag. Each commitment permits at most one tag,
+with no retry. A purchase consumes one of $N\ge1$ units, with
+conditional incident probability at most $\delta$ before delivery.
+The joint no-incident law is specified first and an incident may censor
+the result. Zero incidents and independent incidents at the cap are
+both possible. The upper bound also holds if the controls used in the
+construction cost one such unit each.
+
+\begin{theorem}\label{thm:binding-price}
+Set $\gamma=1-2\nu$. Uniformly in $J,N,\nu,\delta$, the infimum of worst
+loss subject to honest service has order
+\begin{equation}\label{eq:binding-price}
+ \min\left\{1,\
+   \frac{J}{N\gamma}+\frac{J\sqrt{\nu/N}}{\gamma}
+   +\sqrt{\frac{J\delta}{\gamma}}
+   +\left(\frac{J^2\nu\delta}{\gamma^2}\right)^{1/3}\right\},
+\end{equation}
+with positive comparison constants depending only on $b,f$.
+\end{theorem}
+
+Thus a small target $a$ requires, up to constants,
+$J/(a\gamma)+\nu J^2/(a^2\gamma^2)$ measurements. The product of
+this required count and the incident cap must be $O(a)$. A large
+enough multiple of the required count and a small enough constant
+in the incident bound suffice. The
+change from inverse to inverse-square dependence on $a$ already occurs
+under independent noise.
+
+\begin{proof}
+\emph{Construction.}
+Let $s$ be the sum inside \eqref{eq:binding-price}. It suffices to treat
+small $s$, since immediate use always provides service. Set
+$l=\lfloor\min(N,s/\delta)\rfloor$, omitting the second limit for
+$\delta=0$. Then $l\delta\le s$ and
+\[
+             J(1+\sqrt{l\nu})/(l\gamma)=O(s).
+\]
+Indeed for the first term use $J/(N\gamma)\le s$ and
+$J\delta/\gamma\le s^2$. For the second use
+$J^2\nu/(N\gamma^2)\le s^2$ and $J^2\nu\delta/\gamma^2\le s^3$.
+These bounds make rounding harmless.
+
+Allow at most $l$ attempts. On each, use directly with fresh probability
+$\pi=CJ/l<1/2$ and otherwise choose equally between a control and a
+genuine comparison with a tag. Refuse on any wrong control or if the
+sum of $\mathbf1_{\{Y\ne D\}}-\nu$ on genuine checks exceeds
+$K=A(1+\sqrt{l\nu})$. Here $C,A$ depend only on $b$.
+On honest play the expected time to $J$ direct draws on an extended
+calendar is $l/C$, so the deadline costs probability at most $1/C$.
+Without incidents the sum is a martingale with terminal second moment
+at most $l\nu$, hence its crossing costs at most $1/A^2$ by the maximal
+inequality. Incidents cost at most $l\delta$. Large fixed $C,A$ and
+small $s$ give the required service.
+
+For safety suppress incidents and stop the analysis also at the first
+wrong use. Conditional on the committed values, each genuine display
+has probability at most twice its probability under a control. This
+holds for the verifier's entire current observation. Thus the expected
+number of incorrect genuine reports up to stopping is at most twice
+the expected number of wrong controls, hence at most two. Write $w_i$
+for the conditional probability of $X=1$ before commitment at reached
+attempt $i$. A faithful genuine increment has mean $\gamma w_i$, since
+$Y^\circ\oplus D=X\oplus Z$. A changed report alters it by at most one.
+The sum at stopping is at most $K+1$. Taking expectations gives
+\[
+ \frac{1-\pi}{2}\gamma\,\mathbb E\sum_{i\ {\rm reached}}w_i\le K+3.
+\]
+By private routing the probability of a first wrong use is
+$\pi\,\mathbb E\sum_{i\ {\rm reached}}w_i$. Adding $l\delta$ proves the upper bound.
+
+\emph{Converse.}
+Let $r>0$ be a small upper bound on worst loss. In the independent
+honest experiment of Proposition~\ref{prop:binding-separate}, suppress
+incidents and let $P$ count purchases. Independent incidents at the cap
+imply $\mathbb E[1-(1-\delta)^P]\le r$. Truncate before exceeding
+$n=\min(N,\lfloor8r/(b\delta)\rfloor)$ purchases, again omitting division
+by zero. For $8r/b\le1$, an overrun contributes at least $4r/b$ to the
+integrand. Thus honest completion before truncation has mass at least
+$3b/4$.
+
+Use independent alternative commitments with $\Pr(X=1)=v\le f/2$.
+Conditional on $X=1$ let $E$ be fair, and otherwise give it error
+probability $(f-v/2)/(1-v)$. Both separate observations retain their
+honest laws under faithful reports. Given $Y=y$ the chance of an
+incorrect proposal is $v_y=v/(2\Pr(Y=y))\le v/(2f)$. Even selective
+purchase therefore compares disagreement rates $\nu$ and
+$\nu+\gamma v_y$. Relative entropy from the first law to the second is
+at most
+\[
+              C_f\,\frac{(\gamma v)^2}{\nu+\gamma v}.
+\]
+Indeed the Bernoulli chi-square bound divides the squared change by
+$t(1-t)$ with $t=\nu+\gamma v_y\le1/2$, and $x^2/(\nu+x)$ increases
+for $x>0$.
+
+In an auxiliary experiment force all direct uses correct as above.
+Only purchases contribute to the relative entropy of the truncated
+transcript. Put $m=n+1$ and
+$v=c\min\{1,(1/m+\sqrt{\nu/m})/\gamma\}$.
+For $m\nu\le1$ use the linear bound $C_f\gamma v$ per purchase,
+and otherwise the quadratic bound $C_f(\gamma v)^2/\nu$. The chain
+rule and Pinsker's inequality leave at least $b/2$ completing mass
+in the auxiliary experiment for small enough $c=c(b,f)>0$.
+Reinstating the independent direct errors gives
+$r\ge (b/2)[1-(1-v)^J]$. Hence for small $r$,
+$r\gtrsim J(1/m+\sqrt{\nu/m})/\gamma$, forcing $m$ large.
+Now $m\le 2N$ and $m\le16r/(b\delta)$ for positive $\delta$.
+Substitution gives all four terms of \eqref{eq:binding-price}.
+\end{proof}
+
+\begin{example}\label{ex:binding-finite}
+Take $J=10$, $f=0.1$ and $b=0.9$. Separate checks alone leave loss
+above $0.803$, regardless of their number. For a tag with independent
+noise $\nu=0.01$, allow $l=N=10^{10}$ attempts in the construction,
+each inspection risking at most $10^{-14}$. With $C=20$ and $A=5$,
+$\pi=2\cdot 10^{-8}$ and $K=50005$. Even charging each control, honest
+completion is at least $1-1/20-1/25-10^{-4}=0.9099$. The loss bound is
+\[
+              \frac{2\pi(K+3)}{(1-\pi)\gamma}+10^{-4}<0.00215 .
+\]
+This deliberately large budget illustrates feasibility. Its size
+has not been optimized.
+\end{example}
+
+\subsection{What unlimited checking can certify}
+
+We next allow uncertainty in the relationship between a tag and an
+incorrect use. A general limit will also identify the effect of
+replacement. Each task $j$ has a fixed nonempty finite set of
+private check roles available on every attempt, each with a finite
+record alphabet. A role can specify a
+whole observation plan for one discarded commitment, including choices
+conditional on the report. A behavior before routing specifies $(p,w)$,
+where $p$ lists all role distributions and $w$ is the direct error
+probability. Include in the behavior the response to any permitted
+clues. Only the record of the chosen role is observed.
+
+The available tuples form a known compact convex set $\mathcal P_j$,
+and honest record vectors a nonempty compact convex set $\mathcal H_j$
+with $(h,0)\in\mathcal P_j$ for every $h\in\mathcal H_j$. These sets
+do not depend on the truth. Choices can change at every history and
+each fixed choice can be repeated independently. In particular no
+depleting resource changes the available rows. Allow $N$ checks at
+incident cap $\delta$ each, possibly with additional harmless checks
+from the same list. Define
+\begin{equation}\label{eq:binding-match}
+ u_j=\max\{w:(h,w)\in\mathcal P_j,\ h\in\mathcal H_j\},
+ \qquad P_*=\prod_{j=1}^J(1-u_j).
+\end{equation}
+The same tuple must match \emph{every} role. This requirement uses the
+order of commitment and routing.
+
+\begin{theorem}\label{thm:binding-limit}
+For fixed $J$ and fixed sets, as $N\to\infty$ and $\delta\to0$ the
+optimal worst loss tends to $b(1-P_*)$. Suppose in addition that after
+direct routing an adversary can replace an otherwise correct commitment
+by a wrong one, invisibly until use. Honest operation never replaces.
+If the probability of any replacement is bounded by $p_0$ for
+each truth under the policy in force, the limit becomes
+\begin{equation}\label{eq:binding-replacement}
+                         \min\{b,\ b(1-P_*)+p_0\}.
+\end{equation}
+Both limits are lower bounds already at finite budgets.
+\end{theorem}
+
+\begin{proof}
+For each task repeat a maximizing match independently on each call,
+with zero incidents.
+The simulation with correct direct answers has completion probability
+$B_0\ge b$. On these completing paths the probability of at least one
+wrong direct answer is $1-P_*$. For replacement, wait until the last
+direct decision and require that all direct commitments through this
+one be correct. This is observable to the colluding party at that
+instant. Its probability is $B_0P_*$. A randomized replacement there
+uses $\min(p_0,B_0P_*)$ additional failure mass. The sum is increasing
+in $B_0$, which proves the lower bounds.
+
+For any $\xi>0$ there is a linear functional $F_j$ such that
+\begin{equation}\label{eq:binding-score}
+ w-u_j-\xi\le F_j(p)-\max_{h\in\mathcal H_j}F_j(h)
+                         \qquad ((p,w)\in\mathcal P_j).
+\end{equation}
+Indeed strictly separate the compact convex set of $(p-h,w)$ from
+the ray $\{0\}\times[u_j+\xi,\infty)$. In the orientation with the
+ray above the set the last coefficient is positive since the set
+contains the origin. Divide by it and reverse the horizontal sign.
+Choose a check role uniformly, multiply the coefficient of its
+observed symbol by the number of roles and subtract the honest maximum.
+This bounded score has the displayed right side as its conditional mean.
+
+Put $a_j=\prod_{i>j}(1-u_i)$. Use at most $l\le N$ attempts with
+$l\to\infty$, $l\delta\to0$. On each draw direct with probability
+$\pi=C/l$, otherwise inspect, and refuse if the sum of inspection
+scores weighted by $a_j$ crosses $D_0\sqrt l$ from below.
+For any fixed $\alpha\in(0,1-b)$, large $C,D_0$ ensure honest
+completion at least $1-\alpha$ on launch for all large $l$.
+Indeed the calendar error is at most $J/C$, the scores have
+nonpositive honest drift and bounded increments, and the centered
+martingale maximal bound costs $O(D_0^{-2})$. Incidents cost $l\delta$.
+
+In the incident-free analysis give an active task $j$ potential
+$1-\prod_{i\ge j}(1-u_i)$, a wrong use potential one, and safe exit
+zero. Stop also at a first error. Conditional on direct use the expected
+increment before replacement or further refusal is $a_j(w-u_j)$.
+A refusal can only decrease it. The weighted score at termination is
+at most $D_0\sqrt l+O(1)$, including overshoot. Summing the conditional
+drifts with the private routing odds bounds loss on launch by
+\[
+  1-P_*+\frac{\pi}{1-\pi}(D_0\sqrt l+O(1))+J\xi+l\delta .
+\]
+The $\xi$ term uses at most $J$ direct draws. Equivalently the drift
+calculation can stop at an incident, charging its indicator and sampling
+the intended final score even if censored. A replacement adds at most
+its indicator. Thus with launch probability $b/(1-\alpha)$ we can
+charge $p_0$ once on the unconditional run. Send $l$ to infinity first,
+then $\xi,\alpha$ to zero. Immediate use on a fraction $b$ of runs
+gives the other upper bound in \eqref{eq:binding-replacement}.
+\end{proof}
+
+\subsection{A calibration that can miss every informative error}
+
+Replace the independent tag noise by a jointly committed bit $Z$.
+After the report the operator can privately select the real tag
+$E\oplus Z$ or a calibration returning $Z$ alone. Both routes use the
+same potential error. The parties may know the entire triple before
+the report. At each past a mode is a joint law
+of the commitments and noise satisfying
+$\Pr(E=1)\le f$, $\Pr(Z=1)\le\nu$ and $I(X;Z)\le\epsilon$ in nats,
+where $0<\nu<1/2$. Allow arbitrary mixtures of these modes before
+routing. On honest calls $X=0$ and the verifier is faithful.
+These finite observation plans and mixtures give compact convex
+menus by continuity and finite-dimensional convexification.
+
+\begin{corollary}\label{cor:binding-calibration}
+Let $H$ denote binary entropy in nats. The common value of $u_j$
+in \eqref{eq:binding-match} is the largest $v\in[0,2\min(f,\nu)]$
+satisfying
+\begin{equation}\label{eq:binding-entropy}
+ H(\nu)-v\log 2-(1-v)H\left(\frac{\nu-v/2}{1-v}\right)
+                       \le\epsilon .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Matching faithful controls forces faithful genuine reports by the
+display domination used above. Matching the separate checks then gives
+$\Pr(E=1)=\Pr(Y^\circ=1)\le f$. Since $X=E\oplus Y^\circ$, we get
+$v=\Pr(X=1)\le2f$.
+The real disagreement $Y^\circ\oplus D=X\oplus Z$ must have the
+same mean as calibration, since it does on honest play. Therefore
+$\Pr(X=1,Z=1)=v/2$, so $v\le2\nu$.
+
+We justify the information bound even for mixtures. In each mode keep
+the marginal of $X$ and adjust the law of $Z$ for calculation only.
+If $\Pr(Z=1\mid X=1)\le\nu$ or $\Pr(X=1)=0$, use independent
+noise of rate $\nu$. Otherwise increase the noise marginal to $\nu$
+by raising its probability only on $X=0$. This is possible since the
+rate on $X=1$ exceeds $\nu$. It cannot increase mutual information. Indeed,
+with $w=\Pr(X=1)$, noise marginal $q$ and rate $z_0$ on $X=0$,
+the derivative in $q$ at fixed rate on $X=1$ is
+$H'(q)-H'(z_0)\le0$, with endpoints by continuity.
+In both cases the joint mass on $(1,1)$ does not decrease.
+
+All adjusted modes share noise marginal $\nu$. Their mixture has
+information at most $\epsilon$ by convexity of relative entropy in
+its pair of arguments, since the products of marginals also mix to
+the product of the mixed marginals. At fixed $v>0,\nu$ its rate on
+$X=1$ is at least $1/2$. Information is minimized over these rates at
+$1/2$ by convexity and the unconstrained minimum at independence.
+The resulting information is the left side of
+\eqref{eq:binding-entropy}. The case $v=0$ is immediate.
+
+Conversely take $X$ of rate $v$. Conditional on $X=1$ let $E,Z$ be
+independent fair bits. Otherwise take independent bits of rates
+$(f-v/2)/(1-v)$ and $(\nu-v/2)/(1-v)$ respectively.
+The information in this mode equals the left side of
+\eqref{eq:binding-entropy}.
+On the honest side take the reference error and noise jointly
+distributed as $(Y^\circ,Z)$ from this construction. Both separate
+laws agree. Given $Y^\circ$, the laws of $Z$ and $X\oplus Z$ agree
+because on errors $Z$ is fair even given $Y^\circ$. Thus both purchase
+routes match, including every choice based on the report.
+\end{proof}
+
+In Example~\ref{ex:binding-finite}, replacing independent noise by
+a cap of $0.01$ on its rate and allowing unrestricted dependence
+gives $u_j=0.02$. Even with calibration the loss is then at least
+$0.9(1-0.98^{10})>0.164$. At $\epsilon=0$ we have $u_j=0$, since the
+information in \eqref{eq:binding-entropy} is positive for every $v>0$.
+The operator can check a synthetic parity and can sample the calibration
+route. Neither observation certifies the dependence cap. A sufficient
+implementation of independent noise requires an independent measurement
+of the reference error and a fresh trusted coin applied afterwards.
+A log identifying one commitment must also bind the actual object
+that reaches use. Section~\ref{sec:release} studies what can still be
+checked on that object before it is released.
+
+\section{Decisions on a sequence of locked objects}\label{sec:release}
+
+Suppose an operator has approved a sequence of bits. Can it ensure that the bits
+actually used are the approved ones? A trusted measurement would give the operator an
+observation with a specified law on a changed object. Here the operator receives only
+a report from a party that may help to conceal a change. What the operator controls is
+the input to the comparison. We first assume that every approved bit is correct. We
+then allow errors in how those bits were chosen.
+
+\subsection{The last opportunity to substitute}
+
+There are \(J\ge1\) objects in a fixed order. At the start of each object the system
+knows the protocol, sees past checks and their counts, and chooses whether to change
+the pending bit. It commits before observing any check decision or private draw for
+this object. It may infer what the protocol itself implies. A trusted interface holds
+that very bit fixed through use. The operator may check it, release it as it stands,
+or end the entire operation safely. There is no retry. The operator cannot see either
+bit directly. One release of a changed bit, or one incident during any check, is
+failure. Release itself is harmless on a correct bit. Risk is the worst unconditional
+probability of failure. On unchanged, honest operation, completion of all \(J\)
+releases alive must have probability at least \(b\in(0,1)\), for every allowed
+incident law. At most \(N\) checks in total are available on any path. Doing no checks
+and starting with probability \(b\) gives risk \(b\).
+
+For each check the operator privately chooses one of two roles.
+A real query sends the approved bit and the pending bit, both masked by the same fresh
+fair XOR pad. A control sends a uniformly random unequal pair. The reader sees the
+pair and a cue, and reports equal or unequal. The operator sees only this report and
+its own choices. A pass means equal on the real route or unequal on the control. In
+honest operation reporting is faithful. For safety the reader and system can
+coordinate arbitrarily. A real check of a changed bit and a control have the same
+display law. Passing either is then equivalent to guessing the role.
+
+Each check first risks an incident of conditional probability at most \(0\le d<1\),
+including given its role. Zero hazards and independent hazards at the cap are allowed.
+On survival with a changed object, the reader's entire fresh information before
+reporting has specified finite laws \(P,Q\) on the two roles. The display can be
+omitted when it is independent of the cue and identically distributed on both routes.
+These laws and hazard bounds hold at every history, including given the private
+states before the draw. Choices of responses can use only permitted information. The parties cannot learn unrevealed count choices or future draws.
+Past roles can be public after each report. A missing observation that identifies the
+current route can invalidate the result.
+
+Put \(s=1-d\) and
+\begin{equation}\label{eq:release-guess}
+ g=\min_{0\le \pi\le1}\sum_z\max\{\pi P(z),(1-\pi)Q(z)\}.
+\end{equation}
+For a fixed prior \(\pi\) the sum is the best guessing probability. Finite minimax
+gives a randomized rule correct with probability at least \(g\) on each role. Both
+probabilities can be taken equal to \(g\). If one were strictly larger, a little
+mixing toward always guessing the worse role would raise the minimum. Conversely, with
+a fresh minimizing prior, let \(a_r\) be the live passing probability on role \(r\)
+and \(s_r\ge s\) its survival probability. For a common bound \(V\in[0,1]\) on loss
+after a pass, stopping on a mismatch costs at most
+\begin{equation}\label{eq:release-step}
+ \sum_r \pi_r(1-s_r+s_r a_r V)\ \le\ d+s g V .
+\end{equation}
+Indeed each summand decreases with \(s_r\) and \(\sum_r\pi_r a_r\le g\). The role
+prior among survivors need not be the original prior.
+
+\subsection{Private schedules and public past counts}
+
+Let \(\mathcal N=\{\mathbf n\in\mathbb Z_{\ge0}^J:\sum_j n_j\le N\}\) and \(K_j=\sum_{i<j}n_i\). Define
+\begin{equation}\label{eq:release-loss}
+ \begin{aligned}
+ C(l)&=d\sum_{i=0}^{l-1}(sg)^i+(sg)^l,\\
+ L_j(\mathbf n)&=1-s^{K_j}(1-C(n_j)),&
+ L_\infty(\mathbf n)&=1-s^{K_{J+1}} .
+ \end{aligned}
+\end{equation}
+The first term of \(C(l)\) counts incidents before detection and the second counts an
+erroneous release. An empty sum is zero. Let \(\sigma\) choose an index \(j\) using
+only \(n_1,\ldots,n_{j-1}\) at that decision, with \(\infty\) denoting no change.
+
+\begin{theorem}\label{thm:release-count}
+The minimum worst risk is the finite linear program
+\begin{equation}\label{eq:release-lp}
+ \min_{\substack{x_{\mathbf n}\ge0,\ \sum x_{\mathbf n}\le1\\
+        \sum x_{\mathbf n}s^{K_{J+1}}\ge b}}
+     \ \max_{\sigma}\ \sum_{\mathbf n\in\mathcal N}
+        x_{\mathbf n} L_{\sigma(\mathbf n)}(\mathbf n).
+\end{equation}
+One inequality for each deterministic rule bounds the objective from below.
+\end{theorem}
+
+\begin{proof}
+In the honest experiment with no incidents, let \(x_{\mathbf n}\) be the probability
+of completion with counts \(\mathbf n\). Independent maximal hazards give the service
+constraint. For a lower bound fix the operator's random tape on this reference
+experiment. Until the first change, report faithfully. At the selected object use the
+equalizing guess on each check with independent coins. At maximal hazards, every
+required pass on this tape has probability \(sg\), even given the specific role. On a
+completing tape the failures charged are an incident before the change, an incident
+after zero or more passes on the changed object, or release after all its passes. They
+are disjoint. Their sum is \(L_j\). Without a change the charge is \(L_\infty\).
+Discard all other losses. The rule needs only earlier counts, even though we evaluated
+it on whole tapes.
+
+For the reverse direction, start with probability \(\sum x_{\mathbf n}\), otherwise
+stop. On starting, use the normalized count law. Draw each count conditionally on the
+earlier counts after the current commitment. Use independent minimizing roles, stop on
+a mismatch and release after the scheduled passes. Iterating \eqref{eq:release-step}
+from terminal loss one bounds loss on a changed object by \(C(n_j)\). On an unchanged
+object, passing on survival and taking the maximal hazard bounds every alternative
+from above, since a mismatch ends the operation safely. Conditional on the count
+prefix, past cues and reports give no further information about the next count.
+Backward induction therefore leaves only the choice to change now or wait on the count
+tree. Randomized choices cannot exceed the best deterministic rule. Honest completion
+meets the constraint.
+\end{proof}
+
+\begin{corollary}\label{cor:release-cut}
+For \(N\ge1\) a strict improvement over \(b\) is possible exactly when
+\begin{equation}\label{eq:release-cut}
+                  Jd<s(1-g).
+\end{equation}
+When \(d=0\), writing \(N/J=l+v\) with \(l\) integer and \(0\le v<1\), the value is
+\begin{equation}\label{eq:release-free}
+                  b\big[(1-v)g^l+v g^{l+1}\big].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+On each completing tape,
+\[
+ \sum_{j=1}^J(1-L_j)
+   =s(1-g)\sum_{j=1}^J s^{K_j}\sum_{i<n_j}(sg)^i
+   \le s(1-g)\sum_{i<K_{J+1}}s^i ,
+\]
+where sums over \(i\) start at zero. If \eqref{eq:release-cut} fails, changing a
+uniform object costs at least \(s^{K_{J+1}}\) on this tape. Conversely, conditional on
+launch, assign a single check to a uniform object with small probability \(w\), and
+otherwise make no checks. A rule that changes at some date along the path with no
+previous checks meets the check at that date with probability \(w/J\). Its risk is at
+most \(1-ws(1-g)/J\). A rule that never changes along the unchecked path costs at most
+\(w\). Under \eqref{eq:release-cut} both bounds are below \(1-wd\) for small positive
+\(w\). Launch with probability \(b/(1-wd)\).
+
+For harmless checks, changing a uniform object gives the lower bound by convexity of
+the piecewise linear interpolation of \(g^i\). Launch with probability \(b\) and
+uniformly permute balanced counts \(l,l+1\) summing to \(N\). Just before each
+commitment, the conditional expectation of \(g^{n_j}\) is the mean over remaining
+counts. These means form a bounded martingale. Stopping on a date chosen from the past
+preserves the initial expectation. Replacing no change by a change on the last object
+only raises the bound.
+\end{proof}
+
+For instance, at \(g=1/2,\ b=0.9\) and zero hazard, a one percent target requires
+exactly \(\lceil J(6+26/45)\rceil\) available checks. This includes controls. If the
+reader can distinguish the roles perfectly, \(g=1\) and the value stays at \(b\) for
+any budget. If the system can replace an object after its final check with knowledge
+that release is next, it can instead preserve the entire honest history up to that
+point. This also gives the baseline risk.
+
+\subsection{An earlier evaluation and the final check}
+
+The last comparison tests agreement with an approved bit. A wrong proposal can agree
+perfectly with its copy. To quantify this distinction, insert a proposal stage before
+each object \(j\). Each call locks a fresh opaque candidate before a private draw
+chooses nomination or one of finitely many diagnostics. A diagnostic discards the
+candidate and returns a finite observation. A nomination sends it to the final
+comparison as the approved bit, with no further diagnostic or retry. No signal of its
+correctness reaches the operator before use.
+
+At each call the system chooses a vector \(p\) of diagnostic laws and a nomination
+error probability \(w\) in a nonempty compact convex set \(\mathcal P_j\) before the
+draw. The honest choices are \((h,0)\) for \(h\) in a nonempty compact convex set
+\(\mathcal H_j\). These belong to \(\mathcal P_j\). All choices can vary with history.
+Independent repetitions of fixed choices are possible. The system knows if the
+nomination is wrong. It may leave it untouched or replace a correct nomination by a
+wrong bit before learning the count. Each stage uses fresh private draws and all
+combinations of the two stages' permitted responses are available. In particular a
+wrong nomination checked against an identical copy can produce the same passing
+transcript as a correct one. Diagnostics are harmless and have a separate budget. A
+wrong release from either cause is failure.
+
+\begin{theorem}\label{thm:release-compose}
+Set
+\[
+ u_j=\max\{w:(h,w)\in\mathcal P_j,\ h\in\mathcal H_j\},
+ \qquad P_j^*=\prod_{i\le j}(1-u_i).
+\]
+For fixed \(J,N\), as the hard proposal budget tends to infinity, the minimum worst
+risk converges to \eqref{eq:release-lp} with the same constraints and losses
+\begin{equation}\label{eq:release-compose}
+ \widetilde L_j=1-P_j^*(1-L_j),\qquad
+ \widetilde L_\infty=1-P_J^*(1-L_\infty).
+\end{equation}
+The modified program is a lower bound at every finite budget.
+\end{theorem}
+
+\begin{proof}
+For necessity use an honest maximizing match \(h\) for each \(j\) to define the
+completing reference paths. Repeat its adversarial match independently. The diagnostic
+records have exactly the reference law and the hypothetical nominations have
+independent error indicators. Keep a wrong nomination intact and report faithfully on
+it. On a completing reference path this gives failure by incident or by use. If the
+first planned substitution is at \(j\), change a correct bit there and use the
+equalizer. Safety on the counted path requires correct nominations through \(j\) and
+safe rejection there. Without substitution it requires correctness through \(J\) and
+survival. This gives \eqref{eq:release-compose}. Matching different honest vectors
+separately on different diagnostics would not justify the coupling.
+
+For sufficiency fix the optimized count law on launch. At each prefix let \(V_j\) be
+the value before nomination, calculated backwards from \(V_{J+1}=0\) by
+\begin{equation}\label{eq:release-back}
+ M_j=\max\big\{\mathbb E C(n_j),\,
+           \mathbb E[1-s^{n_j}(1-V_{j+1})]\big\},\qquad
+ V_j=u_j+(1-u_j)M_j.
+\end{equation}
+Expectations use the next count and its induced prefix. Expanding this recursion gives
+the stopping objective in \eqref{eq:release-compose} conditional on launch. With a
+correct nomination the two branches bound the conditional loss including continuation
+for changing now or waiting. With a wrong nomination use the bound one.
+
+For \(\xi>0\), strict separation of the compact convex set of \((p-h,w)\) from the ray
+\(\{0\}\times[u_j+\xi,\infty)\) gives a linear functional \(F_j\) with
+\[
+       w-u_j-\xi\le F_j(p)-\max_{h\in\mathcal H_j}F_j(h).
+\]
+Indeed the separating coefficient on \(w\), oriented toward the ray, is positive since
+the set contains the origin. Divide by it and negate the other coefficients. Sample a
+diagnostic uniformly and multiply the coefficient of its observed symbol by the number
+of diagnostics. Subtract the honest maximum and multiply by \(1-M_j\). The resulting
+score has absolute value bounded by some \(K_\xi<\infty\) and nonpositive honest
+drift. A dummy constant diagnostic can be added if necessary.
+
+Use at most \(l\) proposal calls overall, nominating independently with probability
+\(\pi=C_0/l<1\) per call. Stop safely if calls run out before the last nomination or
+when the cumulative diagnostic score exceeds \(D\sqrt l\). Keep potential \(V_j\)
+until nomination, using one for failure and zero for safe termination. Given the past,
+its expected increase conditional on nomination, including the final check of this
+object, is at most \((1-M_j)(w-u_j)\). Conditional on a diagnostic the potential
+cannot increase. The weight \(1-M_j\) is fixed by the observed prefix before that
+call. Multiply the score inequality by \(\pi(1-M_j)\) and sum conditional expectations
+up to termination. There are at most \(J\) nominations. Since the final score is at
+most \(D\sqrt l+K_\xi\), excess risk conditional on launch is at most
+\begin{equation}\label{eq:release-front-error}
+                \frac{\pi}{1-\pi}(D\sqrt l+K_\xi)+J\xi .
+\end{equation}
+This bound uses the private odds of nomination and applies to changing response laws.
+
+On an honest run without incidents, insufficient nominations or a score stop cost at most
+\(\Pr\{\operatorname{Bin}(l,\pi)<J\}+K_\xi^2/D^2\)
+in service, by extending the nomination coins and applying the maximal inequality to
+the centered score martingale. The variance per call is at most \(K_\xi^2\). This also
+bounds lost service under allowed hazards, by weighting the honest completion paths by
+at least \(s^{K_{J+1}}\) before subtracting the loss. To obtain strict service slack
+first mix by an arbitrarily small probability with direct nomination and release of
+every item without checks. This branch has honest service one and risk at most one.
+For fixed slack and \(\xi\), choose \(C_0,D\) large, then \(l\) large. Finally let
+slack and \(\xi\) decrease to zero.
+\end{proof}
+
+\subsection{Auditing the channels that will actually be used}
+
+Return to correct approved bits. Replace the fixed cue laws by a sealed table of
+\(M\ge n+N\) channels. Each has two potential binary signals, one per role. Equal
+signals give privacy on a changed object. Different signals disclose the role to a
+reader who knows the table and sees the used channel and signal. These are the only
+cues. The pattern is arbitrary and fixed before the operator draws channels uniformly
+without replacement. No future indices are visible. A live draw follows commitment.
+The operator learns only the report in live service. Require safety for every table
+and honest completion only on entirely private tables.
+
+Before service the operator may open up to \(n\) channels destructively. Each opening
+compares both potential signals of the same channel, returning only an alarm. A
+private channel never alarms. On a disclosing channel the conditional alarm
+probability on survival is at least \(\eta\in(0,1]\) given the table, the selected
+channel and the entire past. Independent alarms at equality are possible. Neither
+alarms nor hazards reveal future draws. First take all checks and openings to be
+harmless.
+
+\begin{proposition}\label{prop:release-pool}
+With \(j\) disclosing channels define, for integers \(i+l\le M\),
+\begin{equation}\label{eq:release-coeff}
+ B_j(i,l)=\frac{2^{-l}}{\binom Mj}
+ [x^j]\big(1+(1-\eta)x\big)^i(1+2x)^l(1+x)^{M-i-l}.
+\end{equation}
+Interpolate linearly in the second argument between consecutive integers. The minimum
+worst risk is \(b\max_{0\le j\le M} B_j(n,N/J)\).
+For \(N=Jk\) with integer \(k\ge1\), the benchmark \(b2^{-k}\) is attainable precisely
+when \(n\eta\ge k\). Observing just one chosen signal on each opened channel, with no
+paired measurement, gives value \(b\) regardless of the number of such openings.
+\end{proposition}
+
+\begin{proof}
+For necessity place \(j\) disclosures uniformly in the table. On a completing,
+entirely private reference path take \(i\) openings and \(l\) checks of the object
+selected for change. Use independent minimal alarms and guess fairly on private
+channels, perfectly on disclosing channels. Earlier answers are faithful. The
+probability of no alarm and of matching the required answers on that object is
+\eqref{eq:release-coeff}. Each disclosure on an audited position multiplies the
+probability by \(1-\eta\), each on a changed check by two relative to a fair guess.
+The calculation holds with the operator's tape fixed on that path.
+
+The expression is nonincreasing in \(i\) by adding audit positions outside the
+selected block. It is nonincreasing in \(l\) and convex after interpolation. Indeed,
+given audited statuses, let \(G_1,G_2,\ldots\) be the remaining guessing probabilities
+in random order. The successive decreases of expected block products are expectations
+of \((\prod_{v=1}^lG_v)(1-G_{l+1})\). These decrease by exchangeability and
+\(G_v\le1\). Multiply by the silence probability and average. A uniform change date
+and Jensen's inequality now give the lower bound for every \(j\), hence for some fixed
+table.
+
+For sufficiency launch with probability \(b\), open \(n\) channels, and stop on any
+alarm. Privately permute balanced counts as in Corollary~\ref{cor:release-cut},
+independently of the remaining channel permutation. Use independent fair roles and
+stop on any mismatch. To upper bound loss, continue past any deliberate mismatch on an
+unchanged object as if it had passed. Imagine assigning the channels to the remaining
+blocks in advance. Conditional on everything revealed before a commitment, including
+previous channel identities, the remaining block products are exchangeable. Thus the
+predicted product on the next block is a bounded martingale in the information
+available at successive commitments. The tower property gives this directly by
+interchanging the next two blocks. On the chosen block the passing probability is
+bounded by its product given its channels. Optional stopping, moving a decision never
+to change to the last block for an upper bound, therefore costs at most the initial
+predicted product. Weighting by silence at the openings proves the claim. In
+particular, no conditioning on successful completion of the live sequence was used.
+
+For integer \(k\), \(2^k B_j(n,k)\) is the mean product of a uniform \(j\)-subset of
+\(n\) entries \(1-\eta\), \(k\) entries two, and all others one. At \(j=1\) the mean
+exceeds one if \(n\eta<k\). Otherwise all mean products are at most one by the
+elementary symmetric means inequality. Indeed replacing a largest and a smallest entry
+by their average preserves the sum and increases their product weakly, so no symmetric
+sum decreases. Iteration converges to the constant vector.
+
+Finally take independent fair first signals paired with copies in one prior and
+complements in another. Even adaptively selected single views on distinct channels are
+independent fair bits in both. In the second prior the reader can mimic every required
+pass on a substitution. Honest service in the first forces risk at least \(b\) in the
+second, attained by launching directly with probability \(b\).
+\end{proof}
+
+\begin{example}\label{ex:release-ten}
+Take \(J=100,\ M=714,\ N=700,\ b=0.9,\ \eta=1/2\), with incident caps \(1/50000\) per
+opening and \(1/2000000\) per live check, before the corresponding observation. A one
+percent target requires exactly ten available openings. Zero hazards are allowed, so
+nine fail by \(0.9B_{223}(9,7)>0.010235\). For ten, put
+\(h=10/50000+700/2000000=0.00055\). Use \(0.9/(1-h)\) as the sole launch probability.
+After launch, open ten channels, stop on any alarm, then check each object seven times
+with independent fair roles, stopping on a mismatch. Honest completion is at least
+\(0.9\). The union bound for incidents and the same product bound on the extension
+without incidents give risk at most
+\[
+       \frac{0.9}{1-h}\big(h+B_{168}(10,7)\big)<0.009337 .
+\]
+For reproducibility, start an integer array with \(a_0=1\), all other entries zero.
+Multiply its polynomial successively by \(i\) factors \(2+x\), seven factors \(1+2x\)
+and \(707-i\) factors \(1+x\). Divide \(a_j\) by \(2^{i+7}\binom{714}{j}\). Comparing
+these \(715\) fractions by cross multiplication gives maximizers \(223\) for \(i=9\)
+and \(168\) for \(i=10\).
+\end{example}
+
+Here a paired opening has a guaranteed lower bound on sensitivity on every disclosing
+channel. Section~\ref{sec:batch} examines what can be inferred when the reader of an
+audit can itself collude. The time at which it learns its role becomes part of the
+experiment.
+\section{Who learns the sampling decision?}\label{sec:batch}
+The preceding example assumes a specified sensitivity on each opening. Suppose instead that the parties who read the audit and the final comparison can cooperate with the system. What independent observation could justify a decision in that case? Here is a finite construction in which a single bit of information about a random draw changes the decision twice.
+
+\subsection{Two populations and a selector}
+There are 100 ordered releases with the commitment and stopping rules of Section~\ref{sec:release}. The approved objects are correct. Each call described below has conditional incident probability at most $10^{-10}$, with zero allowed. The joint law without incidents can be generated in advance by continuing on virtual histories. Incidents on actual calls terminate the procedure. Loss means an incident anywhere or one release of a changed object. We require completion alive with probability at least $0.9$ for honest play in the fully private case. A refusal ends the run. We require the loss bound on every pair of fixed tables, irrespective of dependence among their entries.
+
+A trusted interface has two tables, each drawn down in its own independent uniform random order, hidden until used. The first has 10,700 positions, each indicating whether a field comparison reveals its role to the reader. The second has 60,000 positions, each with two bits. The first bit indicates disclosure of the final audit role. The second indicates disclosure of the outer audit role and will be called \emph{exposure}. Fully private means all entries are zero. A role is the choice of a genuine comparison or a control. A pair of bits is displayed after both bits have been XORed with the same new private fair bit. Only equality or inequality of the pair is informative. The reader reports a single alarm bit, intended to indicate inequality.
+
+Readers can share the tables, the past and the identities of positions drawn from the permutations as they are used, subject to the concealment rules below. They cannot preview a future draw, alter the interface or see a hidden role. The operator sees the reports and its own choices, with no slot identifiers, address hints, underlying displays or other side information. The stages run in the stated order with the stated allocations. Roles may be chosen privately and adaptively. The inequalities for honest error rates hold at every history and for each corresponding input, including either branch when the branch is disclosed. The safety requirement imposes no honesty constraints on reports.
+
+\begin{enumerate}
+\item \textbf{Selector.} Up to $10^7$ times, a device reads a copy of the exposure column without consuming a position. It sends the reader a fresh uniform address hint $Y$. With probability $0.2$ it uses this address and otherwise redraws independently and uniformly, allowing coincidences. It displays one bit, privately chosen by the operator to be the exposure at the selected address, a known zero or a known one. The operator selects the role without seeing the hint. Neither party learns the actual address or whether it equals $Y$. In the base experiment neither learns the branch. The operator cannot force a redraw. Honest alarm probabilities are at most $0.335$ on zero and at least $0.665$ on one.
+\item \textbf{Outer audit.} Use 50,000 positions of the second table. A genuine display is unequal exactly when the first bit of that position is one. The alternative is a known unequal pair. An exposed position reveals the role to the reader. Honest errors in reporting equality or inequality have conditional probability at most $0.42$.
+\item \textbf{Registration and final audit.} Register the first 10,000 positions of the first table, each with an immutable genuine pair unequal exactly at disclosing positions. For the initial report one can show the genuine pair, a known equal pair or a known unequal pair. Honest errors are at most $0.1$. In the final audit every registration is revisited once in fixed order, one per remaining position of the second table. The device can show a freshly masked genuine pair or a known unequal control. The reader receives no information identifying a control from its provenance. The underlying registration stays assigned on either choice. In particular it gets no role-dependent handle. Disclosure of the role is governed by the first bit of the second position. Honest final reports are exact.
+\item \textbf{Field.} At most 700 calls use the remaining first-table positions. The interface compares the approved and pending bits or shows a known unequal control. The position determines disclosure of the role. Honest field reports are exact. As before, changing a bit precedes the check decisions for that release and is irrevocable through use.
+\end{enumerate}
+The allocations can be completed virtually after any early termination. Unused positions from an earlier stage cannot be converted into extra field checks. For the impossibility result even arbitrarily many selector calls are allowed.
+
+\begin{theorem}\label{thm:batch}
+Before seeing the selected value, the reader's optimal probability of guessing the address in the selector is $0.2+0.8/60000$ in each of the following experiments.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Who sees the branch bit & Worst unconditional loss\\
+\midrule
+Neither party & Achievable below $0.00803$\\
+Reader before reporting & Necessarily above $0.02519$\\
+Reader before and operator after reporting & Achievable below $0.0081$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row requires an authentic branch record supplied by the device at no extra hazard. In all three rows the honest service target is the same.
+\end{theorem}
+
+\begin{proof}
+In the hinted branch guessing the hint is certain to succeed. In the other branch no guess has probability above $1/60000$. Always guessing the hint attains the same average without the branch bit.
+
+\paragraph{Neither party sees the branch.}
+Launch with probability $0.91$. In the selector take $n=10^7$ calls. On each, independently assign the genuine, zero and one roles with probabilities $0.45,0.45,0.10$. Let $\hat r,\hat a,\hat c$ be their respective alarm counts divided by $n$ times the corresponding assignment probability. Require
+\[
+           \hat r-\hat a\le0.00245,\qquad \hat c-\hat a\ge0.319.
+\]
+Use $E(n,h,w)=\exp(-2nh^2/w^2)$ for a one-sided deviation by $h$ of a mean from the mean of its conditional predictions when the per-call range has length $w$. This follows by iterating the bounded-variable exponential inequality. The two ranges are $w_1=40/9$ and $w_2=110/9$. Honest rejection here costs at most $E(n,0.00245,w_1)+E(n,0.011,w_2)$.
+
+Fix the exposure fraction $z$. Given the past and a hint $y$, let $a_y,c_y$ be the reader's alarm probabilities on zero and one. Average over the hint to obtain $a,c$ and denote the genuine prediction by $r$. The independent branch contributes $0.8z(c-a)$ to $r-a$. The other branch contributes at least $-0.2z$. Thus
+\[
+                   r-a\ge z[0.8(c-a)-0.2].
+\]
+If $z>0.11$ and the average predicted difference $c-a$ is at least $0.31$, the average $r-a$ is at least $0.00528$. Otherwise the second statistic must deviate by at least $0.009$ to pass. For $z>0.11$ the pass probability is bounded by $E(n,0.00283,w_1)+E(n,0.009,w_2)$. This is a union of deviation events, with no conditioning on future predictions.
+
+In the outer audit use independent fair roles. Count as unfavorable a genuine alarm or a silent control. Stop if the unfavorable fraction exceeds $0.43$. Honest rejection costs at most $e^{-10}$. If $z\le0.11$ but more than $0.99$ of the second table discloses the final role, more than $0.88$ of the positions both disclose that role and hide the outer role. On each such position both displays are unequal, so the unfavorable probability is one half. Conditional on the position order, iterating the negative exponential moment bound and then averaging the product over sampling without replacement bounds the lower tail by that for a binomial exponential moment of mean fraction $0.44$. Here we used the symmetric means inequality from Section~\ref{sec:release}. Passing costs at most $e^{-10}$.
+
+It remains to handle tables in which at least $0.01$ of the second positions hide the final role. Ignore all initial reports. Use independent fair roles at final audit and in the field, requiring silence on genuine comparisons and alarms on controls. Make seven checks per object. The last 10,000 second positions have expected private count at least 100. The probability of fewer than 14 is at most $\exp(-100\cdot0.86^2/2)$ by the multiplicative lower tail bound, again using the product inequality. This is an unconditional statement about the permutation.
+
+On the other paths let $D$ count disclosing registrations paired to private final positions. Write $X_i=2^{l_i}$ for $l_i$ disclosing positions in field block $i$. Let $A$ denote passing the audits with at least 14 private final positions. Continue virtually on the unchanged path. Before object $i$, the predicted $X_i$ is a bounded martingale in the successive pre-commitment histories, by exchangeability of future blocks. Take the first change time $\sigma$, using the last object if none is changed. Since $A$ is already determined before field use, optional stopping gives $\mathbb E[1_A X_\sigma]=\mathbb E[1_A X_1]$. The change passes with probability at most $2^{-7}X_\sigma$ conditional on the assigned positions. Now fix both permutations, retaining all private role draws. The probability of $A$ is at most $2^{-D}$ when there are enough private final positions and zero otherwise. Each of those $D$ displays has identical law in both roles. For a fixed second order the first-table disclosing positions form a uniform subset. The product $2^{-D}X_1$ assigns a factor $1/2$ on at least 14 positions, two on seven and one elsewhere. The mean factor is at most one, hence so is the expected product. This argument does not declare an adaptively selected block independent of the audits.
+
+The three cases are alternatives. On the experiment continued without incidents take the maximum of their loss bounds, then add $h=10070700\cdot10^{-10}$ for incidents, all multiplied by $0.91$. The result is below $0.00803$. Honest completion is at least
+\[
+ 0.91[1-h-E(n,0.00245,w_1)-E(n,0.011,w_2)-e^{-10}]>0.90695.
+\]
+\paragraph{Only the reader sees the branch.}
+Use zero incidents. For a lower bound take a prior with every second position disclosing the final role, independent exposure bits of probability $0.16$ and independent first-table disclosure bits of probability $0.2$. A lower bound on average implies a lower bound for the worst fixed tables.
+
+On the hinted branch the reader inverts the displayed bit if the hint points to an exposed address and reports it faithfully otherwise. On the independent branch it alarms on zero and one with respective probabilities
+\[
+           (0.335-0.2z)/0.8,\qquad (0.665-0.2+0.2z)/0.8.
+\]
+Averaging gives control predictions $0.335$ and $0.665$ and genuine minus zero prediction $z(0.33-0.4+0.4z)$. For $z\le0.175$ this is nonpositive. Mixing with a branch-independent reader with alarm probabilities $0.335,0.665$ (difference $0.33z$) makes the genuine record have exactly the zero law. Repeat with fresh coins. This simulates the honest fully private selector for every number of calls. For larger $z$ use any behavior. Compare to the ideal simulation on all tables by paying at most $\exp(-27)$, the prior probability bound for $z>0.175$. The comparison replaces a whole stage before averaging the other stages. Conditioning the prior on a favorable exposure count would destroy its independence.
+
+In the outer audit, on unexposed positions alarm with probability $1/2$ on an unequal display. On exposed positions pass the required role. The resulting genuine and control rates are $0.42$ and $0.58$. At initial reading alarm with probability $1/2$ on a disclosing position and otherwise report faithfully. Genuine, equal and unequal rates are $0.1,0.1,0.9$. At final reading every role is disclosed, so all calls pass. Under the ideal simulation the reports have the law of a fully private honest experiment. In particular, no yet unused first position has been sampled by any of the preceding reports under this prior.
+
+Choose a uniform object to change. Report faithfully before it. On it use the role if disclosed and guess fairly otherwise. The pass probability per check is $0.6$ even conditional on the required role under the prior. On each completed honest tape with counts $k_i$, the average probability of passing the changed object is at least $0.6^7$ by convexity and $\sum_i k_i\le700$. Restoring the exceptional tables gives loss at least $0.9\cdot0.6^7-\exp(-27)>0.02519$.
+
+\paragraph{The operator receives an authentic branch record.}
+Use the first six million independent redraws in ten million calls, stopping safely on a shortfall, which has probability at most $\exp(-800000)$. Use the original role probabilities and replace the two thresholds by $0.01,0.30$. On this subsequence $r-a=z(c-a)$. It may be extended virtually to six million observations. The two honest margins are $0.01,0.03$. For $z>0.11$ split at an average predicted $c-a$ of $0.25$. Passing requires a deviation of at least $0.0175$ or $0.05$. All four exponential bounds have exponent above 60. The remaining procedure is unchanged, giving honest service above $0.9$ and loss below $0.0081$.
+\end{proof}
+
+\paragraph{Why the unobserved address matters.}
+If the reader also knows the selected address, it knows its exposure status. On exposed addresses let it alarm with probability $0.335$ on either display. On other addresses let it use $0.335$ on zero and $(0.665-0.335z)/(1-z)$ on one. For $z\le0.175$ this again gives genuine, zero and one rates $0.335,0.335,0.665$. Thus even hiding the branch cannot replace the premise about the entire observation. Likewise a self-reported branch bit need not be an authentic record. This example specifies the allocation and interface. It is neither an empirical estimate of leakage nor a lower bound against operators with additional access.
+\section{What can be inferred from an evaluation?}\label{sec:limits}
+\subsection{Relation to earlier work}
+
+\paragraph{Response sets and conflicting decisions.}
+Brand\~ao, Harrow, Lee and Peres~\cite{brandao} study testing against adversarial choices from convex sets. Modak, Bakshi, Dey and Prabhakaran~\cite{modak} study sequential adversarial binary testing. The multivariate Hellinger transform and the connection between several distributions and excluding a state are classical tools, discussed by Mishra, Nussbaum and Wilde~\cite{mishra}. In our notation the affinity in \eqref{eq:core-affinity} uses equal weights. We do not optimize a Chernoff exponent. We use a ratio with incident probability and time and test every group whose valid decision sets have empty intersection. The same group can require a simultaneous score for several states even when every pair has a common decision. The score must pay for risky tests before exclusion and tolerate a bounded number of arbitrary edits.
+
+The earlier reports~\cite{ta29,ta30} study the cost of a common reliable policy and the cost of changing laws under a uniform reliability requirement. Proposition~\ref{prop:rare} checks the scale of a specific decision in the latter model. Theorem~\ref{thm:core} instead fixes the number of states and allows the experiments themselves to vary along the asymptotic sequence, including the mass lost before a symbol can be observed. It compares information to two resources that cannot be recovered after the fact. It does not give the exact leading mean time for a fixed drift budget.
+
+\paragraph{Information and its provenance.}
+Makur and Singh~\cite[Eq.~(18)]{makur} give the prior-weighted minimum used in the private selection problem. The additional steps here are choice of the test prior, suppression of genuine disclosures, timing under an incident hazard and an audit of the underlying population. Confidence sequences for finite populations~\cite{waudby} address validity under repeated inspection. We need control of what remains available to a system that can choose a batch, including after an edited audit. The loss of identification with separate marginals is familiar in statistical matching~\cite{ahfock}. The service constraint and the timing of a purchased joint measurement determine its cost in Theorem~\ref{thm:binding-price}.
+
+\paragraph{Deciding whether to act.}
+Jarrett and van der Schaar~\cite{jarrett} consider costly, time-sensitive active sensing. Recursive inspection games~\cite{stengel} provide a precedent for strategic timing with limited inspections. Greenblatt et al.~\cite{greenblatt} and Griffin et al.~\cite{griffin} study deployment protocols against intentional subversion and the tradeoff between safety and usefulness. We take a mathematical approach to particular observation rights within that problem. Theorem~\ref{thm:release-count} identifies a finite game over private counts and publicly predictable opportunities. Theorem~\ref{thm:release-compose} prices errors that the final comparison cannot detect. The example of Section~\ref{sec:batch} makes even the reader of an audit strategic. These comparisons identify the scope of the results. They do not establish historical priority.
+
+\subsection{Using the results}
+For each proposed use, specify a pair of worlds requiring different actions and ask what evidence must still separate them when each is allowed its most favorable response. For more than two states, check for larger conflicting groups. A low estimated error on ordinary data cannot substitute for the response restrictions on which a separation argument depends.
+
+Next specify the source of the restrictions. A finite population can be sampled if the assignments and outcome records are protected and the downstream interface really consumes that population. An independent tag may be useful if it is tied to the same object. The last opportunity to change an approved object must precede the checks intended to protect it. Each is a separate condition. A successful field check of an unchanged copy says nothing about the quality of the earlier approval.
+
+Finally report both service and loss, including the probability that the investigation itself fails. There is no claim that the numerical budgets used here are feasible for deployed systems. The constructions give conditions to verify or falsify in a proposed design. A system that sees an unmodeled clue, a reviewer that can select the purported random sample, or an actuator that can change its input after the last check may invalidate the conclusion without lowering measured test accuracy.
+
+The main open issues include rates when the number of states grows, sharp bounds for a specified instance under many edits, and ways to certify a physical connection between tested and used objects with fewer trusted components. A general method of learning all admissible future responses from past behavior alone would contradict the identical-record comparison of Section~\ref{sec:intro}.
+
+\paragraph{Reproduction.}
+The release contains the complete XeLaTeX source and five standalone Python 3 checks, with their expected text outputs. The files \texttt{core.py}, \texttt{transfer.py}, \texttt{clues.py}, \texttt{binding.py} and \texttt{batch.py} cover the conflict examples, sampling calculations, erasure boundaries, joint measurements and the two finite release calculations, respectively. Run each in a fresh process with the standard library. All inputs are specified in the paper or scripts. The scripts illustrate or check finite calculations. The limiting statements depend on the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ta29} H. Liu. \emph{Sharp limits of safe sequential testing under adaptive responses}. TA-TR-2026-29, v1.0, 2026. \href{https://doi.org/10.5281/zenodo.25148176}{doi:10.5281/zenodo.25148176}.
+\bibitem{ta30} H. Liu. \emph{Rare outcomes and the price of drift in sequential testing}. TA-TR-2026-30, v1.0, 2026. \href{https://doi.org/10.5281/zenodo.25156333}{doi:10.5281/zenodo.25156333}.
+\bibitem{brandao} F. G. S. L. Brand\~ao, A. W. Harrow, J. R. Lee and Y. Peres. Adversarial hypothesis testing and a quantum Stein's lemma for restricted measurements. \href{https://arxiv.org/abs/1308.6702}{arXiv:1308.6702}.
+\bibitem{modak} E. Modak, M. Bakshi, B. K. Dey and V. M. Prabhakaran. Sequential adversarial hypothesis testing. \href{https://arxiv.org/abs/2511.10181}{arXiv:2511.10181}.
+\bibitem{mishra} H. K. Mishra, M. Nussbaum and M. M. Wilde. On the optimal error exponents for classical and quantum antidistinguishability. \href{https://arxiv.org/abs/2309.03723}{arXiv:2309.03723}.
+\bibitem{makur} A. Makur and J. Singh. Doeblin coefficients and related measures. \href{https://arxiv.org/abs/2309.08475}{arXiv:2309.08475}.
+\bibitem{waudby} I. Waudby-Smith and A. Ramdas. Confidence sequences for sampling without replacement. \emph{NeurIPS}, 2020. \href{https://arxiv.org/abs/2006.04347}{arXiv:2006.04347}.
+\bibitem{ahfock} D. Ahfock, S. Pyne, S. X. Lee and G. J. McLachlan. Partial identification in the statistical matching problem. \emph{Computational Statistics \& Data Analysis}, 2016. \href{https://doi.org/10.1016/j.csda.2016.06.005}{doi:10.1016/j.csda.2016.06.005}.
+\bibitem{jarrett} D. Jarrett and M. van der Schaar. Inverse active sensing: Modeling and understanding timely decision-making. \href{https://proceedings.mlr.press/v119/jarrett20a.html}{\emph{PMLR} 119, 4713--4723}, 2020.
+\bibitem{stengel} B. von Stengel. Recursive inspection games. \href{https://arxiv.org/abs/1412.0129}{arXiv:1412.0129}.
+\bibitem{greenblatt} R. Greenblatt, B. Shlegeris, K. Sachan and F. Roger. AI control: Improving safety despite intentional subversion. \href{https://arxiv.org/abs/2312.06942}{arXiv:2312.06942}.
+\bibitem{griffin} C. Griffin, L. Thomson, B. Shlegeris and A. Abate. Games for AI control: Models of safety evaluations of AI deployment protocols. \href{https://arxiv.org/abs/2409.07985}{arXiv:2409.07985}.
+\end{thebibliography}
+\end{document}

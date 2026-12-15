@@ -1,0 +1,6 @@
+Channel A best guess=49/50 p*=1/100
+Channel B best guess=49/50 p*=0
+Endpoint comparisons = 6820
+B=95 unlimited waiting incident probability=0.009553601228
+B=96 unlimited waiting incident probability=0.009652636063
+95 erasures including audit, upper bound=0.009563601278

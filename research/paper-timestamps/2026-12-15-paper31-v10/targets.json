@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-15-paper31-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-31",
+      "record_id": 25219474,
+      "doi": "10.5281/zenodo.25219474",
+      "version": "1.0",
+      "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+      "receipt_path": "research/limits-of-evaluating-superintelligence/publication-record.json",
+      "pdfs": [
+        {
+          "name": "limits-of-evaluating-superintelligence-v1.0.pdf",
+          "bytes": 274756,
+          "sha256": "993955dff70c300de4d8e60fc2ca7e3fc3dd4dbee512c88c10785b727cdb9a47",
+          "role": "Complete English mathematical preprint"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "state": "PUBLISHED_AND_PUBLIC_READBACK_PASS",
+  "report_number": "TA-TR-2026-31",
+  "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+  "version": "1.0",
+  "record_id": 25219474,
+  "doi": "10.5281/zenodo.25219474",
+  "record_url": "https://zenodo.org/records/25219474",
+  "submitted": true,
+  "file_count": 19,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 1475,
+      "sha256": "b9518d014f5ee1b9440915108576e82fbd9da58dd0fc75a8a28c09d44f42b26a",
+      "public_url": "https://zenodo.org/api/records/25219474/files/AUDIT-RECEIPT.json/content"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1389,
+      "sha256": "f389480c0a0febe792ce9455a9cb059db9b8f6ab797e1905d07ff0afaff43d5e",
+      "public_url": "https://zenodo.org/api/records/25219474/files/README-LICENSE.txt/content"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 3226,
+      "sha256": "1f9022e5e45d2c24a27075c8bf2f52f6e4431de0409a942ff4a1c7d3c4cbe916",
+      "public_url": "https://zenodo.org/api/records/25219474/files/REVIEW-AND-SOURCES.md/content"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1491,
+      "sha256": "e83c8502967b75d1ea75399f53f2dc3de46361cb05ad10f16d74d06eef410d33",
+      "public_url": "https://zenodo.org/api/records/25219474/files/SHA256SUMS.txt/content"
+    },
+    {
+      "name": "batch.py",
+      "bytes": 2229,
+      "sha256": "0cf51a81d3013038641c56c7087c9ea02e3dcc6b82e474fa2ab0a017b1d379cc",
+      "public_url": "https://zenodo.org/api/records/25219474/files/batch.py/content"
+    },
+    {
+      "name": "batch.txt",
+      "bytes": 268,
+      "sha256": "baab017e3db27fe386547c0e1e5e421473792231397d1a2c77786219e6405c09",
+      "public_url": "https://zenodo.org/api/records/25219474/files/batch.txt/content"
+    },
+    {
+      "name": "binding.py",
+      "bytes": 2320,
+      "sha256": "bb39cbfe2d21cd4294182c4a99ad85bde3664cf4e9433af23fe4483851358b1e",
+      "public_url": "https://zenodo.org/api/records/25219474/files/binding.py/content"
+    },
+    {
+      "name": "binding.txt",
+      "bytes": 221,
+      "sha256": "b613688e2c1e3991b40f634aeae1d8defa56a9e3cd1b64c4fb02f30a8146392c",
+      "public_url": "https://zenodo.org/api/records/25219474/files/binding.txt/content"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 470,
+      "sha256": "65bdced6abb94748700cb56e1d43ea7e5fdb9332f1943f895bbd67e973318cda",
+      "public_url": "https://zenodo.org/api/records/25219474/files/citation.bib/content"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 552,
+      "sha256": "b749f4ed1ebf18cebfccdb618c50924f9044fe04de7f6ba95fa5d4a83dd1f52b",
+      "public_url": "https://zenodo.org/api/records/25219474/files/citation.csl.json/content"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 322,
+      "sha256": "0552f3c8a866344c529efbfce0a0c72aa2006f9c011f96aa3a5d78d16dc70591",
+      "public_url": "https://zenodo.org/api/records/25219474/files/citation.ris/content"
+    },
+    {
+      "name": "clues.py",
+      "bytes": 2156,
+      "sha256": "8ef734607f3cefe891a1caeeb2795620aa29193ee2b34a405e3341eba1c07d31",
+      "public_url": "https://zenodo.org/api/records/25219474/files/clues.py/content"
+    },
+    {
+      "name": "clues.txt",
+      "bytes": 270,
+      "sha256": "239ccdf9b3f1c7550576604bcae450d256acb0c771d8f8ea3e13a858aeec8607",
+      "public_url": "https://zenodo.org/api/records/25219474/files/clues.txt/content"
+    },
+    {
+      "name": "core.py",
+      "bytes": 2459,
+      "sha256": "cd876de1c0649a29e844ffd2b88760f28ef11e48afd90c717feee18f56bf1759",
+      "public_url": "https://zenodo.org/api/records/25219474/files/core.py/content"
+    },
+    {
+      "name": "core.txt",
+      "bytes": 406,
+      "sha256": "604b93b7f6116c0e47930c29e613804635022ecaa7dbdc82710aa6b355cc018a",
+      "public_url": "https://zenodo.org/api/records/25219474/files/core.txt/content"
+    },
+    {
+      "name": "limits-of-evaluating-superintelligence-v1.0.pdf",
+      "bytes": 274756,
+      "sha256": "993955dff70c300de4d8e60fc2ca7e3fc3dd4dbee512c88c10785b727cdb9a47",
+      "public_url": "https://zenodo.org/api/records/25219474/files/limits-of-evaluating-superintelligence-v1.0.pdf/content"
+    },
+    {
+      "name": "limits-of-evaluating-superintelligence-v1.0.tex",
+      "bytes": 126891,
+      "sha256": "5c541c839e792a87ae23ed466b08fec313021dd1eae3b193e6f5844bc979292e",
+      "public_url": "https://zenodo.org/api/records/25219474/files/limits-of-evaluating-superintelligence-v1.0.tex/content"
+    },
+    {
+      "name": "transfer.py",
+      "bytes": 1903,
+      "sha256": "7a4b22c1942315625eff42c7947de6bffc9df597bda4c94d996ef17fb95268a0",
+      "public_url": "https://zenodo.org/api/records/25219474/files/transfer.py/content"
+    },
+    {
+      "name": "transfer.txt",
+      "bytes": 367,
+      "sha256": "f6b1fc57801dbf7f39024a196b028381310bcb677f243e247cfd328f5b610fec",
+      "public_url": "https://zenodo.org/api/records/25219474/files/transfer.txt/content"
+    }
+  ],
+  "expected_manifest_sha256": "108c95e2fce2850fe70406238810497a21009e017e8d084fbe1ef245c7485ff8",
+  "public_readback_authenticated": false,
+  "public_file_readback_pass": true,
+  "doi_resolution_pass": true,
+  "doi_resolver": {
+    "state": "RESOLVER_PASS",
+    "http_status": 200,
+    "final_url": "https://zenodo.org/records/25219474",
+    "matches_record": true
+  },
+  "source_commit": "494bfd226a9c61cc0f9606aa1ca7fb1030add581",
+  "workflow_run_id": "49448788631",
+  "prior_doi_records_modified": false,
+  "bitcoin_originals_modified": false,
+  "peer_reviewed": false,
+  "global_originality_certified": false,
+  "manuscript_language": "eng",
+  "public_description_contact": true,
+  "orcid_status": "PENDING_VERIFICATION",
+  "landing_contact": "PASS",
+  "openalex": "PENDING_INDEXING"
+}

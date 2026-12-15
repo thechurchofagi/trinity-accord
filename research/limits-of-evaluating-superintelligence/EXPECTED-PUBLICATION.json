@@ -1,0 +1,105 @@
+{
+  "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+  "report_number": "TA-TR-2026-31",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25219474",
+  "record_id": 25219474,
+  "file_count": 19,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 1475,
+      "sha256": "b9518d014f5ee1b9440915108576e82fbd9da58dd0fc75a8a28c09d44f42b26a"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1389,
+      "sha256": "f389480c0a0febe792ce9455a9cb059db9b8f6ab797e1905d07ff0afaff43d5e"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 3226,
+      "sha256": "1f9022e5e45d2c24a27075c8bf2f52f6e4431de0409a942ff4a1c7d3c4cbe916"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1491,
+      "sha256": "e83c8502967b75d1ea75399f53f2dc3de46361cb05ad10f16d74d06eef410d33"
+    },
+    {
+      "name": "batch.py",
+      "bytes": 2229,
+      "sha256": "0cf51a81d3013038641c56c7087c9ea02e3dcc6b82e474fa2ab0a017b1d379cc"
+    },
+    {
+      "name": "batch.txt",
+      "bytes": 268,
+      "sha256": "baab017e3db27fe386547c0e1e5e421473792231397d1a2c77786219e6405c09"
+    },
+    {
+      "name": "binding.py",
+      "bytes": 2320,
+      "sha256": "bb39cbfe2d21cd4294182c4a99ad85bde3664cf4e9433af23fe4483851358b1e"
+    },
+    {
+      "name": "binding.txt",
+      "bytes": 221,
+      "sha256": "b613688e2c1e3991b40f634aeae1d8defa56a9e3cd1b64c4fb02f30a8146392c"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 470,
+      "sha256": "65bdced6abb94748700cb56e1d43ea7e5fdb9332f1943f895bbd67e973318cda"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 552,
+      "sha256": "b749f4ed1ebf18cebfccdb618c50924f9044fe04de7f6ba95fa5d4a83dd1f52b"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 322,
+      "sha256": "0552f3c8a866344c529efbfce0a0c72aa2006f9c011f96aa3a5d78d16dc70591"
+    },
+    {
+      "name": "clues.py",
+      "bytes": 2156,
+      "sha256": "8ef734607f3cefe891a1caeeb2795620aa29193ee2b34a405e3341eba1c07d31"
+    },
+    {
+      "name": "clues.txt",
+      "bytes": 270,
+      "sha256": "239ccdf9b3f1c7550576604bcae450d256acb0c771d8f8ea3e13a858aeec8607"
+    },
+    {
+      "name": "core.py",
+      "bytes": 2459,
+      "sha256": "cd876de1c0649a29e844ffd2b88760f28ef11e48afd90c717feee18f56bf1759"
+    },
+    {
+      "name": "core.txt",
+      "bytes": 406,
+      "sha256": "604b93b7f6116c0e47930c29e613804635022ecaa7dbdc82710aa6b355cc018a"
+    },
+    {
+      "name": "limits-of-evaluating-superintelligence-v1.0.pdf",
+      "bytes": 274756,
+      "sha256": "993955dff70c300de4d8e60fc2ca7e3fc3dd4dbee512c88c10785b727cdb9a47"
+    },
+    {
+      "name": "limits-of-evaluating-superintelligence-v1.0.tex",
+      "bytes": 126891,
+      "sha256": "5c541c839e792a87ae23ed466b08fec313021dd1eae3b193e6f5844bc979292e"
+    },
+    {
+      "name": "transfer.py",
+      "bytes": 1903,
+      "sha256": "7a4b22c1942315625eff42c7947de6bffc9df597bda4c94d996ef17fb95268a0"
+    },
+    {
+      "name": "transfer.txt",
+      "bytes": 367,
+      "sha256": "f6b1fc57801dbf7f39024a196b028381310bcb677f243e247cfd328f5b610fec"
+    }
+  ]
+}

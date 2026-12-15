@@ -1,7 +1,7 @@
 {
   "schema": "trinityaccord.research-boundary.v1",
   "version": "1.9",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-15",
   "status": "active_non_amending_relation_map",
   "canonical_authority": "three Bitcoin Originals only",
   "human_readable": "/research/research-boundary/",
@@ -775,6 +775,24 @@
       ],
       "classification_reason": "This mathematical preprint quantifies the cost of varying response laws in sequential testing.",
       "evidence_limit": "The time bounds concern fixed finite models with unrestricted experimental access in the vanishing-error limit. The worst-case construction varies the model with the budget. The results do not certify any particular AI system."
+    },
+    {
+      "report": "TA-TR-2026-31",
+      "layer": "L4",
+      "relation": "adjacent_research",
+      "independent_corroboration": false,
+      "canonical": false,
+      "amends_canon": false,
+      "authoritative_interpretation": false,
+      "topic": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+      "index_entry": "/research/#limits-of-evaluating-superintelligence",
+      "method_types": [
+        "analytic_mathematical_proof",
+        "explicit_construction",
+        "finite_implementation_checks"
+      ],
+      "classification_reason": "This mathematical preprint studies evaluation and release decisions with adaptive responses and limited observation rights.",
+      "evidence_limit": "The results are conditional on stated measurement, sampling and commitment assumptions. They do not certify a deployed system."
     }
   ],
   "independent_external_scholarship": [],
@@ -847,8 +865,12 @@
     "catalog_refresh_20261213_ta30": {
       "scope": "Added TA-TR-2026-30 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
       "catalog": "/api/research-catalog.v1.json"
+    },
+    "catalog_refresh_20261215_ta31": {
+      "scope": "Added TA-TR-2026-31 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
+      "catalog": "/api/research-catalog.v1.json"
     }
   },
   "catalog": "/api/research-catalog.v1.json",
-  "distinct_research_works": 41
+  "distinct_research_works": 42
 }
