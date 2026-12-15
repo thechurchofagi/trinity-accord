@@ -1,0 +1,4 @@
+Separate checks, loss lower bound=0.803363235840
+Independent noise, honest completion lower bound=0.9099
+Independent noise, loss upper bound=0.002141142898
+Unrestricted dependence, u=1/50, loss lower bound=0.164634473801

@@ -1,0 +1,7 @@
+hidden upper 0.00802580870
+honest completion lower 0.90695478088
+reader only lower 0.02519424000
+controller also upper 0.00802580870
+Openings, maximizer, bound 9 223 0.01023587039
+Openings, maximizer, bound 10 168 0.00933655435
+Ordered family ratio upper bound 100/97

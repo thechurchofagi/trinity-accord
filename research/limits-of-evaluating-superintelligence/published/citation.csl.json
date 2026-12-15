@@ -1,0 +1,26 @@
+{
+  "type": "report",
+  "id": "TA-TR-2026-31",
+  "author": [
+    {
+      "family": "Liu",
+      "given": "Hongju"
+    }
+  ],
+  "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+  "publisher": "Zenodo",
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        12,
+        15
+      ]
+    ]
+  },
+  "number": "TA-TR-2026-31",
+  "version": "1.0",
+  "DOI": "10.5281/zenodo.25219474",
+  "URL": "https://doi.org/10.5281/zenodo.25219474",
+  "note": "Independent researcher, Shenzhen, China"
+}

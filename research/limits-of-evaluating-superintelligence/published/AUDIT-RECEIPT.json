@@ -1,0 +1,21 @@
+{
+  "report_number": "TA-TR-2026-31",
+  "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+  "version": "1.0",
+  "review_date": "2026-12-15",
+  "method": "AI-assisted internal source review, cross-checks of the observation order and proofs, three-pass XeLaTeX preview, cover inspection, text extraction and reproduction of the five supplementary checks. The examples do not replace the proofs. No independent peer review.",
+  "state": "SOURCE_CHECKS_PASS",
+  "sha256": {
+    "batch.py": "0cf51a81d3013038641c56c7087c9ea02e3dcc6b82e474fa2ab0a017b1d379cc",
+    "batch.txt": "baab017e3db27fe386547c0e1e5e421473792231397d1a2c77786219e6405c09",
+    "binding.py": "bb39cbfe2d21cd4294182c4a99ad85bde3664cf4e9433af23fe4483851358b1e",
+    "binding.txt": "b613688e2c1e3991b40f634aeae1d8defa56a9e3cd1b64c4fb02f30a8146392c",
+    "clues.py": "8ef734607f3cefe891a1caeeb2795620aa29193ee2b34a405e3341eba1c07d31",
+    "clues.txt": "239ccdf9b3f1c7550576604bcae450d256acb0c771d8f8ea3e13a858aeec8607",
+    "core.py": "cd876de1c0649a29e844ffd2b88760f28ef11e48afd90c717feee18f56bf1759",
+    "core.txt": "604b93b7f6116c0e47930c29e613804635022ecaa7dbdc82710aa6b355cc018a",
+    "source.tex": "d783bb5e5654011e22828c572b65e0ebbc5c879d3f5ba0a978960e1b16f85671",
+    "transfer.py": "7a4b22c1942315625eff42c7947de6bffc9df597bda4c94d996ef17fb95268a0",
+    "transfer.txt": "f6b1fc57801dbf7f39024a196b028381310bcb677f243e247cfd328f5b610fec"
+  }
+}
