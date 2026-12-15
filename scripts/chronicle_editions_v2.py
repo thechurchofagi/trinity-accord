@@ -163,6 +163,7 @@ KNOWN_DOCUMENT_RX = {
 }
 
 SENTENCE_RE = re.compile(r"(?<=[.!?。！？])\s+")
+KOREA_ACT_HEADING = "NFT 제목:\n\nASIMilestones: Korea's AI Act - A Global Blueprint (한국 AI 법안 - 글로벌 청사진)"
 
 
 def fail(message: str) -> None:
@@ -242,7 +243,43 @@ def looks_like_large_document_block(block: str) -> bool:
     )
 
 
+def classify_korea_act(description: str) -> tuple[list[dict], list[str]]:
+    """The recovered #76 repeats its Korean record after the song, then appends EU material."""
+    core, marker, rest = description.partition("\n\n노래:\n\n")
+    song, repeated_heading, rest = rest.partition("\n\n" + KOREA_ACT_HEADING)
+    repeated, _, appendix = rest.partition("\n" + "-" * 43 + "\n")
+    if not marker or not repeated_heading or not song or KOREA_ACT_HEADING + repeated != core:
+        fail("unexpected Korean record or repeat in Chronicle #76")
+    note, _, eu_text = appendix.partition("\n")
+    if "EU AI Act 全文铸造" not in note or "REGULATION (EU) 2024/1689" not in eu_text:
+        fail("missing EU appendix boundary in Chronicle #76")
+
+    # Keep the author's Chinese transition in the reading edition. Only the
+    # second copy and the English appendix are omitted from the short edition.
+    items = []
+    for kind, part, duplicate in [
+        ("core", core, False),
+        ("creative", marker + song, False),
+        ("core", core, True),
+        ("core", note, False),
+        ("embedded", eu_text, False),
+    ]:
+        for block in split_blocks(part):
+            items.append({
+                "index": len(items),
+                "text": block,
+                "kind": kind,
+                "duplicate": duplicate,
+                "personal": kind == "core" and block.startswith(
+                    ("창작 과정", "미래 가치에 대한 저자의 노트", "창작자")
+                ),
+            })
+    return items, [first_line(song)]
+
+
 def classify_blocks(description: str) -> tuple[list[dict], list[str]]:
+    if description.startswith(KOREA_ACT_HEADING):
+        return classify_korea_act(description)
     blocks = split_blocks(description)
     classified: list[dict] = []
     mode = "core"
@@ -296,7 +333,7 @@ def select_indices(items: list[dict], predicate, limit: int, already: set[int] |
     total = 0
     for item in items:
         idx = item["index"]
-        if idx in used or not predicate(item):
+        if idx in used or item.get("duplicate") or not predicate(item):
             continue
         size = len(item["text"])
         if chosen and total + size > limit:
@@ -337,6 +374,9 @@ def render_selected(items: list[dict], indices: list[int], limit: int) -> str:
 
 
 def detect_document_titles(text: str) -> list[str]:
+    if (text.startswith("On 1 August 2024, the European Artificial Intelligence Act")
+            and "REGULATION (EU) 2024/1689" in text):
+        return ["EU AI Act overview", "Regulation (EU) 2024/1689"]
     titles = [label for label, rx in KNOWN_DOCUMENT_RX.items() if rx.search(text)]
     for line_raw in text.splitlines():
         line = clean_inline(line_raw)
@@ -372,6 +412,8 @@ def detect_categories(classified: list[dict], creative_titles: list[str]) -> lis
 
 
 def detect_language(text: str) -> str:
+    if text.startswith(KOREA_ACT_HEADING):
+        return "ko_zh_en"
     zh = len(re.findall(r"[\u4e00-\u9fff]", text))
     en = len(re.findall(r"[A-Za-z]", text))
     if not zh and not en:

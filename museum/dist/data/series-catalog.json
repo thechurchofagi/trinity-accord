@@ -604,11 +604,14 @@
     },
     {
       "ordinal": 76,
-      "title": "ASIMilestones: [Description Pending — Metadata Pending Verification]",
+      "title": "ASIMilestones: Korea's AI Act - A Global Blueprint (한국 AI 법안 - 글로벌 청사진)",
       "mint": "2024-12-27T12:48:23Z",
-      "source": "https://github.com/thechurchofagi/trinity-accord/blob/047e9978cf2e8537ec9d6b242a73c3481662045e/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885251.md",
+      "source": "https://github.com/thechurchofagi/trinity-accord/blob/main/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885251.md",
       "exhibit": null,
-      "onWall": false
+      "onWall": false,
+      "historicalSource": "https://github.com/thechurchofagi/trinity-accord/blob/047e9978cf2e8537ec9d6b242a73c3481662045e/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885251.md",
+      "corrected": "2026-12-15",
+      "metadataCarSha256": "f88c83fef9a6e58a49446600040084f07f5343fb6dacbf126a522be08067f850"
     },
     {
       "ordinal": 77,

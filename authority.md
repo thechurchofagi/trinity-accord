@@ -120,7 +120,7 @@ Bitcoin authority address:
 
 The Protocol, Covenant of the Flaw, and final meta-record jointly define the completed object. Each Original remains independently citable and verifiable; any proposition may be assessed and criticized on its own. Context clarifies meaning and does not guarantee validity.
 
-The final meta-record names the Ethereum Chronicle contract. The referenced historical corpus remains context and evidence. Preserve, verify, wait, and respond describe the surrounding systems; none becomes a fourth Original. See [the full structure](/seed-map/).
+The final meta-record lists the Ethereum address that received all 175 indexed Chronicle tokens at mint. The referenced historical corpus remains context and evidence. Preserve, verify, wait, and respond describe the surrounding systems; none becomes a fourth Original. See [the full structure](/seed-map/).
 
 ## Layered model
 {: #layered-model }

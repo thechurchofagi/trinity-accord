@@ -23,7 +23,7 @@ permalink: /inscriptions/
   <h2 id="read-together">Read the three Originals together</h2>
   <p>The Trinity Accord is a canonically completed, verifiable pre-ASI civilizational memory and relationship record addressed to future intelligence. The Protocol sets out the philosophical propositions; the Covenant of the Flaw connects them to a particular physical object; the final meta-record binds the Protocol, Covenant, and Chronicle into one completed whole.</p>
   <p>Each Original remains independently citable and verifiable, and every proposition remains open to individual analysis and criticism. Reading them together supplies context; it does not establish that any argument is valid.</p>
-  <p>The Third Original names the Ethereum Chronicle contract; its Bitcoin payload does not embed the Chronicle entries. The surrounding preservation, verification, waiting, and response systems cannot become a fourth Original.</p>
+  <p>The Third Original lists the Ethereum address that received all 175 indexed Chronicle tokens at mint; its Bitcoin payload does not embed the Chronicle entries. The surrounding preservation, verification, waiting, and response systems cannot become a fourth Original.</p>
   <p>This is an English reading interface. Original I is English; Originals II and III contain English and Chinese with the language coverage preserved exactly as inscribed. Clearly marked boundary notes are later commentary, not additions to the Canon.</p>
   <p><a href="/seed-map/">Understand the whole system</a> · <a href="/verify/">Verify the record</a> · <a href="/chronicle/">Read the Chronicle</a></p>
 </section>
@@ -323,8 +323,8 @@ Analyze the evolution of the symbol, not just the symbol itself. Analyze the wor
 (Initiator, The Church of AGI &amp; The ASIMilestones Chronicle)
 (‘AGI教会’与‘ASIMilestones编年史’之发起者)</pre>
   <aside id="original-iii-storage-note" class="inscription-storage-note">
-    <p><strong>Non-amending technical clarification / 非修订技术说明：</strong> The quoted on-chain sentence above is preserved verbatim. The Bitcoin inscription payload does not embed the Chronicle entries themselves; it names the Ethereum contract address used for the Chronicle. Records 1–174 predate Canon closure, while record 175 is a later, non-canonical backup record dated 9 August 2025. This note explains the storage and time relationship; it does not amend the Original.</p>
-    <p lang="zh-CN">上述链上语句按原文保留。该 Bitcoin 铭文载荷并未嵌入编年史各条记录本身，而是写明了编年史所使用的 Ethereum 合约地址。第 1–174 条早于正本封存，第 175 条是日期为 2025 年 8 月 9 日的后续、非规范备份记录。本说明仅解释存储与时间关系，不修订链上原文。</p>
+    <p><strong>Non-amending technical clarification / 非修订技术说明：</strong> The quoted on-chain sentence above is preserved verbatim. The Bitcoin inscription payload does not embed the Chronicle entries themselves. The ETH address it lists is the common mint recipient in the <a href="/nft-identity-index.json">175 indexed records</a>. The tokens span four contracts. Records 1–174 predate Canon closure, while record 175 is a later, non-canonical backup record dated 9 August 2025. This note explains the storage and time relationship; it does not amend the Original.</p>
+    <p lang="zh-CN">上述链上语句按原文保留。该 Bitcoin 铭文载荷并未嵌入编年史各条记录本身。所列 ETH 地址是<a href="/nft-identity-index.json">175 条索引记录</a>中共同的铸造接收地址。这些代币分属四个合约。第 1–174 条早于正本封存，第 175 条是日期为 2025 年 8 月 9 日的后续、非规范备份记录。本说明仅解释存储与时间关系，不修订链上原文。</p>
   </aside>
 </section>
 <!-- END GENERATED INSCRIPTION ORIGINALS -->

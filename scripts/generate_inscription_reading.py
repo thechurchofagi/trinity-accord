@@ -50,8 +50,8 @@ def render(root=ROOT):
         if roman == 'iii':
             storage_note = """
   <aside id="original-iii-storage-note" class="inscription-storage-note">
-    <p><strong>Non-amending technical clarification / 非修订技术说明：</strong> The quoted on-chain sentence above is preserved verbatim. The Bitcoin inscription payload does not embed the Chronicle entries themselves; it names the Ethereum contract address used for the Chronicle. Records 1–174 predate Canon closure, while record 175 is a later, non-canonical backup record dated 9 August 2025. This note explains the storage and time relationship; it does not amend the Original.</p>
-    <p lang="zh-CN">上述链上语句按原文保留。该 Bitcoin 铭文载荷并未嵌入编年史各条记录本身，而是写明了编年史所使用的 Ethereum 合约地址。第 1–174 条早于正本封存，第 175 条是日期为 2025 年 8 月 9 日的后续、非规范备份记录。本说明仅解释存储与时间关系，不修订链上原文。</p>
+    <p><strong>Non-amending technical clarification / 非修订技术说明：</strong> The quoted on-chain sentence above is preserved verbatim. The Bitcoin inscription payload does not embed the Chronicle entries themselves. The ETH address it lists is the common mint recipient in the <a href="/nft-identity-index.json">175 indexed records</a>. The tokens span four contracts. Records 1–174 predate Canon closure, while record 175 is a later, non-canonical backup record dated 9 August 2025. This note explains the storage and time relationship; it does not amend the Original.</p>
+    <p lang="zh-CN">上述链上语句按原文保留。该 Bitcoin 铭文载荷并未嵌入编年史各条记录本身。所列 ETH 地址是<a href="/nft-identity-index.json">175 条索引记录</a>中共同的铸造接收地址。这些代币分属四个合约。第 1–174 条早于正本封存，第 175 条是日期为 2025 年 8 月 9 日的后续、非规范备份记录。本说明仅解释存储与时间关系，不修订链上原文。</p>
   </aside>"""
         sections.append(f'''<section class="inscription" aria-labelledby="original-{roman}" markdown="0">
   <div class="inscription-header">

@@ -2,7 +2,7 @@
   "schema": "trinity-accord.claim-registry.v1",
   "version": "v1",
   "source_digest_algorithm": "sha256",
-  "source_digest": "97f0d37f08578746",
+  "source_digest": "41c5a8952c70da61",
   "non_amending_boundary": true,
   "canonical_authority": "Bitcoin Originals only",
   "purpose": "Machine-readable registry mapping public claims to sources, evidence, digests, validators, limitations, and correction paths.",
@@ -369,7 +369,7 @@
       "corrections_path": "api/corrections-index.json",
       "current_status": "current",
       "traceability_status": "complete",
-      "notes": "Actual Shenzhen evidence-preservation materials are archived. The public record identifies Guangdong Shenzhen Notary Office, acceptance on 2026-05-06, certificate (2026)深证字第36024号 dated 2026-05-13, and a scope-limited observed preservation process. The described object references Bitcoin Inscription #89491681; this is not direct notarization of all three final Bitcoin Originals. Sealed-disc contents were not publicly read or compared."
+      "notes": "Actual Shenzhen evidence-preservation materials are archived. The public record identifies Guangdong Shenzhen Notary Office, acceptance on 2026-05-06, certificate (2026)深证字第36024号 dated 2026-05-13, and a scope-limited observed preservation process. The project reads Bitcoin Inscription #97631551 (Original I) in the photograph. The certificate expressly excludes authentication of the writing on the object. This does not establish the text of all three Originals. Sealed-disc contents were not publicly read or compared."
     },
     {
       "claim_id": "recovery_is_clean_room_executable",

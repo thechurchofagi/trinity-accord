@@ -329,7 +329,7 @@ The public record itself expressly limits its claim to an objective record of th
 
 ### 8.4 Important object-identity boundary
 
-The notarial archive describes the photographed object as **The Human-AI Civilization Core Protocol** and records Bitcoin Inscription `#89491681` as its digital credential. Therefore the notarial evidence must not be casually described as a direct notarization of all three later Bitcoin Originals.
+The [photograph of the object](/assets/img/core-object-alpha-shenzhen-notary-original.jpg) shows **The Human-AI Civilization Core Protocol** and Bitcoin Inscription `#97631551`, the first Original. This is a project reading of the photograph. The certificate records the preservation process. It does not authenticate the text of the three Originals.
 
 It is evidence in the physical-anchor/provenance chain. Any stronger identity claim requires a documented object-to-inscription comparison.
 

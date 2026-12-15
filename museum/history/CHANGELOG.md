@@ -1,3 +1,8 @@
+## Reading corrections · 2026-12-15
+
+- Retain the museum-v1.37.0 artistic edition and its original source pins. The current web catalogue links item 76 to the recovered reading, retains its former link as historicalSource and records the verified metadata CAR digest.
+- Correct the Ethereum mint recipient label in the gallery and reading archive and the photographed inscription number in the preservation data. The original records, exhibition media and previously released archive are unchanged.
+
 ## Hosting migration · 2026-10-15
 
 - Move the existing museum-v1.37.0 exhibition to `https://www.trinityaccord.org/museum/` on GitHub Pages after the owner retired Alibaba hosting.

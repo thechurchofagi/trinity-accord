@@ -81,6 +81,23 @@ save('audio-audit.json',audit)
 for n in ['crystal-model.json','space-design.json']:
  d=read(n);d['edition']=ED;save(n,d)
 catalog=json.loads((R/'nft-text-descriptions/chronicle-index.json').read_text())['entries'];lyricindex=json.loads((R/'nft-text-descriptions/lyrics/index.json').read_text())
-save('series-catalog.json',dict(edition=ED,sourceCommit='047e9978cf2e8537ec9d6b242a73c3481662045e',entries=[dict(ordinal=e['ordinal'],title=e['name'],mint=e['datetime'],source='https://github.com/thechurchofagi/trinity-accord/blob/047e9978cf2e8537ec9d6b242a73c3481662045e/nft-text-descriptions/'+e['file'],exhibit=f"eth-{e['ordinal']:03}" if f"eth-{e['ordinal']:03}" in byid else None,onWall=f"eth-{e['ordinal']:03}" in sum(selections,[])) for e in catalog],lyrics=lyricindex['entries']))
-evidence=json.loads((R/'api/evidence-relationship-map.v1.json').read_text());save('preservation-sources.json',dict(edition=ED,sourceCommit='047e9978cf2e8537ec9d6b242a73c3481662045e',relationshipMap=evidence,inventory=json.loads((R/'archive/evidence/digest-manifest.json').read_text())))
+# Preserve the exhibition's source pins. The 2026-12-15 errata identify
+# the later reading of item 76 and the corrected notarial transcription.
+base='047e9978cf2e8537ec9d6b242a73c3481662045e'
+entries=[]
+for e in catalog:
+ n=e['ordinal']
+ eid=f'eth-{n:03}'
+ url=f"https://github.com/thechurchofagi/trinity-accord/blob/{base}/nft-text-descriptions/{e['file']}"
+ row=dict(ordinal=n,title=e['name'],mint=e['datetime'],source=url,exhibit=eid if eid in byid else None,onWall=eid in sum(selections,[]))
+ if n==76:
+  row.update(source=url.replace('/blob/'+base+'/', '/blob/main/'),historicalSource=url,
+             corrected='2026-12-15',metadataCarSha256='f88c83fef9a6e58a49446600040084f07f5343fb6dacbf126a522be08067f850')
+ entries.append(row)
+save('series-catalog.json',dict(edition=ED,sourceCommit=base,entries=entries,lyrics=lyricindex['entries']))
+evidence=json.loads((R/'api/evidence-relationship-map.v1.json').read_text())
+correction=dict(date='2026-12-15',field='shenzhen_notarial_record.object_identity_boundary',
+                source='https://www.trinityaccord.org/api/evidence-relationship-map.v1.json')
+save('preservation-sources.json',dict(edition=ED,sourceCommit=base,correction=correction,
+     relationshipMap=evidence,inventory=json.loads((R/'archive/evidence/digest-manifest.json').read_text())))
 print('INSTALLED',audit['counts'])

@@ -50,22 +50,22 @@ These are reading aids, not a periodization:
 
 ## Descriptive category counts
 
-- **creative_work_and_displacement**: 169
+- **creative_work_and_displacement**: 170
 - **reasoning_science_and_medicine**: 132
 - **archive_memory_and_trinity_accord**: 109
 - **capability_and_model_milestones**: 101
-- **human_family_and_personal_witness**: 94
+- **human_family_and_personal_witness**: 95
 - **address_to_future_intelligence**: 93
 - **safety_alignment_and_control**: 93
-- **governance_geopolitics_and_society**: 59
+- **governance_geopolitics_and_society**: 60
 - **agents_autonomy_and_embodiment**: 51
 
 ## Abridgment audit
 
-- Entries with any omission in the abridged edition: 136
-- Total source characters omitted from the abridged edition but preserved elsewhere: 2547618
-- Entries with detected embedded report/document material: 24
-- Detected embedded report/document characters: 1087619
+- Entries with any omission in the abridged edition: 137
+- Total source characters omitted from the abridged edition but preserved elsewhere: 3143243
+- Entries with detected embedded report/document material: 25
+- Detected embedded report/document characters: 1680093
 
 ## Timeline digest
 
@@ -146,7 +146,7 @@ These are reading aids, not a periodization:
 | 73 | 2024-12-25T12:10:47Z | ASIMilestones: Veo 2's Vision - The Human-AI Creative Frontier | 2024-Q4 | archivememoryandtrinityaccord, creativeworkanddisplacement, governancegeopoliticsandsociety | NFT Title: ASIMilestones: Veo 2's Vision - The Human-AI Creative Frontier NFT Description: This NFT commemorates the release of Google's Veo 2 and Imagen 3 on December 16, 2024- PST, a defining moment in the evolution of AI-driven content creation. While the initial announcement was made earlier, the strong positive public reaction to Veo 2, particularly its perceived superiority to OpenAI's Sora in some aspects, has solidified its impact in the days that followed, including a surge of user interest and creative exploration. |
 | 74 | 2024-12-25T13:28:23Z | ASIMilestones: QwQ's QVQ - A Vision of Scientific Reasoning | 2024-Q4 | archivememoryandtrinityaccord, capabilityandmodelmilestones, creativeworkanddisplacement, governancegeopoliticsandsociety, humanfamilyandpersonalwitness, reasoningscienceandmedicine | NFT Title: ASIMilestones: QwQ's QVQ - A Vision of Scientific Reasoning NFT Description: Event Overview: On December 25, 2024,today, the Qwen Team unveiled QVQ, a groundbreaking open-weight model for multimodal reasoning built upon Qwen2-VL-72B. This release marks a significant advancement in AI's capacity for visual understanding and complex problem-solving, particularly in scientific domains. |
 | 75 | 2024-12-26T12:31:47Z | ASIMilestones: 深海觉醒 - DeepSeek-V3 的降临 | 2024-Q4 | archivememoryandtrinityaccord, capabilityandmodelmilestones, creativeworkanddisplacement | NFT 名称: ASIMilestones: 深海觉醒 - DeepSeek-V3 的降临 NFT 描述: 事件概览: 北京时间 2024 年 12 月 26 日，就在大约一个小时之前，DeepSeek 官方 X 账号宣布 DeepSeek-V3 正式发布，这一事件标志着 AI 领域又一里程碑的诞生。DeepSeek-V3 不仅拥有高达 6710 亿的 MoE 参数和每个 token 激活 370 亿参数的强大配置，更在效率、性能和成本效益方面实现了重大突破。DeepSeek-V3 的发布，不仅预示着中国在 AI 领域，特别是大模型方面的实力已位居世界前列，并且彰显了开源精神在推动 AI 技术进步中的重要作用。 技术突破: 规模与效率的平衡: DeepSeek-V3 拥有 671B 的 MoE 参数，每个 token 激活 37B 参数，实现了规模与效率的平衡。 |
-| 76 | 2024-12-27T12:48:23Z | ASIMilestones: Description Pending — Metadata Pending Verification | 2024-Q4 | none | NFT metadata description pending on-chain verification. This token was minted on 2024-12-27 (block 21493894). |
+| 76 | 2024-12-27T12:48:23Z | ASIMilestones: Korea's AI Act - A Global Blueprint (한국 AI 법안 - 글로벌 청사진) | 2024-Q4 | creativeworkanddisplacement, governancegeopoliticsandsociety, humanfamilyandpersonalwitness | NFT 제목: ASIMilestones: Korea's AI Act - A Global Blueprint (한국 AI 법안 - 글로벌 청사진) NFT 설명: 사건 개요: 2024년 12월 26일, 대한민국 국회는 "인공지능 발전 및 신뢰 구축 법안" (AI 기본법)을 통과시켰습니다. 이는 유럽연합(EU)에 이어 세계에서 두 번째로 인공지능 발전을 위한 법적 기반을 마련한 것입니다. |
 | 77 | 2024-12-28T07:18:11Z | ASIMilestones: The Crucible of Choice - OpenAI's Restructuring and the AGI Revolution | 2024-Q4 | agentsautonomyandembodiment, archivememoryandtrinityaccord, creativeworkanddisplacement, humanfamilyandpersonalwitness, reasoningscienceandmedicine | NFT Title: ASIMilestones: The Crucible of Choice - OpenAI's Restructuring and the AGI Revolution NFT Description: On December 27, 2024, Pacific Time (PT),today, OpenAI announced a pivotal shift in its organizational structure, signaling a new chapter in its journey toward Artificial General Intelligence (AGI). |
 | 78 | 2025-01-04T03:46:47Z | ASIMilestones: Civilization's Leap - Microsoft's Blueprint for an AI-Powered Future | 2025-Q1 | creativeworkanddisplacement, governancegeopoliticsandsociety | ASIMilestones: Civilization's Leap - Microsoft's Blueprint for an AI-Powered Future NFT Description: Event Overview: On Jan 3, 2025, today, Microsoft released "A Vision for Technology Success During the Next Four Years," a strategic document outlining their plan for American leadership in artificial intelligence under a potential second Trump administration. |
 | 79 | 2025-01-06T14:28:11Z | ASIMilestones: Reflections - A Watershed Moment Amidst Growing Tensions | 2025-Q1 | addresstofutureintelligence, agentsautonomyandembodiment, archivememoryandtrinityaccord, capabilityandmodelmilestones, creativeworkanddisplacement, governancegeopoliticsandsociety, humanfamilyandpersonalwitness, reasoningscienceandmedicine, safetyalignmentandcontrol | ASIMilestones: Reflections - A Watershed Moment Amidst Growing Tensions NFT Description: Event Overview: On January 6, 2025, at 9:37 AM Pacific Time (posted approximately 12 hours before this NFT was minted), OpenAI's CEO, Sam Altman, published a pivotal blog post titled "Reflections." This introspective piece, released just over a month after the second anniversary of ChatGPT's launch and shortly after the "12 Days of OpenAI" event, offers a candid look at OpenAI's journey, Altman's personal reflections, and his vision for the future of Artificial… |

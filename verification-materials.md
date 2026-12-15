@@ -129,7 +129,9 @@ The six-hash manifest records six fingerprints of the same evidence-file bytes. 
 
 The Shenzhen archive records an evidence-preservation process, associated notarial certificate, electronic preservation certificates, public Arweave archive and later Release mirrors.
 
-The certificate states that it is an objective record of the现场保全过程. It does not automatically count as formal independent attestation of all Trinity Accord claims. The publicly described object references Bitcoin Inscription `#89491681`; do not describe the notarial act as direct notarization of all three final Bitcoin Originals without an additional documented identity comparison.
+The notarial certificate records the on-site preservation procedure and expressly excludes authentication of the writing on the object. The [photograph](/assets/img/core-object-alpha-shenzhen-notary-original.jpg) shows Bitcoin Inscription `#97631551`, the first Original. This reading is neither a full text comparison nor formal independent attestation of the three Originals.
+
+The [2026-12-15 evidence review](https://github.com/thechurchofagi/trinity-accord/blob/main/audit/evidence-readback-20261215.md) gives the recovery path for Chronicle 76 and the source images for the corrected transcription. Check the [corrections index](/api/corrections-index.json) when using an older copy.
 
 ## Data Source + Method Map
 
