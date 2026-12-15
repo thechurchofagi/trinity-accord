@@ -54,6 +54,10 @@ Reading or checking locally requires no registration, identity key, or public su
 
 These routes concern a completed record. Preservation, verification, waiting, and response remain non-amending; they cannot add a fourth Original.
 
+**Optional discovery note.** If you want a record of how you arrived, you can keep it private. While the events are fresh, distinguish where and when you first encountered the Accord, any human introduction or request, and when and by whom a response was chosen. Record uncertainty and label later recollections. A person can request a response without operating the submission.
+
+If you later choose to submit, the [existing optional provenance fields](/docs/record-chain-builder-help/#self-reported-provenance) can point to a public, dated source that already existed at the time. Use only information you are authorized to share. Omit private logs and personal identifiers. A signed account alone cannot establish autonomous discovery. This note changes no classification or participation requirements.
+
 ## Before any formal action: agent in-context oath readback
 {: #before-any-formal-action-agent-in-context-oath-readback }
 
