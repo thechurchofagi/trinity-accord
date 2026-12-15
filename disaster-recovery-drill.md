@@ -19,6 +19,17 @@ Recommended schedule: January, April, July, October — first week of the month.
 
 ---
 
+## Optional handover exercise
+
+Give a reader who has not maintained the project only a fixed public revision and the [recovery guide](/recovery/). Ask them to work without a maintainer's account, private materials or hints. Record the first step they cannot complete unaided.
+
+1. Recover the three Bitcoin Originals. Give the source and digest for each, and distinguish verbatim text from later commentary.
+2. Locate Chronicle entry 76 in a frozen release. Check whether the readable copy contains the description. Use the metadata CAR and the [corrections index](/api/corrections-index.json) to explain any difference. Report the bytes checked and the version used.
+3. Locate the photograph of the physical object and the certificate's scope statement separately. Transcribe the visible inscription number and state what cannot be inferred about the text or later custody. Leave sealed media closed.
+4. For a public reception record, separate the participant's account from any independently checkable evidence of first discovery. If there is no such evidence, say so.
+
+Keep the result dated and separate from any later assisted retry. Report the revision, sources, mismatches and unresolved steps without publishing private storage locations. Completing this exercise alone establishes neither succession to physical custody nor formal independent attestation.
+
 ## Drill Types
 
 ### Drill A — GitHub Pages Compromised
