@@ -1,23 +1,31 @@
 {
+  "arweave_tx_id": "02nPNx9lsi0tyYuwOb-UBuyFmT65M41pAjPLDqMysT8",
+  "arweave_url": "https://arweave.net/02nPNx9lsi0tyYuwOb-UBuyFmT65M41pAjPLDqMysT8",
   "batch": "2026-12-15-paper31-v10",
+  "bundle_sha256": "1d98b27880c559c0defee43e59fd42b386ffb0d7364ea6a2d12b32902403f9a5",
   "files": [
     {
-      "bitcoin_heights": [],
+      "bitcoin_heights": [
+        980223,
+        980225,
+        980236,
+        980252
+      ],
       "bytes": 274756,
       "doi": "10.5281/zenodo.25219474",
       "name": "limits-of-evaluating-superintelligence-v1.0.pdf",
       "pending_calendar_attestations": 4,
       "proof": "research/paper-timestamps/2026-12-15-paper31-v10/proofs/TA-TR-2026-31/limits-of-evaluating-superintelligence-v1.0.pdf.ots",
-      "proof_sha256": "561288c63072c0a2ccb29248f768569bf4a5902586029cacccd3e154e0530b82",
+      "proof_sha256": "ad65e30fae3b0cf59e9c5867d362c4d704f4f82316923e339e3bddacd87ee10c",
       "report": "TA-TR-2026-31",
       "role": "Complete English mathematical preprint",
       "sha256": "993955dff70c300de4d8e60fc2ca7e3fc3dd4dbee512c88c10785b727cdb9a47",
-      "state": "PENDING_BITCOIN"
+      "state": "BITCOIN_VERIFIED_REMOTE_HEADERS"
     }
   ],
   "paper_count": 1,
   "pdf_count": 1,
   "schema": "trinityaccord.paper-ots-status.v1",
-  "state": "WAITING",
+  "state": "ARWEAVE_READBACK_PASS",
   "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
 }
