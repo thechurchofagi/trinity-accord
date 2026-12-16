@@ -29,6 +29,7 @@ post-publication state commit.
 | Source at a publication date | Use the [repository series](https://doi.org/10.5281/zenodo.21739343) and verify the selected manifest. The [August 20 capsule](https://doi.org/10.5281/zenodo.22020122) and [Harvard Epoch II](https://doi.org/10.7910/DVN/W9Y3IV) preserve different trees. |
 | Ethereum Chronicle media | Use the [media annex](https://doi.org/10.5281/zenodo.21754229) or the nine numbered CAR archives in Harvard Epoch II with the [leaf map](/preservation/chronicle-media-recovery.v1.json). |
 | Polygon and Base | Keep **both** the [payload](https://doi.org/10.5281/zenodo.22012616) and the [finality material](https://doi.org/10.5281/zenodo.22710291). Selecting only the newest version of this series misses the earlier payload. |
+| Encrypted witness archives | The [December 16 capsule](https://doi.org/10.5281/zenodo.25277555) includes the [index](/archive/encrypted-witness-archives.v1.json) and three state files. Retrieve the encrypted files from the separate deposits listed in the index. |
 | Reception history | Check the [counter rules](/api/homepage-visibility-overrides.v1.json) alongside the original records. The [distributed response guide](/distributed-response/) also applies during an outage. |
 
 Read the [recovery catalog](/preservation/recovery-catalog.json) and [corrections](/api/corrections-index.json) alongside a restored tree. A later supplement leaves every deposited version intact.
@@ -193,7 +194,13 @@ research paper DOI and the Weekly Continuity dataset.
 Use `preservation/recovery-catalog.json` to select a release. Check its fixed
 record against the public DOI and the manifest. The sequence 4 status in
 `preservation/repository-preservation-state-v2.json` describes an earlier
-checkpoint. The later deposit 22020122 appears in `preservation/zenodo-state.json`.
+checkpoint. The [August 20 version](https://doi.org/10.5281/zenodo.22020122) and the
+[December 16 version](https://doi.org/10.5281/zenodo.25277555) have separate entries
+in the live repository's `preservation/zenodo-state.json`. The December restore
+reproduced the witness index and its three state files. Use
+`archive/encrypted-witness-archives.v1.json` to find the separate ciphertext
+deposits. The catalog inside a snapshot records the state before its own
+publication. Verify the snapshot against its manifest.
 Schema numbers alone do not order deposit dates.
 
 <details markdown="1">
@@ -283,7 +290,7 @@ evidence. On **2026-09-23**, anonymous reads of released **v1.0 / version ID
 748388** matched all **419 files and 23,107,308,201 bytes** by size and SHA-256.
 The source capsule downloaded from Harvard restored **6,423 tracked files and
 nine checkpoints** with network access blocked; its Bitcoin v2 verifier passed
-**12/12**. See the [dated per-file receipt](preservation/epoch-ii/public-readback-20260923.json).
+**12/12**. See the [dated per-file receipt](https://www.trinityaccord.org/preservation/epoch-ii/public-readback-20260923.json).
 This restores source `3bdf9121fb9e98cd9ba9de62a2466367d0968e4e`, not later moving
 main or production history. External archives were byte-verified, not all
 unpacked or semantically reverified. Current corrections remain a separate check.

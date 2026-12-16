@@ -68,7 +68,7 @@
       "manifest": "evidence/bitcoin-inscription-proof-annex-v2/ANNEX-MANIFEST.json",
       "offline_report": "evidence/bitcoin-inscription-proof-annex-v2/reports/OFFLINE-VERIFICATION.json",
       "verifier": "evidence/bitcoin-inscription-proof-annex-v2/verification/verify_annex.py",
-      "published_repository_version_boundary": "The current verified v2 proof is Git-tracked after the currently named checkpoint DOI. Do not attribute v2 bytes to an older DOI; resolve the concept DOI after the next verified publication."
+      "published_repository_version_boundary": "The eight-inscription Sequence 4 checkpoint predates v2. Check the selected version's tracked-files.json for the v2 manifest, report and verifier before attributing the 12-inscription proof to that version."
     },
     "current_verified_package_identity_sha256": "a32a89c9d774ae694eeed6fc08aeaaa90b8056d72f4b22af7da95d551ba6e9ec",
     "current_verified_record_id": 25277555,
@@ -210,7 +210,7 @@
   ],
   "github_required_for_discovery": false,
   "github_required_for_recovery": false,
-  "github_independent_scope_note": "The two false flags apply to the currently verified core repository and binary-annex recovery order only. The encrypted delayed-access witness index remains outside that order until a later verified core repository version contains it.",
+  "github_independent_scope_note": "The verified core restores the encrypted witness index and three state files. Check encrypted_witness_archives.cold_recovery_integration for the verified version and file hashes. Retrieve ciphertext separately from the three indexed Zenodo deposits. For older snapshots check the tracked-file inventory.",
   "recovery_supplement": {
     "date": "2026-12-16",
     "non_amending_boundary": true,

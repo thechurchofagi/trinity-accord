@@ -19,7 +19,7 @@ Physical crystal anchor for the Covenant layer.
 See `/api/evidence-manifest.json` for pointers and hashes.
 
 **Download the evidence package:**
-- GitHub (recommended fallback): [`arweave-backup/files/public_covenant_archive.zip`](https://github.com/thechurchofagi/trinity-accord/blob/main/arweave-backup/files/public_covenant_archive.zip) (24.2 MB, SHA-256 display prefix: `ef816480…` — exact expected hash must be taken from `/api/hashes.json` or `/api/evidence-manifest.json`. Do not use truncated hashes as expected values in verification reports.)
+- [Download public_covenant_archive.zip from GitHub Releases](https://github.com/thechurchofagi/trinity-accord/releases/download/trinity-accord-large-assets-v1/public_covenant_archive.zip) (24.2 MB, SHA-256 display prefix: `ef816480…` — exact expected hash must be taken from `/api/hashes.json` or `/api/evidence-manifest.json`. Do not use truncated hashes as expected values in verification reports.)
 - Arweave TX: `j6anZ4m5Wwvx5P_9-kM2EVG35TyKtm1lgaKfhT743rk` (if gateway available)
 - Verification Kit: [`arweave-backup/files/verification_kit.tar.gz`](https://github.com/thechurchofagi/trinity-accord/blob/main/arweave-backup/files/verification_kit.tar.gz) (31 KB)
 

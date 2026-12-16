@@ -48,7 +48,7 @@
     "sha256": "ef68b69fe1cdd2523724dee511c9e8ea7bae2cceaff794664107970b18c61931",
     "repo_path": "arweave-backup/files/verification_kit.tar.gz",
     "storage_policy": "small_verification_asset_committed_to_git",
-    "size_bytes": 31744,
+    "size_bytes": 31040,
     "keep_in_git_reason": "Small offline verification kit; below 5MB migration threshold."
   },
   "eth_mirror_address": "0xbc63566A41cBfDB9C266a5941CBe47894DaA54A8",
@@ -210,7 +210,7 @@
     }
   },
   "version": "v1",
-  "source_digest": "ce557fdcc68f293e",
+  "source_digest": "7ecf26a45b5011cb",
   "source_digest_algorithm": "sha256(canonical_json_without_source_digest)",
   "non_amending_boundary": true,
   "canonical_authority": "Bitcoin Originals only",
@@ -310,14 +310,15 @@
       "cold_restore": "PASS",
       "published_baseline_boundary": "This DOI is the exact owner-authorized 8 Bitcoin + 12 Ethereum + 175 NFT current evidence checkpoint. It is immutable, is not moving GitHub main, and is not declared permanently final.",
       "live_repository_delta": {
-        "status": "bitcoin_v2_verified_in_git_pending_next_repository_preservation_version",
+        "status": "bitcoin_v2_public_doi_restore_verified",
         "ethereum_non_nft_additions": 0,
-        "new_doi_publication": "required_for_current_git_delta_not_yet_claimed_here",
-        "new_arweave_upload": "required_for_current_git_delta_not_yet_claimed_here",
-        "recovery_boundary": "The currently named older DOI remains an exact historical publication baseline until a new version is publicly verified. Current Git v2 proof bytes are not retroactively attributed to it.",
+        "new_doi_publication": "10.5281/zenodo.21930809",
+        "new_arweave_upload": "deferred_by_owner",
+        "recovery_boundary": "The Bitcoin v2 restore covers the exact version named by its observation. Sequence 4 retains its original eight inscriptions. Use the recovery catalog for later repository versions.",
         "bitcoin_proof_v2_additions": 4,
         "bitcoin_current_proof_count": 12,
-        "independent_tag5_cbor_metadata_now_archived": 1
+        "independent_tag5_cbor_metadata_now_archived": 1,
+        "public_restore_observation": "preservation/bitcoin12-doi-closure-observation-v1.json"
       },
       "final_freeze_authorization": "preservation/current-baseline-publication-authorization-v3.json",
       "final_freeze_status": "published_verified_and_consumed",
@@ -347,7 +348,9 @@
       "current_checkpoint_authorized_base_commit_sha": "1f772c295566eb2808334428c373c073c5751204",
       "current_checkpoint_version_doi": "10.5281/zenodo.21859437",
       "current_checkpoint_source_baseline_commit_sha": "ba34564c579d645a5a1595f0538223e0e957155e",
-      "current_checkpoint_package_identity_sha256": "fda45c9766a060f1d9634ff7912647728c44999ec79f41af724c4c8fe8bc8b36"
+      "current_checkpoint_package_identity_sha256": "fda45c9766a060f1d9634ff7912647728c44999ec79f41af724c4c8fe8bc8b36",
+      "latest_published_version_doi_scope": "Sequence 4 evidence checkpoint only",
+      "repository_version_catalog": "preservation/recovery-catalog.json"
     },
     "external_binary_annexes": {
       "evidence_doi": "10.5281/zenodo.21753937",

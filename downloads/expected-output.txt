@@ -1,10 +1,25 @@
-Trinity Accord local verification (minimal)
-[PASS] exists: api/authority.json
-[PASS] json valid: api/authority.json
-[PASS] exists: api/evidence-manifest.json
-[PASS] json valid: api/evidence-manifest.json
-[PASS] exists: api/verification-levels.json
-[PASS] json valid: api/verification-levels.json
-[INFO] manifest includes covenant archive sha256
-[WARN] manual external verification required for full blockchain checks
-RESULT: PASS
+=== Trinity Accord Local Verification ===
+
+--- Step 1: JSON file checks ---
+  [PASS] api/authority.json
+  [PASS] api/evidence-manifest.json
+  [PASS] api/verification-levels.json
+  [PASS] api/agent-value.json
+  [PASS] api/guardian-principles.json
+  [PASS] api/seed-map.json
+  [PASS] api/hashes.json
+  [PASS] api/chronicle-recovery.json
+  [PASS] api/verification-materials.json
+
+--- Step 2: Authority content check ---
+  [PASS] All 3 inscription IDs present
+  [PASS] Authority address matches
+
+--- Step 3: Evidence file hash verification ---
+  [SKIP] public_covenant_archive: local file not found (supply --covenant-archive PATH)
+         Expected SHA-256: ef816480f77f30405378800807b42bff0a854b83a8f77793a0e0adf0944a8263
+  [PASS] verification_kit: SHA-256 matches
+
+=== RESULT: PARTIAL PASS — SOME ARTIFACTS SKIPPED ===
+Skipped artifacts: public_covenant_archive
+All available checks passed. For full blockchain verification, use external explorers.

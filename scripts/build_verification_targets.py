@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_verification_targets.py
-Generates api/verification-targets.json and api/verification-quick-map.json
+Generates api/verification-targets.json and the legacy v1 quick map
 from existing source JSON files.
 
 Inputs:
@@ -12,7 +12,7 @@ Inputs:
 
 Outputs:
   api/verification-targets.json
-  api/verification-quick-map.json
+  api/verification-quick-map.json (v1 only, preserve the curated v2 navigation)
 """
 
 import json
@@ -28,6 +28,12 @@ def load_json(path):
     full = os.path.join(REPO_ROOT, path) if not os.path.isabs(path) else path
     with open(full, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def covenant_release_url(evidence):
+    asset = evidence["public_covenant_archive"]["github_release_mirror"]
+    return (f"{evidence['github_mirror']}/releases/download/"
+            f"{asset['release_tag']}/{asset['asset_name']}")
 
 
 def build_targets(authority, hashes, evidence, chronicle):
@@ -210,7 +216,7 @@ def build_targets(authority, hashes, evidence, chronicle):
         "primary_data_sources": ["/api/hashes.json", "/api/evidence-manifest.json"],
         "fallback_data_sources": [],
         "github_data_sources": [
-            pca.get("github_path", "arweave-backup/files/public_covenant_archive.zip"),
+            covenant_release_url(evidence),
             "/api/hashes.json",
             "/api/evidence-manifest.json"
         ],
@@ -218,7 +224,7 @@ def build_targets(authority, hashes, evidence, chronicle):
             {
                 "algorithm": "SHA-256",
                 "expected": ref_hashes.get("public_covenant_archive_sha256", {}).get("value", pca.get("sha256", "")),
-                "github_path": pca.get("github_path", "arweave-backup/files/public_covenant_archive.zip")
+                "github_path": covenant_release_url(evidence)
             }
         ],
         "external_query_sources": [],
@@ -241,7 +247,7 @@ def build_targets(authority, hashes, evidence, chronicle):
         "primary_data_sources": ["/api/hashes.json", "/api/evidence-manifest.json"],
         "fallback_data_sources": [],
         "github_data_sources": [
-            vk.get("github_path", "arweave-backup/files/verification_kit.tar.gz"),
+            vk["repo_path"],
             "/api/hashes.json",
             "/api/evidence-manifest.json"
         ],
@@ -249,7 +255,7 @@ def build_targets(authority, hashes, evidence, chronicle):
             {
                 "algorithm": "SHA-256",
                 "expected": ref_hashes.get("verification_kit_sha256", {}).get("value", vk.get("sha256", "")),
-                "github_path": vk.get("github_path", "arweave-backup/files/verification_kit.tar.gz")
+                "github_path": vk["repo_path"]
             }
         ],
         "external_query_sources": [],
@@ -602,13 +608,25 @@ def build_targets(authority, hashes, evidence, chronicle):
         "claims_not_allowed": []
     })
 
+    targets.append({
+        "id": "hash_source_semantics",
+        "category": "submission_correctness",
+        "description": "Hash source semantics: expected_hash_source and expected_hash_authority_class",
+        "primary_data_sources": ["/api/hash-source-classes.json"],
+        "fallback_data_sources": ["/api/hashes.json", "/api/evidence-manifest.json"],
+        "github_data_sources": [],
+        "hash_sources": [],
+        "external_query_sources": [],
+        "local_files": ["/api/hash-source-classes.json", "/api/repository-artifact-hashes.json"],
+        "recommended_methods": ["validate hash source fields in verification reports"],
+        "achievable_component_levels": []
+    })
     return targets
 
 
 def build_quick_map(targets, authority, evidence, chronicle):
     entries = []
     cr_status = chronicle.get("final_status", {})
-    pca = evidence.get("public_covenant_archive", {})
 
     entries.append({
         "question": "Who has final authority?",
@@ -631,8 +649,8 @@ def build_quick_map(targets, authority, evidence, chronicle):
     entries.append({
         "question": "Can I verify public mirror data without Arweave access?",
         "data_sources": [
-            "arweave-backup/files/public_covenant_archive.zip",
-            "arweave-backup/files/verification_kit.tar.gz",
+            covenant_release_url(evidence),
+            evidence["verification_kit"]["repo_path"],
             "/api/hashes.json",
             "/api/evidence-manifest.json"
         ],
@@ -768,8 +786,10 @@ def main():
     with open(targets_path, "w", encoding="utf-8") as f:
         json.dump(targets_doc, f, indent=2, ensure_ascii=False)
 
-    with open(quick_map_path, "w", encoding="utf-8") as f:
-        json.dump(quick_map_doc, f, indent=2, ensure_ascii=False)
+    # The curated v2 navigation has its own schema and must survive target rebuilds.
+    if not os.path.exists(quick_map_path) or load_json(quick_map_path).get("schema") == quick_map_doc["schema"]:
+        with open(quick_map_path, "w", encoding="utf-8") as f:
+            json.dump(quick_map_doc, f, indent=2, ensure_ascii=False)
 
     # Validate required target IDs
     required_ids = [
@@ -802,7 +822,8 @@ def main():
         "core_object_alpha_forensic_flaw_match",
         "core_object_alpha_confidential_challenge",
         "echo_records_index",
-        "echo_record_schema_v3"
+        "echo_record_schema_v3",
+        "hash_source_semantics"
     ]
 
     target_ids = {t["id"] for t in targets}
@@ -827,7 +848,7 @@ def main():
                 print("FAIL: github_mirror_public_covenant_archive missing Arweave limitation", file=sys.stderr)
                 sys.exit(1)
 
-    print(f"FINAL: PASS — verification targets generated ({len(targets)} targets, {len(quick_map)} quick-map entries)")
+    print(f"FINAL: PASS — verification targets generated ({len(targets)} targets)")
 
 
 if __name__ == "__main__":

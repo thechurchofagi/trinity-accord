@@ -133,7 +133,20 @@ def test_machine_evidence_manifest_exposes_current_offline_proof_state():
         assert preservation["current_checkpoint_version_doi"] == expected_repository_doi
         assert preservation["current_checkpoint_source_baseline_commit_sha"] == final_auth["published_source_baseline_commit_sha"]
         assert "8 Bitcoin + 12 Ethereum + 175 NFT" in preservation["published_baseline_boundary"]
-        assert preservation["live_repository_delta"]["status"] == "bitcoin_v2_verified_in_git_pending_next_repository_preservation_version"
+        assert preservation["latest_published_version_doi_scope"] == "Sequence 4 evidence checkpoint only"
+        delta = preservation["live_repository_delta"]
+        assert delta["status"] == "bitcoin_v2_public_doi_restore_verified"
+        receipt = load(ROOT / delta["public_restore_observation"])
+        assert receipt["public_doi_only_cold_restore"] == receipt["status"] == "passed"
+        assert receipt["bitcoin_l1_l2_l3"] == "12/12 PASS"
+        assert delta["new_doi_publication"] == receipt["repository_doi"]
+        assert delta["new_arweave_upload"] == receipt["arweave_publication_status"] == "deferred_by_owner"
+        series = load(ROOT / "preservation/zenodo-state.json")
+        version = next(v for v in series["versions"] if v["doi"] == receipt["repository_doi"])
+        assert version["git_commit_sha"] == receipt["source_git_commit_sha"]
+        assert version["package_identity_sha256"] == receipt["package_identity_sha256"]
+        catalog = load(ROOT / preservation["repository_version_catalog"])
+        assert catalog["core_repository"]["current_verified_version_doi"] == series["latest_doi"]
     else:
         assert preservation["status"] == "final_frozen_and_publicly_restored"
         assert preservation["current_checkpoint_status"] in {"owner_authorized_pending_publication", "prepared"}

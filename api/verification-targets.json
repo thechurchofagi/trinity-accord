@@ -338,7 +338,7 @@
       ],
       "fallback_data_sources": [],
       "github_data_sources": [
-        "arweave-backup/files/public_covenant_archive.zip",
+        "https://github.com/thechurchofagi/trinity-accord/releases/download/trinity-accord-large-assets-v1/public_covenant_archive.zip",
         "/api/hashes.json",
         "/api/evidence-manifest.json"
       ],
@@ -346,7 +346,7 @@
         {
           "algorithm": "SHA-256",
           "expected": "ef816480f77f30405378800807b42bff0a854b83a8f77793a0e0adf0944a8263",
-          "github_path": "arweave-backup/files/public_covenant_archive.zip"
+          "github_path": "https://github.com/thechurchofagi/trinity-accord/releases/download/trinity-accord-large-assets-v1/public_covenant_archive.zip"
         }
       ],
       "external_query_sources": [],
@@ -420,7 +420,7 @@
     {
       "id": "github_archive_mirror",
       "category": "digital_mirrors",
-      "description": "Complete GitHub mirror of Arweave and ETH attestation data for users who cannot access chains directly",
+      "description": "GitHub repository mirror for small verified metadata plus GitHub Release mirrors for large payloads.",
       "primary_data_sources": [
         "/api/evidence-manifest.json"
       ],

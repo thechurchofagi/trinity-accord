@@ -222,6 +222,8 @@ STATIC_PAGE_MARKERS = {
         "39 project coordinates / 36 distinct titles",
     ],
     "/status/": [
+        "/preservation/recovery-catalog.json",
+        "/archive/encrypted-witness-archives.v1.json",
         "External witness records",
         "Current external witness record count",
         "External witness records are provenance and process-witness records",

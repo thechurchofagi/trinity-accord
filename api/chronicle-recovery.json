@@ -11,10 +11,10 @@
       "ERC-1155"
     ],
     "chains": [
-      "Ethereum",
-      "Polygon",
-      "Base"
-    ]
+      "Ethereum"
+    ],
+    "chain_id": 1,
+    "media_recovery_map": "/preservation/chronicle-media-recovery.v1.json"
   },
   "final_status": {
     "completed": true,
@@ -35,5 +35,5 @@
     "arweave_cid_map.jsonl",
     "fallback_media_report.jsonl"
   ],
-  "boundary": "Chronicle recovery verification proves recoverability of historical NFT records. It does not create canonical authority and does not amend the Bitcoin Originals."
+  "boundary": "This recovery set covers the 175 Ethereum Chronicle records. Polygon and Base material is preserved separately at /crosschain-formation/. It does not create canonical authority and does not amend the Bitcoin Originals."
 }

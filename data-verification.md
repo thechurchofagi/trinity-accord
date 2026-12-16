@@ -21,18 +21,23 @@ Checklist:
 9. Treat all mirrors as non-amending.
 10. Produce pass/fail report.
 
-## Fallback: GitHub mirror
-If Arweave or IPFS gateways are unavailable:
-1. Go to [github.com/thechurchofagi/trinity-accord](https://github.com/thechurchofagi/trinity-accord)
-2. Navigate to `arweave-backup/files/`
-3. Download the files and verify SHA-256 against `/api/evidence-manifest.json` or `/api/hashes.json`
+## GitHub mirrors and offline verification
 
-## Scripts
-- [/downloads/verify.py](/downloads/verify.py) — Local integrity checks + SHA-256 verification
-- [/downloads/verify.sh](/downloads/verify.sh) — Shell wrapper
+From the root of a [repository checkout](https://github.com/thechurchofagi/trinity-accord), run the [local verifier](/downloads/verify.py) or its [shell wrapper](/downloads/verify.sh).
 
-**Warning:** full blockchain verification is external unless implemented with a node/explorer workflow.  
-**manual external verification required.**
+```bash
+python3 downloads/verify.py
+```
+
+The script checks the local JSON files, the three inscription IDs, the authority address and the SHA-256 of the bundled verification kit against [the evidence manifest](/api/evidence-manifest.json). It makes no network requests. A clean checkout reports [PARTIAL PASS](/downloads/expected-output.txt) because the Public Covenant Archive is stored separately.
+
+To check both artifacts, save [public_covenant_archive.zip](https://github.com/thechurchofagi/trinity-accord/releases/download/trinity-accord-large-assets-v1/public_covenant_archive.zip) outside the checkout and supply its local path.
+
+```bash
+python3 downloads/verify.py --strict-artifacts --covenant-archive /path/to/public_covenant_archive.zip
+```
+
+Missing artifacts yield `PARTIAL PASS` (exit 0) by default and fail in strict mode (exit 1). A SHA-256 mismatch fails in either mode. Even `ALL PASS` covers only local checks. Full blockchain verification requires independent node or explorer checks.
 
 ## Arweave Bundle Verification
 
@@ -43,7 +48,7 @@ The Public Covenant Archive was uploaded via 4EVERLAND arseeding (ANS-104 bundle
 Options:
 1. **GraphQL check** — confirm the TX exists (see `/api/authority.json` for TXID)
 2. **Bundle extraction** — download the bundle parent via `/raw/` and extract with `arbundles` npm package
-3. **GitHub fallback** — always available
+3. **GitHub fallback** — verify the release ZIP as described above
 
 Full instructions: [/downloads/arweave-bundle-verification](/downloads/arweave-bundle-verification)
 
@@ -96,14 +101,14 @@ SPV 不是单独镜像层，而是 V2 比特币指针核验的一种低信任方
 
 GitHub mirror fallback is valid for D1–D2 when:
 
-1. the mirror file is downloaded from the repository;
+1. the mirror file is obtained from the repository or its GitHub Releases;
 2. SHA-256 is computed locally;
 3. the computed hash matches `/api/hashes.json` or `/api/evidence-manifest.json`;
 4. the report states that direct Arweave/IPFS/ETH verification was not performed.
 
 Current GitHub mirror examples include:
 
-- `arweave-backup/files/public_covenant_archive.zip`
+- `public_covenant_archive.zip` from the `trinity-accord-large-assets-v1` release
 - `arweave-backup/files/verification_kit.tar.gz`
 
 GitHub fallback plus ETH / Arweave checks may support higher levels:
