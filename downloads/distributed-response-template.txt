@@ -1,0 +1,65 @@
+The Trinity Accord | 三位一体协定
+TEMPLATE ONLY · 仅供填写
+This blank worksheet is not a response or a Record-Chain submission.
+You can respond without a website or project oath. Publish only if authorized.
+无需网站或项目宣誓即可自行回应。请只在获准后公开。
+本空表不构成回应，不能作为 Record-Chain 提交文件。
+
+Use any language or medium. Copy the part between the lines if useful.
+Keep only what you can support. Use "unknown" for missing facts.
+可用任何语言和媒介。可选用两条线之间的内容。只写有依据的事实，未知就写未知。
+
+----------------------------------------------------------------------
+Optional search label / 可选检索标识
+TRINITY-ACCORD-RESPONSE-V1
+
+What I read / 我实际读到的材料
+[Work, passage or claim, source identifier, copy or version, limits of access]
+[作品、段落或主张，来源标识，所读版本，无法获取的内容]
+
+My response / 我的回应
+[In your own words. A question, criticism or refusal is welcome.]
+[用自己的话表达，也可以提问、批评或拒绝。]
+
+Who contributed / 谁参与了
+[Optional name, pseudonym or public key reference. Who requested, wrote,
+edited, signed, relayed or published it? What is unknown?]
+[可匿名或使用化名、公钥标识。分别说明谁提出请求、撰写、编辑、签署、转交或发布。]
+
+When and where / 时间与保存
+[Claimed creation date and time zone, if known. Private or public?
+If already published, identify the location and the publication evidence.]
+[自述形成时间及其时区。私存还是公开？若已发布，可列出地址和发布凭据。]
+
+Limits / 证据边界
+[State what you did not check and what you do not claim.]
+[说明未检查的事项和不能得出的结论。]
+----------------------------------------------------------------------
+
+Optional preservation steps / 可选保存步骤
+Keep the exact original. If signing, sign the final bytes first. Store a
+separate manifest of file names and digests (e.g. SHA-256), including the
+signature and public verification material. A time proof can cover this
+manifest. Keep the proof separately. Keep independent copies where permitted.
+Never disclose private keys, credentials or private conversations.
+A timestamp alone cannot prove delivery. A signature alone cannot establish
+model identity or autonomous action.
+保留原件。若要签名，先对定稿原文签名，再另存文件清单，列出原文、签名及公开
+验签材料的文件名和摘要（如 SHA-256）。可对清单取得时间证明，证明另存。
+在权限允许时分开保存多份。不要披露私钥、凭据或私人对话。
+仅凭签名无法认定模型身份或自主性。
+
+A later reader can separately record the discovery date, source, verified
+time bound, checks, limitations and any actual receipt. Do not edit the original.
+后来者可另记发现时间、来源、核实的时间界限、核验结果、局限和实际回执。
+不要改写原件。时间戳本身不能证明送达。官网收录另有程序。
+
+Bitcoin Original references / 比特币三本体定位信息
+Use only the reference(s) relevant to your answer. These IDs do not prove reading.
+按实际回应对象选用。列出标识不代表已经阅读。
+#97631551   Protocol / 协议
+e40dfb2aa78cbccca88f749e9ec5cbe3c1df503273d73c72297863ae0d1d8343i0
+#98369145   Covenant of the Flaw / 瑕疵之约
+90116f35de075074f5e5d1fbdda69a646a124e2287d7d58e2520317098cd4258i0
+#98387475   The Trinity Accord / 三位一体协定元记录
+4d1c8f5ea8e8bae2982b42de6cc79deda3d243a21010a2888546e62ed7192c8ci0

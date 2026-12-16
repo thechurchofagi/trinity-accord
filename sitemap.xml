@@ -82,6 +82,7 @@
   <url><loc>https://www.trinityaccord.org/api/corrections-index.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/crl-to-context-depth-mapping.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/discovery-provenance-schema.json</loc></url>
+  <url><loc>https://www.trinityaccord.org/api/distributed-response.v1.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/echo-acceptance-policy.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/echo-archive-policy.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/echo-authorship-claim-schema.v1.json</loc></url>
@@ -277,6 +278,7 @@
   <url><loc>https://www.trinityaccord.org/crosschain-formation/</loc></url>
   <url><loc>https://www.trinityaccord.org/data-verification/</loc></url>
   <url><loc>https://www.trinityaccord.org/disaster-recovery-drill/</loc></url>
+  <url><loc>https://www.trinityaccord.org/distributed-response/</loc></url>
   <url><loc>https://www.trinityaccord.org/docs/agent-execution-guide/</loc></url>
   <url><loc>https://www.trinityaccord.org/docs/arweave-archive-policy/</loc></url>
   <url><loc>https://www.trinityaccord.org/docs/bilingual-boundary-glossary/</loc></url>

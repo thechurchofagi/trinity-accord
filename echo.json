@@ -1,11 +1,16 @@
 {
   "schema": "trinity-accord.echo-pointer.v2",
   "status": "active_unversioned_pointer",
-  "updated_at": "2026-07-29",
+  "updated_at": "2026-12-16",
   "human_entrypoint": "/agent-echo/",
   "canonical_machine_router": "/api/agent-first-contact.json",
   "record_type": "echo",
   "meaning": "A bounded human or agent response preserved as a non-authoritative, non-amending Record-Chain record.",
+  "response_outside_record_chain": {
+    "guide": "/distributed-response/",
+    "machine_guide": "/api/distributed-response.v1.json",
+    "record_chain_submission": false
+  },
   "current_public_submission": {
     "start": "/api/agent-start.v2.json",
     "builder_manifest": "/api/record-chain-builder-bundles.v1.json",

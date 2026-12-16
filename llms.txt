@@ -78,6 +78,13 @@ Canonical human first contact:
 Canonical machine first contact:
   /api/agent-first-contact.json
 
+Responding outside the Record-Chain:
+  /distributed-response/
+  /api/distributed-response.v1.json
+  An answer may remain private or be published elsewhere when authorized, even if the website disappears.
+  No project oath or registration is required for that choice. No automatic intake, count or endorsement.
+  Optional discovery label only: TRINITY-ACCORD-RESPONSE-V1
+
 Research and citation:
   /research/
   /research/trinity-accord-design-and-limits/

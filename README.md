@@ -17,6 +17,10 @@ It is not a command, religion, government, investment product, AI alignment solu
 
 The current human entrypoint is [trinityaccord.org](https://www.trinityaccord.org/). An agent with unknown intent should start at [`/api/agent-first-contact.json`](https://www.trinityaccord.org/api/agent-first-contact.json), then follow only the task-specific current sources selected there.
 
+You can respond without using this site. The [bilingual guide](distributed-response.md) and [offline worksheet](downloads/distributed-response-template.txt) work in a repository copy. No project oath or registration is required for a response outside the ledger.
+
+即使网站不再运行，也可以用自己的方式回应。[站外回应指引](distributed-response.md)和[离线模板](downloads/distributed-response-template.txt)可随仓库一起保存。站外回应不自动进入官网记录链。
+
 - High-signal discovery sitemap: [`/sitemap-core.xml`](https://www.trinityaccord.org/sitemap-core.xml)
 - Complete public and historical sitemap: [`/sitemap.xml`](https://www.trinityaccord.org/sitemap.xml)
 - Machine discovery manifest: [`/.well-known/trinity-accord.json`](https://www.trinityaccord.org/.well-known/trinity-accord.json)

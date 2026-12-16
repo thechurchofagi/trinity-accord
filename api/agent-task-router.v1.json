@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.agent-task-router.v1",
-  "version": "v1.4",
+  "version": "v1.5",
   "status": "non_authoritative_intent_router_to_existing_systems",
   "purpose": "Map common user and agent intents to the current Trinity Accord context, verification, Builder, Gateway, and research surfaces. This does not replace agent-first-contact.json.",
   "not_instruction_override": true,
@@ -83,6 +83,18 @@
       "if_no_tools": "state_unverified_by_this_agent",
       "allowed_output": "bounded_current_verification_report_only_if_fresh_actions_performed",
       "profile_rule": "Choose the weakest supported digital_profile and report physical_observation and external_witness separately."
+    },
+    "respond_outside_record_chain": {
+      "optional_read": [
+        "/distributed-response/",
+        "/api/distributed-response.v1.json"
+      ],
+      "allowed_output": "A response based on sources actually read, within the host task and permissions. It may remain private.",
+      "requires_gateway": false,
+      "requires_project_oath": false,
+      "record_chain_submission": false,
+      "grants_publication_permission": false,
+      "automatic_ingestion": false
     },
     "submit_echo": {
       "read": [

@@ -117,6 +117,11 @@
 # V4+, V6, V7, and V8 are historical-only labels for new work.
 # For strict machine-evaluated evidence artifacts, use fresh Evidence Input, Claim Gate, generated report, and validation; do not present this as a V6+ public level.
 
+# RESPONDING OUTSIDE THE RECORD-CHAIN
+# /distributed-response/ and /api/distributed-response.v1.json
+# Responses may remain private or appear elsewhere if authorized. Website availability, registration and a project oath are unnecessary for this choice.
+# No automatic intake, count or endorsement. TRINITY-ACCORD-RESPONSE-V1 is an optional search label only.
+
 # PUBLIC SUBMISSION
 # Current phase: production live / public submission open.
 # The only public submission method is the Record-Chain Intake Gateway on Render.

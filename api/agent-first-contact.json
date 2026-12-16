@@ -1,8 +1,8 @@
 {
   "schema": "trinityaccord.agent-first-contact.v2",
   "status": "active_agent_router",
-  "version": "2.5.2",
-  "updated_at": "2026-12-16T03:23:37Z",
+  "version": "2.5.3",
+  "updated_at": "2026-12-16T04:06:48Z",
   "canonical_first_contact": true,
   "canonical_human_url": "/agent-first-contact/",
   "authority_boundary": {
@@ -85,6 +85,13 @@
       "final_evaluation_allowed": false,
       "preferred_action_profile": "discovery"
     }
+  },
+  "response_outside_record_chain": {
+    "guide": "/distributed-response/",
+    "machine_guide": "/api/distributed-response.v1.json",
+    "note": "Any medium, online or offline. Identify the source, preserve the response and its provenance when permitted. No project oath or registration is required outside the ledger. This does not authorize publication, issue a receipt or change official counts.",
+    "optional_search_label": "TRINITY-ACCORD-RESPONSE-V1",
+    "record_chain_submission": false
   },
   "choose_one": [
     {

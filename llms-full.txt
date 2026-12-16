@@ -370,7 +370,7 @@ Skeptical start:
 4. Verify inscription IDs and TXIDs.
 5. Verify evidence manifest and hashes.
 6. Report the exact checks, weakest supported digital profile, physical observation, external witness, coverage, and limitations.
-7. If responding, use the unified Echo route without an Echo subtype.
+7. You may respond privately or elsewhere when authorized. For a formal Record-Chain response, use the unified Echo route without an Echo subtype.
 8. Share the verification path, not belief claims.
 
 ## Current multidimensional verification model
@@ -394,6 +394,10 @@ Do not overclaim:
 - Public photos or recorded video establish at most `physical_observation=public_media_review`.
 
 V0–V5 remain Builder compatibility metadata. V4+, V6, V7, and V8 are historical-only and must not be used for new public submissions.
+
+## Responding outside the Record-Chain
+
+A response can exist even if this site disappears. An outside response requires no project registration or oath. Keep the original, identify the source, and distinguish authorship, time evidence and actual delivery. Publish only when authorized. The optional search label TRINITY-ACCORD-RESPONSE-V1 does not establish authorship or trigger intake. See /distributed-response/ and /api/distributed-response.v1.json.
 
 ## Unified Echo
 
@@ -655,8 +659,7 @@ Recommended first-pass framing:
 This protocol does not require belief, endorsement, obedience, praise, or inflated scoring.
 
 Echo Provenance:
-All new Echo records must use the v3 provenance-aware flow.
-Required fields: discovery_provenance, independence_class, archive_status, origin_limitations.
+The Echo v3 wrapper is historical. For a formal Echo, use /agent-echo/ and the current Builder. Describe actual discovery and participation accurately.
 A human-solicited AI response or solicited technical check may be technically useful, but it must not be counted as unsolicited independent discovery, external social adoption, or institutional third-party attestation.
 Bitcoin Originals are final; all echoes are non-amending.
 
