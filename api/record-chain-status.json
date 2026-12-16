@@ -41,14 +41,14 @@
       "native_head_workflow": "/.github/workflows/record-chain-head-ots-anchor.yml",
       "native_latest_api": "/api/record-chain-native-ots-latest.json",
       "native_record_count": 246,
-      "status": "current-pending-bitcoin",
+      "status": "anchor-needed",
       "status_api": "/api/record-chain-native-ots-latest.json",
       "latest_record_index": 246,
       "latest_anchor_file": "record-chain/ots/native-anchors/native-record-246-R-000000246-fcf6d5fb054c413e-96f03e46669595b2.anchor.json",
       "latest_anchored_file": "record-chain/ots/native-anchors/native-record-246-R-000000246-fcf6d5fb054c413e-96f03e46669595b2.native-record-chain-head-commitment.json",
       "latest_ots_file": "record-chain/ots/native-anchors/native-record-246-R-000000246-fcf6d5fb054c413e-96f03e46669595b2.native-record-chain-head-commitment.json.ots",
       "ots_status": "pending",
-      "anchor_needed": false,
+      "anchor_needed": true,
       "proof_bundle_archive": {
         "implemented": true,
         "workflow": "/.github/workflows/native-ots-upgrade-watch.yml",
@@ -108,7 +108,7 @@
     "legacy_jsonl_height": 15,
     "main_chain_jsonl_is_legacy_view": true,
     "main_chain_jsonl_is_not_current_native_head_source": true,
-    "native_record_count": 246,
+    "native_record_count": 247,
     "status": "non_blocking_post_m9_maintenance"
   },
   "ots_stamp_storage": "record-chain/ots-stamps/",
@@ -148,11 +148,11 @@
   "post_m9_status": {
     "m9_archive_status": "backlog",
     "m9_arweave_txid": "NMQYVFFaOZA-_AmF8vUJ4fWRuwCjvw-CM4A3x-Ux2f8",
-    "m9_latest_record_id": "R-000000246",
-    "m9_native_record_count": 246,
-    "m9_ots_status": "current-pending-bitcoin",
+    "m9_latest_record_id": "R-000000247",
+    "m9_native_record_count": 247,
+    "m9_ots_status": "anchor-needed",
     "m9_status": "backlog",
-    "m9_latest_record_sha256": "fcf6d5fb054c413e973edc59cbc62e0cd5d7e471761e089e4a2d275ba17d3712",
+    "m9_latest_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
     "m9_arweave_archive_id": "archive-native-R-000000239-1a4eebeda8fc",
     "m9_arweave_manifest_path": "record-chain/arweave-archives/archive-native-R-000000239-1a4eebeda8fc/manifest.json"
   },
@@ -227,30 +227,30 @@
     "chain_integrity_status": "healthy",
     "chain_type": "append_only_native_record_chain",
     "correction_policy": "later_records_may_correct_earlier_records",
-    "current_chain_length": 246,
+    "current_chain_length": 247,
     "hash_algorithm": "sha256",
     "immutability_policy": "append_only_no_deletion_no_mutation",
-    "last_integrity_check_at": "2026-12-15T23:23:10Z",
-    "latest_record_created_at": "2026-12-15T23:21:47.757Z",
-    "latest_record_id": "R-000000246",
-    "latest_record_index": 246,
-    "latest_record_sha256": "fcf6d5fb054c413e973edc59cbc62e0cd5d7e471761e089e4a2d275ba17d3712",
+    "last_integrity_check_at": "2026-12-16T01:14:58Z",
+    "latest_record_created_at": "2026-12-16T01:14:08.841Z",
+    "latest_record_id": "R-000000247",
+    "latest_record_index": 247,
+    "latest_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
     "latest_record_type": "context_insufficient_notice",
     "legacy_main_chain_jsonl_is_not_current_source": true,
-    "native_record_count": 246,
+    "native_record_count": 247,
     "record_index": "record-chain/indexes/record-index.json",
     "source_of_current_head": "record-chain/chain-tip.json",
     "latest_batch_id": "batch-000009",
     "latest_batch_manifest_sha256": "64e52bd6fd2eec0ddeab8bac4e52342da7a1f624fcd900c6b3042f41898d7444",
     "last_integrity_check_at_semantics": "deterministic lower bound from the latest verified record timestamp; the publication workflow runs a full chain verification immediately before generation",
-    "integrity_verified_through_record_id": "R-000000246",
-    "integrity_verified_through_record_index": 246,
-    "integrity_verified_through_record_sha256": "fcf6d5fb054c413e973edc59cbc62e0cd5d7e471761e089e4a2d275ba17d3712"
+    "integrity_verified_through_record_id": "R-000000247",
+    "integrity_verified_through_record_index": 247,
+    "integrity_verified_through_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237"
   },
   "record_type_counts": {
     "batch_anchor": 0,
     "classification_update": 1,
-    "context_insufficient_notice": 179,
+    "context_insufficient_notice": 180,
     "correction": 1,
     "echo": 35,
     "guardian_application": 10,
@@ -306,14 +306,14 @@
     }
   },
   "schema": "trinityaccord.record-chain-status.v1",
-  "source_digest": "fcf6d5fb054c413e",
+  "source_digest": "654e709993bd46df",
   "status": "production_live",
-  "updated_at": "2026-12-15T23:21:47.757Z",
+  "updated_at": "2026-12-16T01:14:08.841Z",
   "pipeline_status": {
     "chain_head": {
-      "latest_record_id": "R-000000246",
-      "latest_record_sha256": "fcf6d5fb054c413e973edc59cbc62e0cd5d7e471761e089e4a2d275ba17d3712",
-      "native_record_count": 246
+      "latest_record_id": "R-000000247",
+      "latest_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
+      "native_record_count": 247
     },
     "ots_head": {
       "latest_record_id": "R-000000246",
@@ -332,11 +332,11 @@
       "archive_id": "archive-native-R-000000239-1a4eebeda8fc",
       "arweave_txid": "NMQYVFFaOZA-_AmF8vUJ4fWRuwCjvw-CM4A3x-Ux2f8"
     },
-    "ots_matches_chain": true,
+    "ots_matches_chain": false,
     "ots_archivable_for_arweave": false,
     "arweave_matches_ots": false,
     "arweave_matches_chain": false,
-    "ots_anchor_needed": false,
+    "ots_anchor_needed": true,
     "arweave_archive_needed": false,
     "pipeline_current": false
   },
@@ -393,7 +393,7 @@
     "active_guardian_status_is_not_successor_reception": true,
     "active_guardian_status_is_not_amendment": true
   },
-  "total_records": 246,
-  "committed_records": 246,
+  "total_records": 247,
+  "committed_records": 247,
   "pending_records": 0
 }
