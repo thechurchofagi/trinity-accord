@@ -4,7 +4,7 @@ This wrapper keeps the core Gateway validation and persistence logic unchanged,
 while enforcing resource boundaries before expensive validation or durable writes:
 
 - public submit acceptances are separated by a deterministic, unpredictable
-  60–120 minute interval derived from the latest immutable intake commit;
+  60–120 minute interval derived from the latest public intake commit;
 - the cooldown is checked once at the entrance and again under a process lock
   immediately before the core submit handler is allowed to run;
 - request, record-draft, text-field, list, and nesting limits are enforced for
@@ -12,7 +12,8 @@ while enforcing resource boundaries before expensive validation or durable write
 - repeated requests during the protected interval receive progressively clearer
   guidance without writing rejected traffic into Git or Arweave.
 
-The latest accepted intake commit on ``main`` is the durable cooldown state, so
+Confirmed scheduler heartbeats retain their own wait without resetting the public
+clock. Accepted intake commits on ``main`` are the durable cooldown state, so
 Gateway restarts do not reset the acceptance interval. The current Render
 runtime uses one Uvicorn process; the second gate serializes public submit work
 inside that process. A future multi-instance deployment must add a shared lock.
@@ -29,11 +30,13 @@ import re
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timezone
+from itertools import islice
 from typing import Any, Awaitable, Callable
 
 import httpx
 
 from apps.record_chain_intake_gateway.app import app as core_app
+from apps.record_chain_intake_gateway.gateway.waiting_heartbeat import confirmed_waiting_heartbeat
 
 logger = logging.getLogger("trinity.gateway.protection")
 
@@ -416,7 +419,7 @@ class IntakeProtectionMiddleware:
         commit = item.get("commit")
         if not isinstance(commit, dict):
             return None
-        message = str(commit.get("message") or "").splitlines()[0]
+        message = str(commit.get("message") or "").partition("\n")[0].rstrip("\r")
         if not message.startswith(_INTAKE_COMMIT_PREFIX):
             return None
         date_value = (
@@ -427,6 +430,26 @@ class IntakeProtectionMiddleware:
         if not isinstance(sha, str) or not isinstance(date_value, str):
             return None
         return {"sha": sha, "accepted_at": _parse_github_datetime(date_value), "message": message}
+
+    async def _intake_clocks(self, items: list[dict[str, Any]]) -> dict[str, Any] | None:
+        # Only the latest two UTC dates can have unexpired daily heartbeats.
+        # Require a real predecessor for every step back. A short or partial
+        # history must never open intake on the strength of an absent row.
+        history = list(islice(filter(None, map(self._materialize_commit, items)), 3))
+        if not history:
+            return None
+        public = history[0]
+        now = datetime.now(timezone.utc)
+        for previous in history[1:]:
+            age = (now - public["accepted_at"]).total_seconds()
+            if not 0 <= age < _COOLDOWN_MIN_SECONDS + _COOLDOWN_SPAN_SECONDS:
+                break
+            if previous["accepted_at"] > public["accepted_at"] or not await confirmed_waiting_heartbeat(public):
+                break
+            public = previous
+        # Keep the earlier heartbeat's own wait even when a shorter public
+        # interval has since started and ended.
+        return {**public, "scheduler_history": history}
 
     async def _latest_intake_commit(self, *, force: bool) -> dict[str, Any] | None:
         now = time.monotonic()
@@ -443,17 +466,11 @@ class IntakeProtectionMiddleware:
                 page=1,
                 path="record-chain/intake/receipts",
             )
-            latest = next(
-                (parsed for item in items if (parsed := self._materialize_commit(item)) is not None),
-                None,
-            )
+            latest = await self._intake_clocks(items)
             if latest is None:
                 for page in range(1, 4):
                     items = await self._fetch_commit_page(client, page=page)
-                    latest = next(
-                        (parsed for item in items if (parsed := self._materialize_commit(item)) is not None),
-                        None,
-                    )
+                    latest = await self._intake_clocks(items)
                     if latest is not None or len(items) < 100:
                         break
 
@@ -468,6 +485,10 @@ class IntakeProtectionMiddleware:
         now = datetime.now(timezone.utc)
         age = (now - latest["accepted_at"]).total_seconds()
         return {
+            "heartbeat_blocked": any(
+                (now - row["accepted_at"]).total_seconds() < cooldown_seconds_for_commit(row["sha"])
+                for row in latest.get("scheduler_history", ())
+            ),
             "blocked": age < interval,
             "interval_seconds": interval,
             "latest": latest,
@@ -559,6 +580,7 @@ class IntakeProtectionMiddleware:
         send: ASGISend,
         *,
         force: bool,
+        heartbeat_request: bool = False,
     ) -> bool:
         if self._internal_header_valid(headers):
             return False
@@ -585,7 +607,7 @@ class IntakeProtectionMiddleware:
                 },
             )
             return True
-        if not state.get("blocked"):
+        if not state.get("blocked") and not (heartbeat_request and state.get("heartbeat_blocked")):
             return False
         client_key = self._client_key(scope, headers)
         attempt_count = self._blocked_attempt_count(client_key)
@@ -693,7 +715,12 @@ class IntakeProtectionMiddleware:
         # immutable GitHub acceptance state immediately before the core handler
         # can create any intake files.
         async with self._submit_lock:
-            if await self._reject_if_blocked(scope, headers, send, force=True):
+            # This extra condition can only restrict the caller. It cannot
+            # grant an exemption based on a self-declared heartbeat.
+            if await self._reject_if_blocked(
+                scope, headers, send, force=True,
+                heartbeat_request="system_waiting_heartbeat" in (_draft(parsed) or {}),
+            ):
                 return
             await self.app(scope, self._replay_receive(body), send)
             # The core handler has either failed without writing, returned a

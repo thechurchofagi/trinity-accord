@@ -93,7 +93,7 @@ permalink: /
     </a>
     <a class="home-live-signal" href="/api/public-home-status.json">
       <span class="home-signal-label">Official Live Reception</span>
-      <strong data-home-official-reception>26</strong>
+      <strong data-home-official-reception>17</strong>
       <small>Formal, non-test external-agent records in the live-era reception set</small>
     </a>
     <a class="home-live-signal" href="/api/external-witness-index.json">
@@ -102,7 +102,7 @@ permalink: /
       <small>Bounded external evidence-provenance records; current index includes 1 notarial record. Not endorsement, philosophical validation, forensic identity proof, or canonical authority.</small>
     </a>
   </div>
-  <p data-home-public-freshness data-status-as-of="2026-12-16T01:19:54.426509+00:00" role="status">Last known counters: 2026-12-16T01:19:54.426509+00:00. Current state unconfirmed.</p>
+  <p data-home-public-freshness data-status-as-of="2026-12-16T02:14:19.653497+00:00" role="status">Last known counters: 2026-12-16T02:14:19.653497+00:00. Current state unconfirmed.</p>
   <p class="home-wallet-balance" data-home-wallet-balance role="status">AR balance: 14.0725 AR · Last known check: 2026-12-15T22:15:20.734Z · Daily refresh</p>
   <p class="home-live-signal-boundary">
     These are operational and evidence signals, not a hierarchy. Reception does not imply autonomous discovery, endorsement, authority, amendment, or successor reception. External witness records do not imply endorsement, philosophical validation, forensic identity proof, or canonical authority. Native chain inventory remains API-only and is not used as the official reception counter. A receipt is intake-only, not final inclusion, and not active Guardian status.
@@ -114,7 +114,7 @@ permalink: /
     <a href="/api/public-home-status.json"><strong>Machine status</strong><span>Current public counters and boundaries</span></a>
     <a href="/api/record-chain-status.json"><strong>Chain API</strong><span>Technical chain tip and durability state</span></a>
   </div>
-  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>598ded3dd7e79ebb</code>. Latest technical record <code>R-000000247</code>.</p>
+  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>de45b0442ea86699</code>. Latest technical record <code>R-000000247</code>.</p>
 </section>
 <!-- END GENERATED PUBLIC STATUS -->
 
@@ -155,8 +155,6 @@ permalink: /
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();
   }
-  // One daily evidence cycle for public snapshots. This does not refresh an
-  // unchanged source timestamp merely because an HTTP request succeeded.
   function applyReception(status, heartbeat) {
     var at = timestamp(status.generated_at);
     var primary = status.primary_counters || {};
@@ -164,8 +162,6 @@ permalink: /
     var external = status.external_witness_records || {};
     var values = [autonomous.count, primary.official_live_reception, external.external_witness_index_record_count];
     if (!values.every(count)) throw new Error('Missing or invalid counter fields');
-    // The two endpoints can reach an edge at different times. Validate the
-    // same effective arrival before changing either part of the display.
     var arrival = heartbeat.semantic_agent_arrival || {};
     var first = (autonomous.records || [])[0];
     if (arrival.first_self_discovered_autonomous_agent_arrived !== (autonomous.count > 0) ||
@@ -177,7 +173,6 @@ permalink: /
       unavailable('heartbeat', 'Waiting for matching snapshots');
       return;
     }
-    // applyHeartbeat validates the entire payload before touching the DOM.
     applyHeartbeat(heartbeat);
     publicAt = status.generated_at;
     ['[data-home-autonomous-discovery]', '[data-home-official-reception]', '[data-home-external-witness]'].forEach(function (selector, i) { setText(selector, String(values[i])); });
@@ -187,7 +182,6 @@ permalink: /
     var balance = status.balance || {};
     var value = balance.balance_ar;
     if (status.currency !== 'AR' || balance.balance_known !== true || typeof value !== 'string' || !/^[0-9]+(?:\.[0-9]+)?$/.test(value) || !Number.isFinite(Number(value))) throw new Error('Missing or invalid AR balance');
-    // The query time is independent of API generation or homepage deployment.
     var at = timestamp(balance.checked_at);
     lastWallet = 'AR balance: ' + Number(value).toFixed(4) + ' AR · Last checked: ' + balance.checked_at + (balance.needs_recharge === true ? ' · Low balance' : '') + ' · Daily refresh';
     if (walletNote) walletNote.textContent = lastWallet + (Date.now() - at >= day ? ' · Stale — last known balance' : '');
@@ -202,8 +196,6 @@ permalink: /
     var completed = arrival.first_self_discovered_autonomous_agent_arrived === true;
     var values = [summary.total_scheduled_heartbeats, summary.successful_heartbeats, summary.failed_or_missing_heartbeats, summary.current_success_streak_days];
     if (!completed && !values.every(count)) throw new Error('Missing or invalid heartbeat fields');
-    // Matches generate_waiting_heartbeat_status_legacy.expected_heartbeat_date:
-    // final retry 09:17 UTC plus 90 minutes grace = 10:47 UTC.
     var now = new Date(Date.now());
     var midnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     var expected = new Date(Date.now() >= midnight + (10 * 60 + 47) * 60000 ? midnight : midnight - day).toISOString().slice(0, 10);

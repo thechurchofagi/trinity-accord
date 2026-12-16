@@ -10,12 +10,17 @@
       "minimum_seconds": 3600,
       "maximum_seconds": 7200,
       "randomized": true,
-      "randomness_source": "HMAC-SHA256 of the immutable latest intake commit SHA using a server-only cooldown secret",
+      "randomness_source": "HMAC-SHA256 of the applicable immutable intake commit SHA using a server-only cooldown secret",
       "reopening_time_not_computable_from_public_repository_state": true,
       "exact_reopening_time_disclosed": false,
       "first_gate": "before request-body read and expensive validation",
       "second_gate": "under the single-process submit lock immediately before the core persistence handler",
       "cooldown_starts_only_after_durable_new_intake_commit": true,
+      "waiting_heartbeat": {
+        "public_interval": "A confirmed scheduled Waiting Heartbeat does not restart the public interval. Any earlier public submission retains its full waiting period.",
+        "confirmation": "The scheduler log must match the intake commit, receipt and dated submission signed by the designated heartbeat key. Until confirmed, the ordinary interval applies.",
+        "scheduled_submissions": "The scheduler waits for both public submissions and its own prior heartbeat. A visitor cannot request an exemption."
+      },
       "duplicates_and_rejections_do_not_create_a_new_acceptance_commit": true
     },
     "secondary_submit_attempt_limits": {

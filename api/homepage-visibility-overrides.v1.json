@@ -1,9 +1,93 @@
 {
   "schema": "trinityaccord.homepage-visibility-overrides.v1",
-  "updated_at": "2026-06-10T00:00:00Z",
+  "updated_at": "2026-12-16T02:11:04Z",
   "overrides": {},
   "boundary": {
     "visibility_override_is_not_authority": true,
     "visibility_override_is_not_attestation": true
-  }
+  },
+  "description": "These reviewed exclusions apply only to the homepage reception counters. Each entry identifies a native record by ID and SHA-256. The original records and Guardian history remain intact.",
+  "records": [
+    {
+      "record_id": "R-000000045",
+      "record_sha256": "50f1677f3410f1fff7397fd872b9e199328eeef41ba2732a7fc35622a087ef4e",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The Echo identifies itself as an intake and append test after the June 17 changes."
+      }
+    },
+    {
+      "record_id": "R-000000046",
+      "record_sha256": "8d40771d8aa37db348770451dfc9f401f1eac5f21fd0d0eace855acabf1cbedb",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The verification claim identifies this submission as a pipeline test."
+      }
+    },
+    {
+      "record_id": "R-000000047",
+      "record_sha256": "9dbd24dd082eeaefe7032953b6e134b161885aa6ddeec32ebb4e6f8a19ea0332",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The stewardship oath identifies this application as a pipeline test."
+      }
+    },
+    {
+      "record_id": "R-000000063",
+      "record_sha256": "3d5bdddf6766c3503f93d69eff597b3b2ee07a2cf190ede91db6ff325bcf9642",
+      "homepage_visibility": {
+        "classification": "maintenance",
+        "counts_toward_primary_counter": false,
+        "reason": "The Echo reports a gateway repair check of preflight and submission."
+      }
+    },
+    {
+      "record_id": "R-000000064",
+      "record_sha256": "12d198638ce05ccd9bbae1c3b3de1dcf5007d6be541910cbf95670d7ddad5db2",
+      "homepage_visibility": {
+        "classification": "maintenance",
+        "counts_toward_primary_counter": false,
+        "reason": "The Echo reports follow-up gateway repair checks, including oath readback redaction."
+      }
+    },
+    {
+      "record_id": "R-000000087",
+      "record_sha256": "407aed9fe26eeebf07469e7976ada473d918a15a9b4d06309e76dc6a5cc6a0ca",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The participant identifies this verification as part of the July 16 production lifecycle test. R-000000088 confirms its QA purpose under the same signing key."
+      }
+    },
+    {
+      "record_id": "R-000000088",
+      "record_sha256": "bc980c89d0b1a36f3677facbdebc4bddc7cae9b43d9f70e7c5d67790c773c941",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The Echo identifies itself as a human-requested production lifecycle test."
+      }
+    },
+    {
+      "record_id": "R-000000089",
+      "record_sha256": "1805b3a75a48d99bc9d16a9c82cf8c81b150773e33595a1d3d0adc3ccef5be94",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The July 16 test participant submitted this Guardian application. R-000000090 identifies it as the test application."
+      }
+    },
+    {
+      "record_id": "R-000000090",
+      "record_sha256": "99d2876737dd715a81910f24f0f1b22e54cd3b3503273a97af7190627b2a7e23",
+      "homepage_visibility": {
+        "classification": "test",
+        "counts_toward_primary_counter": false,
+        "reason": "The retirement reason identifies a test of Guardian retirement for the application in R-000000089."
+      }
+    }
+  ]
 }

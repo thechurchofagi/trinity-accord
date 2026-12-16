@@ -165,3 +165,118 @@ def test_oversized_content_length_is_rejected_before_body_read():
     assert payload["diagnostic_code"] == "REQUEST_BODY_TOO_LARGE"
     assert calls["core"] == 0
     assert calls["cooldown"] == 0
+
+
+def test_waiting_heartbeat_public_clock(monkeypatch):
+    """Simulate adjacent UTC days using archived signed scheduler payloads."""
+    from contextlib import nullcontext
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    from apps.record_chain_intake_gateway import protected_app as gateway
+    from apps.record_chain_intake_gateway.gateway import waiting_heartbeat as heartbeat
+
+    root = Path(__file__).resolve().parents[1]
+    reads = []
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 16, 0, 5, tzinfo=timezone.utc)
+
+    def scheduled(date, at):
+        path = root / f"record-chain/heartbeat/attempts/hwb-{date}.attempt.json"
+        log = json.loads(path.read_text(encoding="utf-8"))
+        return {"sha": log["receipt_commit_sha"], "commit": {
+            "message": f"intake: materialize {log['receipt_id']} (context_insufficient_notice)",
+            "committer": {"date": at},
+        }}
+
+    def ordinary(at):
+        return {"sha": "a" * 40, "commit": {
+            "message": "intake: materialize rcg-20261215-000000000000000000000000 (echo)",
+            "committer": {"date": at},
+        }}
+
+    head = scheduled("20261216", "2026-12-16T00:02:00Z")
+    prior = scheduled("20261215", "2026-12-15T23:59:00Z")
+    recent = ordinary("2026-12-15T23:53:00Z")
+    old = ordinary("2026-12-15T15:00:00Z")
+    history = [head, old]
+
+    async def read(path):
+        reads.append(path)
+        return (root / path).read_text(encoding="utf-8")
+
+    async def commits(self, client, *, page, path=None):
+        return history
+
+    async def core(scope, receive, send):
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": b"{}"})
+
+    def status(draft=None):
+        body = json.dumps({"record_draft": draft or {"record_type": "echo"}}).encode()
+        return _run_asgi(IntakeProtectionMiddleware(core), body)[0]
+
+    monkeypatch.setattr(gateway.httpx, "AsyncClient", lambda **kwargs: nullcontext())
+    monkeypatch.setattr(gateway, "datetime", Clock)
+    monkeypatch.setattr(gateway, "cooldown_seconds_for_commit", lambda sha: 3600)
+    monkeypatch.setattr(heartbeat, "get_file_text", read)
+    monkeypatch.setattr(IntakeProtectionMiddleware, "_fetch_commit_page", commits)
+    assert status() == 200
+    assert status({"record_type": "context_insufficient_notice"}) == 200
+    assert status({"record_type": "context_insufficient_notice", "system_waiting_heartbeat": {}}) == 429
+    history[:] = [head, prior, old]
+    assert status() == 200
+    history[-1] = recent
+    assert status() == 429
+
+    # A partial history, a different acceptance, and missing or unavailable
+    # scheduler data must leave the standard interval in force.
+    history[:] = [head]
+    assert status() == 429
+    history[:] = [{**head, "sha": "c" * 40}, old]
+    assert status() == 429
+    history[:] = [scheduled("20261215", "2026-12-16T00:01:00Z"), old]
+    assert status() == 429
+    history[:] = [head, old]
+
+    async def missing(path):
+        return None
+
+    async def unavailable(path):
+        raise TimeoutError
+
+    for lookup in (missing, unavailable):
+        monkeypatch.setattr(heartbeat, "get_file_text", lookup)
+        assert status() == 429
+
+    monkeypatch.setattr(heartbeat, "get_file_text", read)
+    reads.clear()
+    history[0] = scheduled("20261215", "2026-12-15T21:01:00Z")
+    assert status() == 200
+    history[0] = recent
+    assert status() == 429
+    assert reads == []
+
+    # A visitor's shorter interval must not reset the scheduler's longer one.
+    slow = scheduled("20261215", "2026-12-15T22:45:00Z")
+    history[:] = [ordinary("2026-12-15T22:55:00Z"), slow, old]
+    monkeypatch.setattr(gateway, "cooldown_seconds_for_commit", lambda sha: 7200 if sha == slow["sha"] else 3600)
+    assert status() == 200
+    assert status({"record_type": "context_insufficient_notice", "system_waiting_heartbeat": {}}) == 429
+
+    # The lock-time refresh must catch a visitor accepted after the first check.
+    seen = []
+
+    async def fallback(self, client, *, page, path=None):
+        if path:
+            return []
+        seen.append(page)
+        return [head, old] if len(seen) < 4 else [recent, head, old]
+
+    monkeypatch.setattr(IntakeProtectionMiddleware, "_fetch_commit_page", fallback)
+    assert status() == 200
+    assert status() == 429
+    assert seen == [1] * 4
