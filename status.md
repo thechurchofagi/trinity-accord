@@ -93,7 +93,7 @@ All three checked-in Zenodo state files record `remote_full_readback_sha256_veri
 
 Machine-readable index: [`/archive/encrypted-witness-archives.v1.json`](/archive/encrypted-witness-archives.v1.json). Verified state records: `archive/first-star-moon-zenodo-state.json`, `archive/second-star-moon-zenodo-state.json`, and `archive/bubble-constellation-zenodo-state.json`.
 
-The currently verified core repository DOI `10.5281/zenodo.22020122` predates this index. These three archives therefore remain outside the declared GitHub-independent cold-recovery order until a later verified core repository version contains the index and DOI pointers; their existing GitHub and Zenodo copies are already covered by weekly metadata-availability checks.
+A public restore of [10.5281/zenodo.25277555](https://doi.org/10.5281/zenodo.25277555) reproduced the index and all three Zenodo state files at source commit `e98fb28eee2e`. The August 20 version `10.5281/zenodo.22020122` predates this index. The December version lets readers locate the three archives and check their file hashes without GitHub or this website. The encrypted files remain in their own deposits.
 
 Deletion/destruction receipts document the completed workflow boundary. They are not a claim of forensic inspection of device sectors, operating-system caches, cloud-sync snapshots or service-provider internal backups.
 
@@ -200,7 +200,7 @@ If a mirror is unavailable, try in this order:
 3. **Arweave bundle extraction** — see [downloads/arweave-bundle-verification.md](/downloads/arweave-bundle-verification).
 4. **Alternative IPFS or chain explorer** — try `dweb.link`, `gateway.pinata.cloud`, or [Etherscan](https://etherscan.io/tx/0x7bdff0d696337ceb04539b44a746d0f13ce731ac25de259d8a4faf69b276a628) for the relevant pointer.
 
-The encrypted witness layer has direct DOI copies (`10.5281/zenodo.22169173`, `10.5281/zenodo.22159955`, and `10.5281/zenodo.22170072`), but it is deliberately not listed as part of the GitHub-independent fallback order until the unified index is included in a later verified core repository DOI.
+To recover the encrypted witness archives, open `archive/encrypted-witness-archives.v1.json` in the restored repository. Follow the three Zenodo record links there and compare the downloaded files with the SHA-256 values under `source_inventory` in the corresponding state files.
 
 ## Known issues
 {: #known-issues }

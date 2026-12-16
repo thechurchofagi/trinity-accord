@@ -193,7 +193,13 @@ research paper DOI and the Weekly Continuity dataset.
 Use `preservation/recovery-catalog.json` to select a release. Check its fixed
 record against the public DOI and the manifest. The sequence 4 status in
 `preservation/repository-preservation-state-v2.json` describes an earlier
-checkpoint. The later deposit 22020122 appears in `preservation/zenodo-state.json`.
+checkpoint. The [August 20 version](https://doi.org/10.5281/zenodo.22020122) and the
+[December 16 version](https://doi.org/10.5281/zenodo.25277555) have separate entries
+in the live repository's `preservation/zenodo-state.json`. The December restore
+reproduced the witness index and its three state files. Use
+`archive/encrypted-witness-archives.v1.json` to find the separate ciphertext
+deposits. The catalog inside a snapshot records the state before its own
+publication. Verify the snapshot against its manifest.
 Schema numbers alone do not order deposit dates.
 
 <details markdown="1">
