@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.native-ots-backlog.v1",
-  "updated_at": "2026-12-16T02:38:50Z",
+  "updated_at": "2026-12-16T17:34:21Z",
   "items": [
     {
       "key": "9500673381367a9c586dcac6cc6994383dca1993e92d9ae11cf9f183c8878b22",
@@ -2243,7 +2243,7 @@
       "next_action": "upload_native_ots_bundle"
     },
     {
-      "key": "5b5a09d38cac42e760bc75da03c2de92dd2cc009ba8ac3994e2c3ee307c0bf48",
+      "key": "eed9a8ee948f957fd2af5bd562b107f40b0ed5b3e3e8886d18295ea1fd2fd9c8",
       "kind": "native_ots_bundle",
       "record_index": 247,
       "archive_status": "pending_upload",
@@ -2251,7 +2251,7 @@
       "ots_status": "verified",
       "anchor_file": "record-chain/ots/native-anchors/native-record-247-R-000000247-654e709993bd46df-d330fe7067536353.anchor.json",
       "bundle_file": "record-chain/ots/native-arweave-bundles/native-record-247-R-000000247-654e709993bd46df-d330fe7067536353.anchor.verified.arweave-bundle.json",
-      "bundle_sha256": "30d5c30b81a46c5726af02a0109f8a7bb4f8d892ed78b9ab09585c76ed1874dd",
+      "bundle_sha256": "82828f816d34a4b354b8bba2e92430daa5c96c98b8589d8b3b9a47d16c4e5f59",
       "tx_id": null,
       "retry_count": 0,
       "last_attempt_at": null,

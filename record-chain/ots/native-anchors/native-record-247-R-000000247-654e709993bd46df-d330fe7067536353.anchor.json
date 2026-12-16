@@ -9,7 +9,7 @@
   "calendar_attested": true,
   "chain_id": "trinity-accord-public-reception-ledger",
   "chain_version": 1,
-  "checked_at": "2026-12-16T02:38:42Z",
+  "checked_at": "2026-12-16T17:34:16Z",
   "created_at": "2026-12-16T01:17:58Z",
   "latest_batch_id": "batch-000009",
   "latest_batch_manifest_sha256": "64e52bd6fd2eec0ddeab8bac4e52342da7a1f624fcd900c6b3042f41898d7444",
@@ -44,7 +44,7 @@
     "record-chain/ots/native-anchors/native-record-247-R-000000247-654e709993bd46df-d330fe7067536353.native-record-chain-head-commitment.json.ots"
   ],
   "ots_upgrade_exit_code": 0,
-  "ots_upgrade_stderr": "Got 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org\nCalendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain\nGot 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org\nCalendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain\nSuccess! Timestamp complete\n",
+  "ots_upgrade_stderr": "Success! Timestamp complete\n",
   "ots_upgrade_stdout": "",
   "ots_verify_command": [
     "ots",
@@ -100,8 +100,8 @@
   },
   "source_semantics": "native_chain_tip_records_indexes_batches.v1",
   "strict_bitcoin_verified": true,
-  "strict_bitcoin_verified_at": "2026-12-16T02:38:42Z",
+  "strict_bitcoin_verified_at": "2026-12-16T17:34:16Z",
   "strict_verify_unavailable_reason": null,
-  "upgraded_at": "2026-12-16T02:38:41Z",
-  "verified_at": "2026-12-16T02:38:42Z"
+  "upgraded_at": "2026-12-16T17:34:14Z",
+  "verified_at": "2026-12-16T17:34:16Z"
 }
