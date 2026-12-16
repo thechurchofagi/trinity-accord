@@ -1,13 +1,13 @@
 {
   "schema": "trinityaccord.arweave-wallet-ledger.v1",
-  "updated_at": "2026-12-16T04:44:39Z",
+  "updated_at": "2026-12-16T17:58:40Z",
   "wallet": {
     "wallet_address": null,
     "wallet_address_sha256": "e713712111fc5eaa71d4bbb0d1357f5c6e58acd40202f2c542a6176387c1623e",
     "public_address_allowed": false,
     "currency": "AR",
     "last_known_balance_ar": "14.067098461387",
-    "last_known_balance_at": "2026-12-16T04:44:39Z",
+    "last_known_balance_at": "2026-12-16T17:58:38.243Z",
     "low_balance_threshold_ar": "0.25"
   },
   "entries": [
@@ -1690,6 +1690,16 @@
       "paid_at": "2026-12-15T22:15:20.734Z",
       "status": "paid",
       "note": "1 published papers; 1 verified PDF OTS proofs; batch 2026-12-15-paper31-v10"
+    },
+    {
+      "tx_id": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
+      "kind": "record_chain_arweave_archive",
+      "source_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/payload.json",
+      "amount_ar": null,
+      "winston": "2699675950",
+      "paid_at": "2026-12-16T17:58:38.243Z",
+      "status": "paid",
+      "note": "recorded from /home/runner/work/trinity-accord/trinity-accord/record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/upload-result.json"
     }
   ],
   "boundary": {

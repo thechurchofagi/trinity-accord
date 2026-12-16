@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.arweave-wallet-status.v1",
-  "generated_at": "2026-12-16T04:44:39Z",
+  "generated_at": "2026-12-16T17:58:48Z",
   "currency": "AR",
   "wallet": {
     "wallet_address": null,
@@ -8,17 +8,17 @@
     "public_address_allowed": false
   },
   "spending": {
-    "total_paid_uploads": 168,
-    "total_spent_ar": "0.98431273992",
-    "last_upload_cost_ar": "0.005399147091",
-    "last_upload_tx_id": "02nPNx9lsi0tyYuwOb-UBuyFmT65M41pAjPLDqMysT8",
-    "last_upload_kind": "research_paper_ots_archive",
-    "last_upload_at": "2026-12-15T22:15:20.734Z"
+    "total_paid_uploads": 169,
+    "total_spent_ar": "0.98701241587",
+    "last_upload_cost_ar": "0.00269967595",
+    "last_upload_tx_id": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
+    "last_upload_kind": "record_chain_arweave_archive",
+    "last_upload_at": "2026-12-16T17:58:38.243Z"
   },
   "balance": {
     "balance_known": true,
     "balance_ar": "14.067098461387",
-    "checked_at": "2026-12-16T04:44:39Z",
+    "checked_at": "2026-12-16T17:58:38.243Z",
     "low_balance_threshold_ar": "0.25",
     "low_balance": false,
     "needs_recharge": false,
