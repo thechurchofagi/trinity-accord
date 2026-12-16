@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.arweave-wallet-status.v1",
-  "generated_at": "2026-12-15T22:17:50Z",
+  "generated_at": "2026-12-16T04:44:39Z",
   "currency": "AR",
   "wallet": {
     "wallet_address": null,
@@ -17,8 +17,8 @@
   },
   "balance": {
     "balance_known": true,
-    "balance_ar": "14.072497608478",
-    "checked_at": "2026-12-15T22:15:20.734Z",
+    "balance_ar": "14.067098461387",
+    "checked_at": "2026-12-16T04:44:39Z",
     "low_balance_threshold_ar": "0.25",
     "low_balance": false,
     "needs_recharge": false,
