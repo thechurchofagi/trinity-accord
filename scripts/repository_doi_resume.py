@@ -1,6 +1,7 @@
 """Reconcile an interrupted repository upload. Never create a version here."""
 from datetime import datetime
 import hashlib
+import http.client
 import html
 import re
 import time
@@ -19,7 +20,7 @@ def require(ok, message):
 
 def transient(exc):
     return (re.search(r"HTTP (429|50[0234])\b", str(exc)) is not None
-            or isinstance(exc.__cause__, (TimeoutError, ConnectionError))
+            or isinstance(exc.__cause__, (TimeoutError, ConnectionError)) or str(exc).startswith("Upload transport interrupted")
             or "timed out" in str(exc))
 
 
@@ -27,6 +28,8 @@ class Client(pub.ZenodoClient):
     """Automatic retries are confined to reads."""
     def request(self, method, url, **kwargs):
         require(self._url(url).startswith(API + "/"), "Unexpected record origin")
+        if method == "PUT" and kwargs.get("content_type") == "application/octet-stream":
+            return self.put_stream(url, kwargs["data"])
         for attempt in range(4):
             try:
                 return super().request(method, url, **kwargs)
@@ -34,6 +37,36 @@ class Client(pub.ZenodoClient):
                 if method != "GET" or attempt == 3 or not transient(exc):
                     raise
                 time.sleep(10 * (attempt + 1))
+
+    def put_stream(self, url, data):
+        """Send one HTTPS PUT in bounded writes, as in the witness uploader."""
+        require(re.fullmatch(API + r"/files/[0-9a-fA-F-]{36}/[a-zA-Z0-9_.-]+", url)
+                and url.rsplit("/", 1)[1] in NAMES, "Unexpected upload target")
+        size = len(data)
+        headers = self._headers("application/octet-stream")
+        headers["Content-Length"] = str(size)
+        sent = 0
+        conn = http.client.HTTPSConnection("zenodo.org", timeout=900)
+        try:
+            conn.putrequest("PUT", url.removeprefix("https://zenodo.org"))
+            for key, value in headers.items():
+                conn.putheader(key, value)
+            conn.endheaders()
+            block = 512 * 1024
+            for i in range(0, size, block):
+                piece = data[i:i+block]
+                conn.send(piece)
+                sent += len(piece)
+                if sent == size or sent % (32 * 1024 * 1024) == 0:
+                    print("Upload progress", url.rsplit("/", 1)[1], sent, size, flush=True)
+            response = conn.getresponse()
+            response.read()
+            if not 200 <= response.status < 300:
+                raise SystemExit(f"Zenodo API PUT failed with HTTP {response.status}")
+        except (OSError, http.client.HTTPException) as exc:
+            raise SystemExit(f"Upload transport interrupted after {sent} bytes") from exc
+        finally:
+            conn.close()
 
     def request_bytes(self, url):
         require(self._url(url).startswith(API + "/") or url.startswith("https://zenodo.org/records/"),

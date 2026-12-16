@@ -332,3 +332,44 @@ def test_draft_only_listing_requires_independent_public_head(attempt, client, mo
         with pytest.raises(SystemExit):
             resume.inspect(client, state, spec, package)
     assert seen and not client.writes
+
+@pytest.mark.parametrize("code", [200, 201, 502])
+def test_large_transfer_is_one_fixed_length_request(monkeypatch, code):
+    size = 5*1024*1024 + 9
+    body = b"x" * size
+    requests, pieces, closed, headers = [], [], [], {}
+
+    class Connection:
+        def __init__(self, host, timeout):
+            assert host == "zenodo.org" and timeout == 900
+
+        def putrequest(self, method, path):
+            requests.append((method, path))
+
+        def putheader(self, k, v):
+            headers[k] = v
+
+        def endheaders(self):
+            pass
+
+        def send(self, piece):
+            pieces.append(piece)
+
+        def getresponse(self):
+            return SimpleNamespace(status=code, read=lambda: b"{}")
+
+        def close(self):
+            closed.append(True)
+
+    monkeypatch.setattr(resume.http.client, "HTTPSConnection", Connection)
+    client = resume.Client("offline-placeholder", pub.DEFAULT_API)
+    path = "/api/files/00000000-1111-2222-3333-444444444444/" + NAMES[0]
+    args = ("PUT", "https://zenodo.org" + path)
+    if code >= 400:
+        with pytest.raises(SystemExit, match="HTTP 502"):
+            client.request(*args, data=body, content_type="application/octet-stream")
+    else:
+        client.request(*args, data=body, content_type="application/octet-stream")
+    assert closed == [True] and requests == [("PUT",path)]
+    assert headers["Content-Length"] == str(size)
+    assert max(map(len,pieces)) <= 512*1024 and b"".join(pieces) == body
