@@ -195,16 +195,25 @@ def update_evidence_manifest(report: dict[str, Any]) -> None:
     })
     btc.pop("non_amending_ancillary", None)
     btc.pop("l1_inscription_content_and_taproot_binding", None)
-    repo = state.get("repository_preservation", {})
+    repo = state["repository_preservation"]
+    # Sequence 4 stays fixed. A later public restore covers the expanded v2 annex.
+    receipt_path = "preservation/bitcoin12-doi-closure-observation-v1.json"
+    receipt = load(ROOT / receipt_path)
+    if (receipt["status"] != "passed" or receipt["public_doi_only_cold_restore"] != "passed"
+            or receipt["bitcoin_l1_l2_l3"] != "12/12 PASS"):
+        raise SystemExit("Bitcoin v2 DOI restore has not been verified")
+    repo["latest_published_version_doi_scope"] = "Sequence 4 evidence checkpoint only"
+    repo["repository_version_catalog"] = "preservation/recovery-catalog.json"
     delta = repo.setdefault("live_repository_delta", {})
     delta.update({
-        "status": "bitcoin_v2_verified_in_git_pending_next_repository_preservation_version",
+        "status": "bitcoin_v2_public_doi_restore_verified",
         "bitcoin_proof_v2_additions": 4,
         "bitcoin_current_proof_count": 12,
         "independent_tag5_cbor_metadata_now_archived": 1,
-        "new_doi_publication": "required_for_current_git_delta_not_yet_claimed_here",
-        "new_arweave_upload": "required_for_current_git_delta_not_yet_claimed_here",
-        "recovery_boundary": "The currently named older DOI remains an exact historical publication baseline until a new version is publicly verified. Current Git v2 proof bytes are not retroactively attributed to it.",
+        "new_doi_publication": receipt["repository_doi"],
+        "public_restore_observation": receipt_path,
+        "new_arweave_upload": receipt["arweave_publication_status"],
+        "recovery_boundary": "The Bitcoin v2 restore covers the exact version named by its observation. Sequence 4 retains its original eight inscriptions. Use the recovery catalog for later repository versions.",
     })
     doc["source_digest"] = canonical_source_digest(doc)
     dump(path, doc)
@@ -274,7 +283,7 @@ def update_recovery_catalog() -> None:
         "manifest": V2_MANIFEST_REL,
         "offline_report": V2_REPORT_REL,
         "verifier": V2_VERIFIER,
-        "published_repository_version_boundary": "The current verified v2 proof is Git-tracked after the currently named checkpoint DOI. Do not attribute v2 bytes to an older DOI; resolve the concept DOI after the next verified publication.",
+        "published_repository_version_boundary": "The eight-inscription Sequence 4 checkpoint predates v2. Check the selected version's tracked-files.json for the v2 manifest, report and verifier before attributing the 12-inscription proof to that version.",
     }
     checkpoint = core["current_evidence_checkpoint"]
     checkpoint["historical_scope_note"] = "Immutable checkpoint v4 predates the 12-item Bitcoin v2 proof and remains correctly described as an 8-Bitcoin publication baseline."

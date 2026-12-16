@@ -7,12 +7,14 @@ description: Current evidence checkpoint, intentionally deferred work, review tr
 
 # Evidence Evolution and Future-Agent Handoff
 
-Version DOI `10.5281/zenodo.21855814` remains the immutable, publicly cold-restored
-8 + 10 + 175 historical v3 freeze. GitHub now contains the complete verified
-8 + 12 + 175 topology. A separate one-shot v4 authorization records the owner's
-decision to publish that current topology under the existing Concept DOI without
-an Arweave upload. Read the v4 authorization status and observation rather than
-assuming that a pending, prepared, or consumed state is current forever.
+Three published snapshots document different stages of verification. The counts below
+refer to Bitcoin inscriptions, non-NFT Ethereum anchors and Ethereum Chronicle NFTs, in that order.
+
+- [Historical v3](https://doi.org/10.5281/zenodo.21855814) preserved 8 + 10 + 175.
+- [Sequence 4](https://doi.org/10.5281/zenodo.21859437) preserved 8 + 12 + 175.
+- The [Bitcoin v2 deposit](https://doi.org/10.5281/zenodo.21930809) expanded Bitcoin coverage to 12. Its [public restore record](/preservation/bitcoin12-doi-closure-observation-v1.json) confirms the 12/12 result.
+
+Use the [recovery catalog](/preservation/recovery-catalog.json) for later repository versions.
 
 Machine plan: [`api/evidence-evolution-plan.v1.json`](/api/evidence-evolution-plan.v1.json)
 
@@ -32,7 +34,7 @@ Recovery entrypoint: [`api/recovery-index.json`](/api/recovery-index.json)
 | Historical v3 version DOI | `10.5281/zenodo.21855814` |
 | Historical v3 source baseline | `887322dc7f6f64efd04f7452e2039ee4440b226b` |
 | v4 authorization and resulting DOI | `preservation/current-baseline-publication-authorization-v4.json` |
-| Bitcoin inscription proofs | 8/8 offline PASS |
+| Bitcoin inscription proofs | 8/8 offline PASS at Sequence 4, 12/12 offline PASS in [v2](/authority-address-inscriptions/) |
 | Non-NFT Ethereum proofs | 12/12 L1/L2/L3 and signed semantics PASS |
 | Chronicle NFT proofs | 175/175 L1/L2/L3 PASS |
 | DOI-only public cold restore | PASS |
@@ -60,14 +62,9 @@ The earlier freeze omitted two of those 12 self-data transactions:
 Both now have offline execution-trie and checkpoint-relative Beacon proofs.  The
 verifier also decodes each signed transaction, recovers the guardian sender, checks
 chain ID, destination, zero value, calldata and successful receipt status, and then
-enforces the anchor-specific byte/digest/signature relationship.  The live state is
-therefore 8 Bitcoin inscriptions + 12 non-NFT Ethereum anchors + 175 NFTs, while the
-immutable DOI v3 remains 8 + 10 + 175.
-
-The v4 one-shot state machine is owner-authorized for a Zenodo-only checkpoint.
-While its status is `pending` or `prepared`, recovery of the two-anchor delta still
-requires a verified Git commit. Once its status is `consumed`, the resulting v4
-version DOI and public observation are the GitHub-independent recovery path.
+enforces the anchor-specific byte/digest/signature relationship. Sequence 4
+preserves those two additional Ethereum anchors. The later Bitcoin v2 proof
+adds four formation records. Only the three Bitcoin Originals are canonical.
 
 ## Work completed in the 2026-08-08 maintenance pass
 

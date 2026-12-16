@@ -72,7 +72,7 @@ The digest manifest defines evidence coverage. It is not itself canonical author
 |---|---|---|
 | BTC BIP340 signature | PASS | Signs authority manifest / coverage chain |
 | Legacy ETH witness | 8/8 PASS | Historical cross-chain witness set, not authority |
-| Bitcoin inscription proof annex | 8/8 L1/L2/L3 PASS | Offline exact-content/Taproot, block+witness inclusion and checkpoint-relative PoW proof |
+| [Bitcoin inscription proof annex v2](/authority-address-inscriptions/) | 12/12 L1/L2/L3 PASS | August 14 snapshot of four formation records, three Originals and five later non-amending records. Offline checks cover exact content, Taproot binding, block and witness inclusion and checkpoint-relative PoW. |
 | Non-NFT Ethereum proof annex | 12/12 L1/L2/L3 PASS | Offline execution and checkpoint-relative PoS proof; weak-subjectivity boundary explicit |
 | Chronicle NFT proof annex | 175/175 L1/L2/L3 PASS | Offline collection/mint/consensus proof; Chronicle evidence, not authority |
 | OTS Bitcoin timestamp | PASS | Time anchoring for manifest/proof artifacts |
@@ -106,7 +106,7 @@ The OTS proof is complete and Bitcoin-anchored, but has not yet been verified th
 
 ## 11. Verification Infrastructure
 
-The required `Run Current Tests` workflow verifies the checked-in Bitcoin 8/8, non-NFT Ethereum 12/12 and Chronicle NFT 175/175 proof annexes without network access. Older manual workflows remain compatibility tools for release assets, tokenURI/CID coverage, digest-manifest integrity, BTC/ETH witnesses, Bitcoin transaction anchors and OTS anchors; their results must not be substituted for the current checkpoint model without matching their declared inputs.
+The `Run Current Tests` workflow checks the August 9 checkpoint, including Bitcoin v1 (8/8), non-NFT Ethereum (12/12) and Chronicle NFT (175/175) offline proofs. For the expanded Bitcoin set, run `python3 evidence/bitcoin-inscription-proof-annex-v2/verification/verify_annex.py`. Older manual workflows remain compatibility tools for release assets, tokenURI/CID coverage, digest-manifest integrity, BTC/ETH witnesses, Bitcoin transaction anchors and OTS anchors; their results must not be substituted for the current checkpoint model without matching their declared inputs.
 
 Verification outputs include:
 
@@ -120,13 +120,12 @@ Verification outputs include:
 
 Core evidence backup and guardianship mirror coverage is substantially complete.
 
-No urgent unrecoverable large-payload gap is currently identified because `nft-backup-v1` and the publicly cold-restored Zenodo annex preserve the NFT package bytes. There is nevertheless a concrete availability-surface gap: `nft-arweave-mirror-175-v1` is empty.
+No urgent unrecoverable large-payload gap is currently identified because `nft-backup-v1` and the publicly cold-restored Zenodo annex preserve the NFT package bytes. The empty `nft-arweave-mirror-175-v1` Release is retained only as a historical reference.
 
 Remaining work is optional hardening or requires an explicit external source:
 
 - local-node / fullnode-independent OTS verification
 - optional OTS bundle v2 including original timestamped files
-- retire or rehydrate the empty `nft-arweave-mirror-175-v1` Release
 - run the legacy full-evidence-chain verifier only after providing a compatible, verified 175-tar source; do not treat the empty Release as such a source
 
 Periodic legacy-pointer coverage and public recovery availability are now automated by the read-only `Public Recovery Availability` workflow. It checks the two NFT Release inventories, the current core and NFT-annex Zenodo file metadata, deployed `/api/status.json`, and the protected Gateway health endpoint without downloading the large recovery payloads.

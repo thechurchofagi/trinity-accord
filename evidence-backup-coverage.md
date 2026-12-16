@@ -15,7 +15,7 @@ The three Bitcoin inscriptions remain canonical authority. The original Covenant
 
 BTC BIP340 signature, Ethereum witnesses, and OTS Bitcoin timestamping strengthen the digest-manifest layer. Arweave, the GitHub repository, `nft-backup-v1`, and the public Zenodo recovery annexes provide the active availability paths. The older `nft-arweave-mirror-175-v1` Release currently contains zero custom assets and must not be described as a current byte mirror.
 
-There is no urgent unrecoverable large-payload gap, but the empty historical NFT Release must be retired or rehydrated and legacy verifier entrypoints must not default to it.
+For the 175 Ethereum Chronicle records, use the [media annex](https://doi.org/10.5281/zenodo.21754229) with the [media recovery map](/preservation/chronicle-media-recovery.v1.json). Legacy verifiers that expect 175 individual tar files require a compatible source.
 
 ## Corrected Audit Facts
 
@@ -26,7 +26,7 @@ There is no urgent unrecoverable large-payload gap, but the empty historical NFT
 | Guardian Attestation | Bitcoin-inscribed non-amending fortification |
 | Legacy ETH witness verification | 8/8 PASS |
 | Current non-NFT Ethereum proof annex | 12/12 L1/L2/L3 PASS, offline |
-| Current Bitcoin inscription proof annex | 8/8 L1/L2/L3 PASS, offline |
+| [Bitcoin inscription proof annex v2](/authority-address-inscriptions/) | 12/12 L1/L2/L3 PASS offline for the August 14 snapshot, including four formation records, three Originals and five later non-amending records |
 | Current Chronicle NFT proof annex | 175/175 L1/L2/L3 PASS, offline |
 | OTS status | complete and Bitcoin-anchored; not yet local-node/fullnode-independent |
 | GitHub role | non-amending mirror and verification infrastructure |
@@ -92,4 +92,4 @@ For the 175 Ethereum Chronicle tokens, use the [verified leaf map](/preservation
 
 Core evidence backup coverage is substantially complete.
 
-There is no urgent unrecoverable large-payload gap because the content-complete backup and DOI annex passed public cold restore. Weekly read-only automation now checks legacy pointer coverage, both relevant NFT Release inventories, the current core and NFT-annex Zenodo metadata, deployed status parity, and protected Gateway health. Remaining work is limited to retiring or rehydrating the empty historical NFT Release, running any legacy 175-tar verifier only against a compatible verified source, and optional hardening such as a self-contained OTS bundle v2 or fullnode-independent OTS verification.
+There is no urgent unrecoverable large-payload gap because the content-complete backup and DOI annex passed public cold restore. Weekly read-only automation now checks legacy pointer coverage, both relevant NFT Release inventories, the current core and NFT-annex Zenodo metadata, deployed status parity, and protected Gateway health. The empty historical Release is excluded from current recovery.

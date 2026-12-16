@@ -6,7 +6,7 @@ Checks:
 2. authority.json lists the three canonical inscriptions.
 3. SHA-256 hashes match evidence-manifest.json (if local files available).
 """
-import json, hashlib, sys, argparse
+import json, hashlib, sys, argparse, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +28,8 @@ REQUIRED_JSON = [
 
 parser = argparse.ArgumentParser(description="Trinity Accord local verification")
 parser.add_argument("--strict-artifacts", action="store_true", help="FAIL instead of SKIP when local artifacts are missing")
+parser.add_argument("--covenant-archive", type=Path, metavar="PATH",
+                    help="Local copy of the Public Covenant Archive ZIP from GitHub Releases")
 args = parser.parse_args()
 
 def sha256_file(path: Path) -> str:
@@ -82,11 +84,18 @@ print("\n--- Step 3: Evidence file hash verification ---")
 try:
     manifest = json.loads((ROOT / "api" / "evidence-manifest.json").read_text(encoding="utf-8"))
     for key in ["public_covenant_archive", "verification_kit"]:
-        entry = manifest.get(key, {})
-        gh_path = entry.get("github_path", "")
-        expected_hash = entry.get("sha256", "")
-        local_path = ROOT / gh_path if gh_path else None
-        if local_path and local_path.exists():
+        entry = manifest[key]
+        expected_hash = entry["sha256"]
+        if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
+            raise ValueError(f"invalid SHA-256 for {key}")
+        # The archive lives in GitHub Releases. Never fetch it or use its removed legacy path.
+        if key == "public_covenant_archive":
+            local_path = args.covenant_archive
+            location = local_path or "supply --covenant-archive PATH"
+        else:
+            location = entry["repo_path"]
+            local_path = ROOT / location
+        if local_path and local_path.is_file():
             actual = sha256_file(local_path)
             if actual == expected_hash:
                 print(f"  [PASS] {key}: SHA-256 matches")
@@ -99,13 +108,13 @@ try:
             skipped.append(key)
             if args.strict_artifacts:
                 ok = False
-                print(f"  [FAIL] {key}: local file not found ({gh_path})")
+                print(f"  [FAIL] {key}: local file not found ({location})")
             else:
-                print(f"  [SKIP] {key}: local file not found ({gh_path})")
+                print(f"  [SKIP] {key}: local file not found ({location})")
             print(f"         Expected SHA-256: {expected_hash}")
 except Exception as e:
     ok = False
-    print(f"  [FAIL] Could not parse evidence-manifest.json: {e}")
+    print(f"  [FAIL] Could not verify evidence-manifest.json artifacts: {e}")
 
 # 4. Summary
 if ok and not skipped:

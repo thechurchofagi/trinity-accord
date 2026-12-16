@@ -174,3 +174,35 @@ def test_production_closure_only_verifies_successful_main_deployments() -> None:
     ) in workflow
     assert "::warning::No merged PR number was found" not in workflow
     assert "::notice::No merged PR comment target" in workflow
+
+
+def test_deployment_checks_restored_witness_pointers_and_verifier() -> None:
+    catalog = load("/preservation/recovery-catalog.json")
+    integration = catalog["encrypted_witness_archives"]["cold_recovery_integration"]
+    restored = integration["restored_file_sha256"]
+    assert len(restored) == 4
+    required = {
+        "/preservation/recovery-catalog.json", "/preservation/zenodo-state.json",
+        "/preservation/bitcoin12-doi-closure-observation-v1.json",
+        "/api/chronicle-recovery.json", "/api/verification-targets.json",
+        "/api/evidence-manifest.json", "/api/hashes.json",
+        "/downloads/verify.py", "/downloads/verify.sh", "/downloads/expected-output.txt",
+    }
+    required.update("/" + path for path in restored)
+    assert required.issubset(contract.DEPLOYMENT_BYTE_SURFACES)
+
+
+def test_stale_recovery_catalog_fails_deployment_check(monkeypatch, capsys) -> None:
+    import check_deployment_freshness_v2_core as check
+
+    catalog = "/preservation/recovery-catalog.json"
+    monkeypatch.setattr(sys, "argv", ["check", "--site-dir", "."])
+    monkeypatch.setattr(check.legacy, "STATIC_PAGE_MARKERS", {})
+    monkeypatch.setattr(check.legacy, "read_site_dir", lambda _, path: contract.repo_bytes(path))
+    assert check.main() == 0
+    monkeypatch.setattr(
+        check.legacy, "read_site_dir",
+        lambda _, path: b"{}" if path == catalog else contract.repo_bytes(path),
+    )
+    assert check.main() == 1
+    assert f"{catalog}: digest mismatch" in capsys.readouterr().out

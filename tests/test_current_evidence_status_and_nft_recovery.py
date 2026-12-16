@@ -188,3 +188,29 @@ def test_generated_reports_link_status_and_corrections_separately():
         text = read(path)
         assert "current_status_url: 'https://www.trinityaccord.org/api/status.json'" in text
         assert "corrections_index_url: 'https://www.trinityaccord.org/api/corrections-index.json'" in text
+
+
+def test_public_bitcoin_coverage_distinguishes_v2_from_sequence_4():
+    core = load_json("preservation/recovery-catalog.json")["core_repository"]
+    proof = core["current_git_verified_bitcoin_proof"]
+    report = load_json(proof["offline_report"])
+    scope = report["L1_INSCRIPTION_CONTENT_METADATA_AND_TAPROOT_BINDING"]
+    assert proof["status"] == report["result"] == "PASS"
+    assert proof["count"] == scope["inscriptions"] == 12
+    for key in ("pre_canonical_formation", "canonical_originals", "post_canonical_non_amending"):
+        assert proof[key] == scope[key]
+    for path in ("evidence-backup-coverage.md", "guardianship-system-overview.md"):
+        row = next(line for line in read(path).splitlines() if "Bitcoin inscription proof annex v2" in line)
+        assert "12/12 L1/L2/L3 PASS" in row
+    status = read("status.md")
+    assert "Bitcoin v2 proof" in status and "**12/12**" in status
+    assert "| Bitcoin inscriptions | 8/8 L1/L2/L3 PASS" in status
+
+
+def test_chronicle_recovery_scope_matches_ethereum_only_media_map():
+    recovery = load_json("api/chronicle-recovery.json")
+    target = recovery["target"]
+    media = load_json(target["media_recovery_map"].lstrip("/"))
+    assert target["chains"] == ["Ethereum"] and target["chain_id"] == 1
+    assert media["counts"]["tokens"] == recovery["final_status"]["verified_count"] == 175
+    assert "/crosschain-formation/" in recovery["boundary"]

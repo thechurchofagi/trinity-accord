@@ -105,7 +105,8 @@ The preservation system deliberately has several DOI roles:
 | DOI | Role | Relationship |
 | --- | --- | --- |
 | `10.5281/zenodo.21739343` | Zenodo **concept DOI** for the core repository preservation series | Resolve this to discover the latest published Zenodo repository version. |
-| `10.5281/zenodo.22020122` | Current verified **specific Zenodo repository-version DOI** | Immutable versioned recovery capsule for the Git baseline recorded in its manifest. It is not a moving alias. |
+| `10.5281/zenodo.22020122` | August 20 repository version | Preserves the Git baseline in its manifest, before the encrypted witness index was added. |
+| [10.5281/zenodo.25277555](https://doi.org/10.5281/zenodo.25277555) | December 16 repository version | Restores the tracked tree at `e98fb28eee2e`, including the witness index. The separate witness deposits hold the ciphertext. |
 | `10.5281/zenodo.21859437` | Immutable **Sequence-4 evidence checkpoint DOI** | Historical evidence checkpoint with its own frozen scope; later repository or Harvard mirrors do not revise it. |
 | `10.5281/zenodo.22012616` | Polygon/Base **sidechain preservation DOI** | Separate noncanonical Cross-chain Formation Record source used by the full-project bundle. |
 | `10.7910/DVN/YUCG12` | Harvard Dataverse **second-institutional full-project preservation DOI** | Complementary non-amending mirror of the verified full-project bundle. It does **not** supersede any Zenodo DOI and does not become canonical authority. |

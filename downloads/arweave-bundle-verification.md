@@ -73,12 +73,9 @@ sha256sum covenant_archive.zip
 # Expected: ef816480f77f30405378800807b42bff0a854b83a8f77793a0e0adf0944a8263
 ```
 
-### Method 4: GitHub fallback (always works)
+### Method 4. GitHub Release
 
-If all Arweave routes fail:
-```
-https://raw.githubusercontent.com/thechurchofagi/trinity-accord/main/arweave-backup/files/public_covenant_archive.zip
-```
+Download [public_covenant_archive.zip](https://github.com/thechurchofagi/trinity-accord/releases/download/trinity-accord-large-assets-v1/public_covenant_archive.zip) and compare its SHA-256 with the full value in [the evidence manifest](/api/evidence-manifest.json). The [offline verifier](/data-verification/) accepts a local copy of the ZIP.
 
 ## Gateway Status (tested 2026-04-26)
 

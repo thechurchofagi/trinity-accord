@@ -81,7 +81,7 @@ All later materials are subordinate, non-amending evidence or context.
 | Evidence object | Direct relationship | Supports | Does not by itself prove |
 |---|---|---|---|
 | Three Bitcoin Originals | Canonical on-chain content | Exact canonical text, transaction and block inclusion | Philosophical truth, physical uniqueness, institutional endorsement |
-| Bitcoin inscription proof annex | Recomputes inscription witness/content, Taproot reveal binding, txid and wtxid inclusion, coinbase witness commitment, block PoW and 144-header descendant ancestry | Exact bytes and `txid+i0` for all 3 Originals and 5 non-amending ancillary inscriptions, entirely from preserved bytes | Full-node consensus from genesis, absence of a heavier chain, global Ordinals numeric numbering, civil authorship, absolute physical time |
+| Bitcoin inscription proof annex | Recomputes inscription witness/content, Taproot reveal binding, txid and wtxid inclusion, coinbase witness commitment, block PoW and 144-header descendant ancestry | Exact bytes and `txid+i0` for the 3 Originals and 5 later non-amending inscriptions in v1, plus 4 formation records in v2 | Full-node consensus from genesis, absence of a heavier chain, global Ordinals numeric numbering, civil authorship, absolute physical time |
 | Guardian Appendix / Guardian Attestation inscriptions | Refer to and fortify the Originals | Later boundary declaration and evidence pointers existed on Bitcoin | A fourth canonical original; amendment of the three Originals |
 | Authority Manifest | Indexes originals, ancillary inscriptions, identities, mirrors and hashes | A reproducible inventory of what the Guardian claimed to bind | Truth of every indexed claim |
 | BTC BIP-340 signature | Signs the SHA-256 digest of the authority manifest | Control of the corresponding BTC signing key at signing time; digest provenance continuity | Civil identity of signer; continuing key control; truth of manifest claims |
@@ -162,8 +162,8 @@ The storage systems are complementary rather than interchangeable:
    bytes must be matched to manifests; neither automatically tracks later `main`.
 3. The core Zenodo Concept DOI `10.5281/zenodo.21739343` resolves the latest
    immutable repository-capsule version. DOI `10.5281/zenodo.21855814` is the
-   historical v3 freeze; the v4 authorization/observation records whether its
-   8 + 12 + 175 successor is pending, prepared or consumed. Each version restores
+   historical v3 freeze. Sequence 4 is the 8 + 12 + 175 checkpoint at
+   [10.5281/zenodo.21859437](https://doi.org/10.5281/zenodo.21859437). Each version restores
    one exact Git-tracked baseline. `10.5281/zenodo.21739344` is another historical
    version reference, not the current Concept DOI.
 4. External evidence DOI `10.5281/zenodo.21753937` and Chronicle NFT-media DOI
@@ -177,10 +177,10 @@ The storage systems are complementary rather than interchangeable:
 7. GitHub `main` may contain post-freeze verifier and discovery hardening. Those
    changes are not retroactively part of the immutable DOI; the evolution handoff
    records how a later agent should evaluate a genuinely material new version.
-8. DOI v3 remains `8 + 10 + 175`, while the verified current checkpoint is
-   `8 + 12 + 175`. The two extra Ethereum anchors are explicitly listed in
-   `api/ethereum-address-evidence-scope.v1.json`. Sequence 4 is authorized for a
-   Zenodo-only checkpoint; no corresponding Arweave publication is authorized.
+8. Sequence 4 added the two Ethereum anchors listed in
+   `api/ethereum-address-evidence-scope.v1.json` to the v3 set of `8 + 10 + 175`.
+   The later [Bitcoin v2 deposit](https://doi.org/10.5281/zenodo.21930809) covers
+   all 12 inscriptions in the August 14 snapshot. See its [public restore record](/preservation/bitcoin12-doi-closure-observation-v1.json).
 
 ## 5. What the six-hash table is for
 
