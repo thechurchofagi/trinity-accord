@@ -52,6 +52,22 @@ inspect the public version and original run before any retry. Leave the original
 request and all historical checkpoints intact. The manual capsule workflow
 retains its own confirmation requirements.
 
+### Recovering an interrupted upload
+
+An ordinary request refuses any existing draft. If a transient failure leaves
+a draft after the version metadata was recorded, preserve the original request,
+run and job identifiers, UTC creation window, and package SHA-256 from the
+successful local restore. An owner push adding `<parent>.inspect.json` to the
+same directory runs a read-only check against the original source. A separate
+owner push may add only `<inspection-commit>.resume.json`, pinning that exact
+inspection, deposition ID, creation timestamp, rights and confirmation.
+
+Recovery cannot create a version or change metadata. The remaining draft files
+must match the predecessor or the intended package. The job checks the bytes in
+the draft bucket before removing any inherited copies. It checks the complete
+upload before publishing and never repeats a publication POST automatically.
+A confirmed public version goes through readback without further writes to Zenodo.
+
 ## Encrypted delayed-access witness archives
 
 Three non-amending witness archives were completed by 2026-08-30 as public

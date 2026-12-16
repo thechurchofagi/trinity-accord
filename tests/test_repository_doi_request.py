@@ -143,3 +143,45 @@ def test_only_public_recovery_can_commit(push, tmp_path, monkeypatch, case):
         assert not path.with_suffix(".receipt.json").exists()
         assert log == (["local"] if case == "advanced"
                        else ["local", "publish"] + ["metadata", "public"] * 3)
+
+
+@pytest.mark.parametrize("case", ["ok", "mixed", "changed", "other", "wrong-inspection", "wrong-rights"])
+def test_explicit_resume_requires_prior_inspection_and_sole_owner_grant(push, case):
+    env, event, spec, path = push
+    inspect = dict(schema="trinityaccord.repository-doi-inspection.v1",
+                   request_commit=event["after"], source_git_commit_sha=event["before"],
+                   package_identity_sha256="d"*64, read_only=True)
+
+    def commit_change(name, item):
+        event["before"] = event["after"]
+        req.write_json(path.parent / (event["before"] + "." + name + ".json"), item)
+        req.git("add", ".")
+        req.git("commit", "-m", name)
+        event["after"] = env["GITHUB_SHA"] = req.git("rev-parse", "HEAD")
+
+    commit_change("inspect", inspect)
+    observed = req.authorize(env, event)
+    assert observed["recovery"] == inspect and observed["recovery"]["read_only"] is True
+    grant = dict(schema="trinityaccord.repository-doi-resume.v1", inspection=inspect,
+                 inspection_commit=event["after"], draft_id=1234567, created="2026-12-16T08:27:08Z",
+                 publication_confirmation="RESUME_EXACT_REPOSITORY_DRAFT_V1",
+                 zenodo_rights_acknowledgement=req.RIGHTS_ACKNOWLEDGEMENT)
+    if case == "mixed":
+        (req.ROOT / "other").write_text("unexpected")
+    elif case == "changed":
+        grant["inspection"] = dict(inspect, package_identity_sha256="a"*64)
+    elif case == "other":
+        env["GITHUB_TRIGGERING_ACTOR"] = "other"
+    elif case == "wrong-inspection":
+        grant["inspection_commit"] = "b"*40
+    elif case == "wrong-rights":
+        grant["zenodo_rights_acknowledgement"] = ""
+    commit_change("resume", grant)
+    if case != "ok":
+        with pytest.raises(SystemExit):
+            req.authorize(env, event)
+    else:
+        resolved = req.authorize(env, event)
+        assert resolved["recovery"]["read_only"] is False
+        assert resolved["recovery"]["draft_id"] == grant["draft_id"]
+        assert resolved["source_git_commit_sha"] == spec["source_git_commit_sha"]

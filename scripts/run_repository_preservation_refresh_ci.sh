@@ -27,7 +27,9 @@ PY
         exit 0
       fi
       parent="$(git rev-parse --verify HEAD^1)"
-      if [[ -f "preservation/repository-doi-requests/$parent.json" ]]; then
+      if [[ -f "preservation/repository-doi-requests/$parent.json" \
+         || -f "preservation/repository-doi-requests/$parent.inspect.json" \
+         || -f "preservation/repository-doi-requests/$parent.resume.json" ]]; then
         exec "$PYTHON_BIN" scripts/repository_doi_request.py
       fi
     fi
