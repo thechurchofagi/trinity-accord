@@ -19,6 +19,18 @@ PY
 )"
   if [[ "$v4_status" == "consumed" ]]; then
     "$PYTHON_BIN" scripts/current_baseline_publication_v4.py validate
+    # A new repository-only request never reopens a historical checkpoint.
+    if [[ "${GITHUB_EVENT_NAME:-}" == "push" && "${GITHUB_REF:-}" == "refs/heads/main" \
+      && "${TRINITY_PRESERVATION_REFRESH_EXECUTOR:-}" == "1" ]]; then
+      if [[ "$(git rev-parse HEAD)" != "${GITHUB_SHA:-}" ]]; then
+        echo "Current main differs from this push. Skipping repository-only request."
+        exit 0
+      fi
+      parent="$(git rev-parse --verify HEAD^1)"
+      if [[ -f "preservation/repository-doi-requests/$parent.json" ]]; then
+        exec "$PYTHON_BIN" scripts/repository_doi_request.py
+      fi
+    fi
     echo "Current evidence checkpoint publication v4 is consumed and valid; no external write will run."
     exit 0
   fi

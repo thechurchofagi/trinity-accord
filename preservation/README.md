@@ -33,6 +33,25 @@ separate mixed-rights publication decision.
 `zenodo-state.json` is updated only after a published record is downloaded and
 verified byte-for-byte.
 
+### Requesting a repository-only version
+
+The integrity job can process an owner push adding exactly one new
+`preservation/repository-doi-requests/<full-source-commit>.json`. Its first
+parent must be that source. The request names the tree, preceding DOI and
+package identity, series, publication confirmation and rights boundary.
+The exact format is defined by [the request validator](../scripts/repository_doi_request.py).
+Use only after explicit authorization for a public version. The owner must
+initiate the main push. No request is inferred from a routine content change,
+a schedule, an existing file, or a previous authorization.
+
+The existing dedicated executor checks the source and recovery inventory,
+performs an offline restore, and uses the existing Zenodo publisher. It advances
+the recovery catalog and writes a separate receipt only after public metadata
+checks and a new anonymous restore. If publication succeeds but recording fails,
+inspect the public version and original run before any retry. Leave the original
+request and all historical checkpoints intact. The manual capsule workflow
+retains its own confirmation requirements.
+
 ## Encrypted delayed-access witness archives
 
 Three non-amending witness archives were completed by 2026-08-30 as public
