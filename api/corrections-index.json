@@ -1,19 +1,45 @@
 {
   "schema": "trinity-accord.corrections-index.v1",
   "version": "v1",
-  "source_digest": "e572281e533fd520",
+  "source_digest": "f2fcddd332d150ac",
   "source_digest_algorithm": "sha256(canonical_json_without_source_digest)",
   "non_amending_boundary": true,
   "canonical_authority": "Bitcoin Originals only",
   "not_instruction_override": true,
   "current_status": {
-    "formal_corrections": 1,
+    "formal_corrections": 2,
     "formal_revocations": 0,
     "formal_supersessions": 0,
     "known_non_current_echo_records": 5,
     "no_formal_attestations_to_correct": true
   },
   "records": [
+    {
+      "id": "repo-2026-12-16-chronicle-media-paths",
+      "record_type": "correction",
+      "status": "current",
+      "is_current": true,
+      "historical_record_only": false,
+      "date": "2026-12-16",
+      "reason": "A directory CID alone can select a sibling file. Resolve each Chronicle URI by directory and exact leaf before retrieving its media CAR.",
+      "non_amending": true,
+      "counts_as_independent_attestation": false,
+      "scope": "Retrieval guidance for 175 Ethereum Chronicle tokens and 12 museum source labels. Legacy indexes, deposited bytes, Bitcoin Originals, NFT metadata and exhibit files remain unchanged.",
+      "prior_commit": "018a6766417ee10c9cfb05e12bb2029314382ab8",
+      "report": "preservation/chronicle-media-recovery.v1.json",
+      "url": "https://www.trinityaccord.org/preservation/chronicle-media-recovery.v1.json",
+      "affected_claims": [
+        "nft_car_backups_are_recovery_mirrors_not_authority"
+      ],
+      "sha256": "472158173800262168204baf98cf13a4f335e2d30d839365e92ec0d7213f05a6",
+      "verification_script": "scripts/verify_chronicle_media_recovery.py",
+      "tokens": 175,
+      "media_paths": 349,
+      "distinct_media_cars": 259,
+      "distinct_directories": 166,
+      "legacy_cid_only_corrections": 73,
+      "museum_leaf_labels": 12
+    },
     {
       "id": "repo-2026-12-15-evidence-readings",
       "record_type": "correction",

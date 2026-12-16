@@ -80,6 +80,8 @@ The Chronicle ETH address and ASIMilestones NFT records are historical context a
 
 The checked-in proof annex verifies the 175-item commitment and mint/consensus relationships. Byte recovery uses the ten assets in `nft-backup-v1` and their public Zenodo annex. `nft-arweave-mirror-175-v1` contributes no bytes because its complete paginated listing contains zero custom assets.
 
+For the 175 Ethereum Chronicle tokens, use the [verified leaf map](/preservation/chronicle-media-recovery.v1.json) and [recovery instructions](/recovery/#chronicle-media-recovery). A directory-only match can select the wrong file. The supplemental mapping preserves the legacy references for comparison.
+
 ## Arweave Documentation Mirrors
 
 | Object | TXID | Status | Boundary |

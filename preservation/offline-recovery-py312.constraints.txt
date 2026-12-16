@@ -1,0 +1,54 @@
+# Optional historical recovery profile, CPython 3.12 on Linux x86_64.
+# Source: preservation/offline-dependency-state.json in 018a6766417ee10c9cfb05e12bb2029314382ab8
+# State SHA-256: 84799431d4c25be31094facf591b71f68757f308b09eae6a2110404984442892
+# Use with the matching checkout from its root, writing to a fresh directory:
+# PIP_CONSTRAINT="$PWD/preservation/offline-recovery-py312.constraints.txt" python3.12 scripts/build_offline_dependency_capsule.py --output-dir /tmp/offline-dependency-capsule
+# Pins versions only. Keep the original manifest and archive verification checks.
+# The pip report includes environment data. Exact archive identity requires separate verification.
+annotated-types==0.8.0
+anyio==4.15.0
+appdirs==1.4.4
+attrs==26.1.0
+certifi==2026.7.22
+cffi==2.1.1
+cryptography==50.0.1
+cytoolz==1.1.0
+eth-hash==0.7.1
+eth-typing==6.0.0
+eth-utils==6.0.0
+fastapi==0.115.0
+gitdb==4.0.12
+GitPython==3.1.61
+h11==0.16.0
+hexbytes==2.0.0
+httpcore==1.0.9
+httpx==0.27.0
+idna==3.19
+iniconfig==2.3.0
+jsonschema==4.23.0
+jsonschema-specifications==2025.9.1
+opentimestamps==0.4.5
+opentimestamps-client==0.7.2
+packaging==26.3
+pluggy==1.6.0
+pycparser==3.0
+pycryptodome==3.23.0
+pycryptodomex==3.23.0
+pydantic==2.8.2
+pydantic_core==2.20.1
+PySocks==1.7.1
+pytest==8.3.5
+pytest-asyncio==0.25.3
+python-bitcoinlib==0.12.2
+python-dotenv==1.0.1
+PyYAML==6.0.1
+referencing==0.35.1
+rlp==4.1.0
+rpds-py==0.20.0
+smmap==5.0.3
+sniffio==1.3.1
+sortedcontainers==2.4.0
+starlette==0.38.6
+toolz==1.1.0
+trie==3.1.0
+typing_extensions==4.16.0

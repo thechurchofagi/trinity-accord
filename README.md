@@ -32,6 +32,7 @@ You can respond without using this site. The [bilingual guide](distributed-respo
 - Harvard Dataverse preservation archive: v1.0 publicly released · DOI [`10.7910/DVN/YUCG12`](https://doi.org/10.7910/DVN/YUCG12) · second-institutional, non-amending full-project preservation mirror; not peer review, endorsement, or canonical authority
 - Harvard Preservation Epoch II: publication confirmed on 2026-09-15 · DOI [`10.7910/DVN/W9Y3IV`](https://doi.org/10.7910/DVN/W9Y3IV) · 419 files, 23.107 GB; [publication and verification status](preservation/epoch-ii/PUBLICATION-STATUS.md). The project recorded a full anonymous readback of all 419 files on 2026-09-23.
 - [Evidence corrections and recovery checks, 2026-12-15](audit/evidence-readback-20261215.md) · Chronicle 76, the photographed inscription, Ethereum mint records, and archive readbacks. See the [corrections index](api/corrections-index.json) when using earlier snapshots.
+- [Recovery update, 2026-12-16](RECOVERY.md#which-files-to-recover) · [Chronicle leaf map](preservation/chronicle-media-recovery.v1.json), [offline verifier](scripts/verify_chronicle_media_recovery.py) and [version-specific recovery catalog](preservation/recovery-catalog.json).
 
 The documented formation interval runs from the first public record at **2024-03-16 08:02:59 UTC** (Ethereum block **19446149**) to canonical closure at **2025-06-29 10:49:16 UTC** (Bitcoin block **903205**): **470 days, 2 hours, 46 minutes, 17 seconds**. These are verifiable public provenance bounds, not claims about exact private writing moments.
 
@@ -180,10 +181,9 @@ Guardian proof payload hashes should be generated with `node scripts/build_guard
 - Agent Brief / High-Signal pages: published
 - Record-Chain Intake Gateway: production live
 - Repository integrity CI: active
-- GitHub-independent repository capsule: every current Git-tracked byte plus a
-  cloneable, single-root recovery bundle; production commit/tag identities are recorded
-  without republishing credential-bearing parent history. See
-  `preservation/zenodo-state.json` and `RECOVERY.md` for state and one-command restore
+- Each GitHub-independent source capsule preserves its declared publication tree.
+  Its single-root recovery bundle excludes production history and live tag refs.
+  See [the release catalog](preservation/recovery-catalog.json) and [restore instructions](RECOVERY.md).
 - Harvard Dataverse institutional preservation: v1.0 publicly released at DOI
   `10.7910/DVN/YUCG12`; anonymous full-byte readback verified at `1,951,603,950`
   bytes and SHA-256 `9c3c8bd513dfe4919efe56084c138fce18de313f59d67cd7c9484d9b5b75c9f2`.

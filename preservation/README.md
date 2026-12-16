@@ -16,12 +16,12 @@ These preservation records are distinct from:
 ## Zenodo repository preservation series
 
 Each Zenodo repository capsule contains an exact source archive, a cloneable
-single-root Git recovery bundle for the exact current tree, a SHA-256 inventory,
-a standalone restore program, recovery checkpoints, and explicit rights/scope
-metadata. It restores every current Git-tracked byte without GitHub.
+single-root Git recovery bundle for its declared source tree, a SHA-256 inventory,
+a standalone restore program, recovery checkpoints, and rights and scope metadata.
+Use the [recovery catalog](recovery-catalog.json) to match each deposit to its purpose.
 
-Production commit and tag identities remain in the manifest, but parent-history
-and tag objects are deliberately excluded from the immutable public deposit. A
+The manifest identifies the production commit and tree. Check its tag policy for
+the selected release. Parent history and tag objects are excluded from the bundle. A
 historical public-agent credential existed briefly in April 2026; preserving the
 current system must not republish that credential.
 

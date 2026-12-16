@@ -203,5 +203,44 @@
   ],
   "github_required_for_discovery": false,
   "github_required_for_recovery": false,
-  "github_independent_scope_note": "The two false flags apply to the currently verified core repository and binary-annex recovery order only. The encrypted delayed-access witness index remains outside that order until a later verified core repository version contains it."
+  "github_independent_scope_note": "The two false flags apply to the currently verified core repository and binary-annex recovery order only. The encrypted delayed-access witness index remains outside that order until a later verified core repository version contains it.",
+  "recovery_supplement": {
+    "date": "2026-12-16",
+    "non_amending_boundary": true,
+    "scope": "Recovery aids for earlier deposits. Do not infer live repository parity from any fixed DOI.",
+    "evidence_checkpoint": {
+      "doi": "10.5281/zenodo.21859437",
+      "scope": "Sequence 4 evidence checkpoint only. See core_repository for repository releases."
+    },
+    "polygon_base": {
+      "concept_doi": "10.5281/zenodo.22012615",
+      "read_both_versions": true,
+      "base_payload": {
+        "doi": "10.5281/zenodo.22012616",
+        "state": "archive/chronicle-sidechain-zenodo-state.json"
+      },
+      "finality_material": {
+        "doi": "10.5281/zenodo.22710291",
+        "state": "archive/chronicle-sidechain-finality-zenodo-state.json"
+      }
+    },
+    "ethereum_chronicle_media": {
+      "source_commit": "018a6766417ee10c9cfb05e12bb2029314382ab8",
+      "map": "preservation/chronicle-media-recovery.v1.json",
+      "sha256": "472158173800262168204baf98cf13a4f335e2d30d839365e92ec0d7213f05a6",
+      "offline_check": "scripts/verify_chronicle_media_recovery.py",
+      "key": [
+        "contract",
+        "token_id_as_decimal_string",
+        "directory_cid",
+        "leaf_path"
+      ],
+      "rule": "Where the pinned historical inputs match, prefer the verified leaf mapping over cid_only guesses. Stop on any digest mismatch.",
+      "verifier_url": "https://github.com/thechurchofagi/trinity-accord/blob/main/scripts/verify_chronicle_media_recovery.py"
+    },
+    "historical_python_constraints": "preservation/offline-recovery-py312.constraints.txt",
+    "corrections": "api/corrections-index.json",
+    "response_guide": "distributed-response.md",
+    "receipt_check": "downloads/record-chain-receipt-check.py"
+  }
 }

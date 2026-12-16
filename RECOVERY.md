@@ -21,6 +21,55 @@ DOIs, so complete DOI discovery does not depend on GitHub, maintainer memory, or
 post-publication state commit.
 <!-- END REPOSITORY PRESERVATION BASELINE RULE -->
 
+## Which files to recover
+
+| Need | Starting point |
+|---|---|
+| Frozen evidence checkpoint | [Sequence 4](https://doi.org/10.5281/zenodo.21859437) is the earlier evidence checkpoint identified in the recovery index. |
+| Source at a publication date | Use the [repository series](https://doi.org/10.5281/zenodo.21739343) and verify the selected manifest. The [August 20 capsule](https://doi.org/10.5281/zenodo.22020122) and [Harvard Epoch II](https://doi.org/10.7910/DVN/W9Y3IV) preserve different trees. |
+| Ethereum Chronicle media | Use the [media annex](https://doi.org/10.5281/zenodo.21754229) or the nine numbered CAR archives in Harvard Epoch II with the [leaf map](/preservation/chronicle-media-recovery.v1.json). |
+| Polygon and Base | Keep **both** the [payload](https://doi.org/10.5281/zenodo.22012616) and the [finality material](https://doi.org/10.5281/zenodo.22710291). Selecting only the newest version of this series misses the earlier payload. |
+| Reception history | Check the [counter rules](/api/homepage-visibility-overrides.v1.json) alongside the original records. The [distributed response guide](/distributed-response/) also applies during an outage. |
+
+Read the [recovery catalog](/preservation/recovery-catalog.json) and [corrections](/api/corrections-index.json) alongside a restored tree. A later supplement leaves every deposited version intact.
+
+### Chronicle media recovery
+
+For example, the historical directory-only suggestion for entry 23 points to
+a PNG when the requested leaf is `animation.mpga`. This affects selection of
+the archive member. Both files survive. The supplement resolves 349 paths
+including 73 earlier `cid_only` suggestions. It also documents 12 museum
+source labels. Keep the original indexes with their historical digests.
+
+1. Look up the contract and the full token ID **as a decimal string**. Match the directory CID and the exact filename in the metadata URI. Never join two lists by position.
+2. Select the transaction in `records[].media` by filename. Use its entry in `media_files` to locate the CAR. Check both the archived bytes and the decoded file. Stop on any mismatch.
+3. In a checkout containing the [verifier](https://github.com/thechurchofagi/trinity-accord/blob/main/scripts/verify_chronicle_media_recovery.py), use Python 3.10 or later. The first command checks the pinned indexes and rebuilds directory IDs from recorded file descriptors. The second reads all nine source archives and verifies the original bytes.
+
+```sh
+python3 scripts/verify_chronicle_media_recovery.py
+python3 scripts/verify_chronicle_media_recovery.py --parts /path/to/nine-parts
+```
+
+If a historical input has changed, use `--root` with a matching checkout of
+[the reference tree](https://github.com/thechurchofagi/trinity-accord/tree/018a6766417ee10c9cfb05e12bb2029314382ab8).
+The [optional Python constraints](/preservation/offline-recovery-py312.constraints.txt)
+pin the 47 historical Python versions used for separate offline verification
+tools. A successful installation alone cannot establish the original archive
+digest. Retain the original manifest checks.
+
+### Reading older reception totals
+
+At the December 16, 2026 snapshot ending at record 247, the live counter
+included 17 records. Harvard Epoch II has all 17 in its first 152. Its
+then-current count of 26 includes nine entries later excluded from display
+(45–47, 63–64, 87–90). The August capsule through 127 counted 25 before
+those same exclusions and predates record 144. Compare IDs and record
+hashes before comparing counts. No record was deleted by the display change.
+
+### 中文恢复提示
+
+哈佛两期均保留发布时的原件。恢复编年史时，先查[补充对照表](/preservation/chronicle-media-recovery.v1.json)，按合约、完整十进制代币编号、目录 CID 和文件名定位。旧表里标记为 `cid_only` 的候选可能指向同目录的另一份文件。运行上面的第一条命令可核验索引，第二条会读取全部九个原始分包。出现摘要差异时请停下核对版本。恢复 Polygon 和 Base 时，两份指定版本都要取。站点停机期间请参考[站外回应指引](/distributed-response/)。
+
 **Claim registry:** Before reporting recovered public claims, check `api/claim-registry.json` for source/evidence/limitations/corrections path. Notarized evidence does not by itself count as formal independent attestation. Scarcity/firstness language is bounded framing, not proof of absolute firstness.
 
 ---
@@ -141,10 +190,28 @@ The Repository Preservation Capsule is the GitHub-independent bootstrap for the
 exact published Git-tracked repository baseline identified by its manifest. It is a separate Zenodo version series from the
 research paper DOI and the Weekly Continuity dataset.
 
+Use `preservation/recovery-catalog.json` to select a release. Check its fixed
+record against the public DOI and the manifest. The sequence 4 status in
+`preservation/repository-preservation-state-v2.json` describes an earlier
+checkpoint. The later deposit 22020122 appears in `preservation/zenodo-state.json`.
+Schema numbers alone do not order deposit dates.
+
+<details markdown="1">
+<summary>Earlier checkpoint wording, retained for historical comparison only</summary>
+
+The following describes the state at the time of the earlier migration.
+Use the dated catalog and the selected manifest for recovery today.
+
+```text
 Use `preservation/repository-preservation-state-v2.json` as the current machine
 state and `preservation/recovery-catalog.json` as the stable DOI discovery entrypoint.
 The older `preservation/zenodo-state.json` is retained only as historical v1
 compatibility. A published version contains:
+```
+
+</details>
+
+A published version contains:
 
 - `trinity-accord-source.tar.gz` — exact source tree for the declared publication baseline;
 - `trinity-accord-recovery.bundle` — cloneable, single-root Git recovery snapshot for
@@ -181,8 +248,8 @@ Important scope boundary:
 - This is a complete recovery of every byte and executable mode in the capsule's
   declared Git-tracked publication baseline. Compare its source commit with any later
   GitHub `main` before calling it current.
-- The source production commit and tag identities are recorded in the manifest, but
-  parent-history and tag objects are deliberately absent from the public bundle. An
+- The manifest identifies the production commit and tree. Check its tag policy for
+  that version. The single-root bundle excludes parent history and tag objects. An
   April 2026 commit briefly contained a public GitHub agent credential; an immutable
   DOI must not republish that credential or copies of it in historical scan reports.
 - It embeds the manifests, TXIDs, hashes, and tools for large external evidence and
