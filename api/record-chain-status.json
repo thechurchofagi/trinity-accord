@@ -56,7 +56,7 @@
         "status": "registered_without_arweave_tx",
         "archive_status": "registered_without_arweave_tx",
         "latest_bundle_file": "record-chain/ots/native-arweave-bundles/native-record-247-R-000000247-654e709993bd46df-d330fe7067536353.anchor.verified.arweave-bundle.json",
-        "latest_bundle_sha256": "30d5c30b81a46c5726af02a0109f8a7bb4f8d892ed78b9ab09585c76ed1874dd",
+        "latest_bundle_sha256": "82828f816d34a4b354b8bba2e92430daa5c96c98b8589d8b3b9a47d16c4e5f59",
         "latest_tx_id": null,
         "latest_gateway_url": null,
         "latest_ots_status": "verified",
