@@ -2,15 +2,15 @@
   "schema": "trinityaccord.repository-preservation-zenodo-state.v1",
   "publication_status": "published",
   "rights_boundary_schema": "trinityaccord.repository-preservation-rights.v1",
-  "latest_capsule_id": "repository-b61a10e19484",
-  "latest_git_commit_sha": "b61a10e19484d988c4cc3024a3c56af83ad3fe8b",
-  "latest_git_tree_oid": "d8dfcaf5b8c2c7f7ba98795d27998e4b37f95801",
-  "latest_record_id": 22020122,
-  "latest_doi": "10.5281/zenodo.22020122",
-  "latest_doi_url": "https://doi.org/10.5281/zenodo.22020122",
+  "latest_capsule_id": "repository-e98fb28eee2e",
+  "latest_git_commit_sha": "e98fb28eee2e060cc49541bf8a0ec40581138a74",
+  "latest_git_tree_oid": "034098c1f9b2172a25a33f8a8b712d426407e1ba",
+  "latest_record_id": 25277555,
+  "latest_doi": "10.5281/zenodo.25277555",
+  "latest_doi_url": "https://doi.org/10.5281/zenodo.25277555",
   "concept_record_id": "21739343",
   "concept_doi": "10.5281/zenodo.21739343",
-  "latest_package_identity_sha256": "8f6ccead0f2eb37f4701b6aa660f00642dc987bf2dad7bf556363668c3fab067",
+  "latest_package_identity_sha256": "a32a89c9d774ae694eeed6fc08aeaaa90b8056d72f4b22af7da95d551ba6e9ec",
   "versions": [
     {
       "capsule_id": "repository-484bdd7a8569",
@@ -165,6 +165,58 @@
           "bytes": 1975,
           "sha256": "8c0ef9d3a23a053729331e8dc7f06baa1297025d3e6c4cac638aaf7819759c36",
           "md5": "1769f41424411f7cee41c44b9a9d6a64"
+        }
+      }
+    },
+    {
+      "capsule_id": "repository-e98fb28eee2e",
+      "deposition_id": 25277555,
+      "record_id": 25277555,
+      "doi": "10.5281/zenodo.25277555",
+      "doi_url": "https://doi.org/10.5281/zenodo.25277555",
+      "git_commit_sha": "e98fb28eee2e060cc49541bf8a0ec40581138a74",
+      "git_tree_oid": "034098c1f9b2172a25a33f8a8b712d426407e1ba",
+      "package_identity_sha256": "a32a89c9d774ae694eeed6fc08aeaaa90b8056d72f4b22af7da95d551ba6e9ec",
+      "files": {
+        "trinity-accord-source.tar.gz": {
+          "bytes": 302617524,
+          "sha256": "321fcc9dfb641df9259d58103d752b5c41a359bf1b56fa219c8a42fb840dd01a",
+          "md5": "4be5e5399b4160aae4baf51e9222ffd1"
+        },
+        "trinity-accord-recovery.bundle": {
+          "bytes": 278983136,
+          "sha256": "6dca6e1714885913489374ee7ca62e634bf79eab133bfdec579551ce748191f9",
+          "md5": "19a4c34aa85f09211ebd34cff0d943be"
+        },
+        "tracked-files.json": {
+          "bytes": 2745664,
+          "sha256": "1a212534de5b361e0c2b98fdc32c148584a1ae354f16b5304366f069dcdf596d",
+          "md5": "a7005fd69450abc6a29164834697436a"
+        },
+        "preservation-manifest.json": {
+          "bytes": 6979,
+          "sha256": "51f84a42f45c2d35c53bdd1f23d50672248f20adc735ec1ff66e08228cd7ef00",
+          "md5": "9d834c090e799397282ba8366548a655"
+        },
+        "checksums.sha256": {
+          "bytes": 533,
+          "sha256": "293eb913d37a61d28187e901bacdcf322859114ecf468c3750e4d990b34b7f2a",
+          "md5": "dc32af6b0d56a2f128d6cd1adb25d6a2"
+        },
+        "README.txt": {
+          "bytes": 1370,
+          "sha256": "8f1305388423fd44a75f10457bda2ef0d516c2efb3bbc54f1638e2699e28df4b",
+          "md5": "5aae12191b227404709a2448b3dcdf10"
+        },
+        "restore-trinity-accord.py": {
+          "bytes": 24011,
+          "sha256": "81e159e4a2ec62a4e2c6a5dc5d5677f55eb4134688bc7708c307d64f351c0558",
+          "md5": "b9c5955f7393f73a5b2d1b2ce63f1591"
+        },
+        "zenodo-metadata.json": {
+          "bytes": 1975,
+          "sha256": "86575621383dffd9caa1ab2dcf5640509682c67a316795a914fcc6efa484734d",
+          "md5": "fb3a5eb6b9972833e003675750df9fab"
         }
       }
     }
