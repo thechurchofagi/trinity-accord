@@ -126,3 +126,42 @@ def test_public_downloads_match_manifest_and_regeneration_preserves_navigation(t
     source = next(t for t in targets if t["id"] == "github_mirror_public_covenant_archive")
     assert url in source["github_data_sources"]
     assert source["hash_sources"][0]["github_path"] == url
+
+
+def test_verification_system_cli_rejects_broken_public_guidance(tmp_path):
+    script = Path("scripts/verify_verification_system.py")
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "api").mkdir()
+    for name in ("verify_verification_system.py", "build_verification_targets.py"):
+        shutil.copyfile(ROOT / "scripts" / name, tmp_path / "scripts" / name)
+    for name in ("component-verification-levels", "protocol-verification-profiles",
+                 "verification-targets", "verification-recipes", "verification-quick-map",
+                 "verification-report-schema.v2", "verification-procedures.v1",
+                 "evidence-manifest", "hashes"):
+        path = Path("api") / f"{name}.json"
+        shutil.copyfile(ROOT / path, tmp_path / path)
+
+    def check():
+        return subprocess.run([sys.executable, str(tmp_path / script)], cwd=tmp_path,
+                              text=True, capture_output=True)
+
+    actual = check()
+    assert actual.returncode == 0, actual.stdout
+    for name in ("verification-recipes", "verification-quick-map", "hashes", "protocol-verification-profiles"):
+        path = tmp_path / "api" / f"{name}.json"
+        original = path.read_bytes()
+        doc = json.loads(original)
+        if name == "verification-recipes":
+            doc["recipes"][0]["steps"] = []
+        elif name == "verification-quick-map":
+            doc["digital_profile_map"].pop()
+        elif name == "hashes":
+            entry = next(h for h in doc["reference_hashes"] if h["name"] == "public_covenant_archive_sha256")
+            entry["github_path"] = "removed.zip"
+        else:
+            doc["profiles"][0]["legacy_builder_values"] = ["V8"]
+        path.write_text(json.dumps(doc))
+        bad = check()
+        assert bad.returncode == 1 and "FAIL:" in bad.stdout
+        assert ("verification-targets" if name == "hashes" else name) in bad.stdout
+        path.write_bytes(original)

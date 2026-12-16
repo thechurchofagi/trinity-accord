@@ -8,10 +8,10 @@ Checks:
   - JSON files are valid
   - Required target IDs present in verification-targets.json
   - Required recipes present in verification-recipes.json
-  - Required quick-map questions present
-  - Protocol profiles have required levels
+  - Quick-map and recipe coverage matches current digital profiles
+  - Compatibility labels follow the public procedures
   - Component levels have required sub-levels
-  - Report schema has required fields
+  - GitHub fallback points to the published release and reference hashes
 
 Outputs PASS/FAIL with details.
 """
@@ -37,7 +37,6 @@ def check_file_exists(path):
 
 def main():
     errors = []
-    warnings = []
 
     # 1. Check required files exist
     required_files = [
@@ -47,6 +46,9 @@ def main():
         "api/verification-recipes.json",
         "api/verification-quick-map.json",
         "api/verification-report-schema.v2.json",
+        "api/verification-procedures.v1.json",
+        "api/evidence-manifest.json",
+        "api/hashes.json",
         "scripts/build_verification_targets.py",
     ]
 
@@ -60,14 +62,7 @@ def main():
         sys.exit(1)
 
     # 2. Validate JSON files
-    json_files = [
-        "api/component-verification-levels.json",
-        "api/protocol-verification-profiles.json",
-        "api/verification-targets.json",
-        "api/verification-recipes.json",
-        "api/verification-quick-map.json",
-        "api/verification-report-schema.v2.json",
-    ]
+    json_files = [path for path in required_files if path.endswith(".json")]
 
     for jf in json_files:
         try:
@@ -78,8 +73,10 @@ def main():
     # 3. Check component-verification-levels.json
     try:
         cvl = load_json("api/component-verification-levels.json")
-        assert cvl.get("schema") == "trinityaccord.component-verification-levels.v1"
-        assert cvl.get("authority_boundary", {}).get("bitcoin_originals_prevail") is True
+        if cvl.get("schema") != "trinityaccord.component-verification-levels.v1":
+            errors.append("component-verification-levels.json: unexpected schema")
+        if cvl.get("authority_boundary", {}).get("bitcoin_originals_prevail") is not True:
+            errors.append("component-verification-levels.json: missing Bitcoin authority boundary")
 
         # Protocol levels
         pl = {p["level"]: p for p in cvl.get("protocol_levels", [])}
@@ -155,16 +152,42 @@ def main():
     except Exception as ex:
         errors.append(f"Error validating component-verification-levels.json: {ex}")
 
-    # 4. Check protocol-verification-profiles.json
+    # Current profiles, recipes and quick map use v2. V labels are compatibility values.
+    profiles = {}
+    procedures_path = "/api/verification-procedures.v1.json"
     try:
-        pvp = load_json("api/protocol-verification-profiles.json")
-        assert pvp.get("schema") == "trinityaccord.protocol-verification-profiles.v1"
-        profiles = {p["level"]: p for p in pvp.get("profiles", [])}
-        for lvl in ["V0", "V1", "V2", "V3", "V4", "V4+", "V5", "V6", "V7", "V8"]:
-            if lvl not in profiles:
-                errors.append(f"protocol-verification-profiles.json: missing profile for {lvl}")
+        procedures = load_json(procedures_path.lstrip("/"))
+        expected = set(procedures["digital_profile_procedures"])
+        policy = procedures["legacy_boundary"]
+        allowed = set(policy["allowed_builder_values"])
+        historical = set(policy["forbidden_for_new_public_submissions"])
+        if (procedures["schema"] != "trinityaccord.verification-procedures.v1"
+                or allowed != {"V0", "V1", "V2", "V3", "V4", "V5"}
+                or historical != {"V4+", "V6", "V7", "V8"} or not expected):
+            errors.append("verification-procedures.v1.json: invalid schema, profiles or legacy boundary")
+
+        def navigation(name):
+            doc = load_json(f"api/{name}.json")
+            if doc["schema"] != f"trinityaccord.{name}.v2":
+                errors.append(f"{name}.json: expected v2 schema")
+            legacy = doc["legacy_policy"]
+            if (set(legacy["allowed_new_builder_values"]) != allowed
+                    or set(legacy["historical_only"]) != historical):
+                errors.append(f"{name}.json: legacy policy differs from procedures")
+            return doc
+
+        pvp = navigation("protocol-verification-profiles")
+        profiles = {p["id"]: p for p in pvp["profiles"]}
+        if (pvp["source_of_truth"] != procedures_path or set(profiles) != expected
+                or len(profiles) != len(pvp["profiles"])):
+            errors.append("protocol-verification-profiles.json: profile IDs or source differ from procedures")
+        for key, profile in profiles.items():
+            labels = set(profile["legacy_builder_values"])
+            if not profile["hard_gates"] or not labels or not labels <= allowed:
+                errors.append(f"protocol-verification-profiles.json: invalid gates or labels for {key}")
     except Exception as ex:
-        errors.append(f"Error validating protocol-verification-profiles.json: {ex}")
+        errors.append(f"Error validating current profiles: {ex}")
+        profiles = {}
 
     # 5. Check verification-targets.json
     try:
@@ -199,18 +222,33 @@ def main():
             "core_object_alpha_forensic_flaw_match",
             "core_object_alpha_confidential_challenge",
             "echo_records_index",
-            "echo_record_schema_v3"
+            "echo_record_schema_v3",
+            "hash_source_semantics"
         ]
         target_ids = {t["id"] for t in vt.get("targets", [])}
         for rid in required_ids:
             if rid not in target_ids:
                 errors.append(f"verification-targets.json: missing required target {rid}")
+        archive = next(t for t in vt["targets"] if t["id"] == "github_mirror_public_covenant_archive")
+        manifest = load_json("api/evidence-manifest.json")
+        package = manifest["public_covenant_archive"]
+        asset = package["github_release_mirror"]
+        url = (f"{manifest['github_mirror']}/releases/download/"
+               f"{asset['release_tag']}/{asset['asset_name']}")
+        ref = next(h for h in load_json("api/hashes.json")["reference_hashes"]
+                   if h["name"] == "public_covenant_archive_sha256")
+        sources = {url, "/api/hashes.json", "/api/evidence-manifest.json"}
+        if (not sources.issubset(archive["github_data_sources"]) or ref["github_path"] != url
+                or not (ref["value"] == package["sha256"] == asset["sha256"])
+                or not any(h["github_path"] == url and h["expected"] == ref["value"]
+                           and h["algorithm"] == "SHA-256" for h in archive["hash_sources"])):
+            errors.append("verification-targets.json: inconsistent GitHub release or SHA-256")
     except Exception as ex:
         errors.append(f"Error validating verification-targets.json: {ex}")
 
     # 6. Check verification-recipes.json
     try:
-        vr = load_json("api/verification-recipes.json")
+        vr = navigation("verification-recipes")
         required_recipes = [
             "read_authority_boundary_v1",
             "bitcoin_explorer_check_b1",
@@ -222,63 +260,39 @@ def main():
             "arweave_transaction_existence_d3",
             "arweave_data_hash_extraction_d4",
             "ethereum_witness_check_d3_d4",
-            "cross_mirror_consistency_d4",
-            "full_public_digital_verification_d5",
-            "time_anchor_bitcoin_t3",
-            "time_cross_anchor_t5",
-            "time_celestial_public_t7",
-            "time_star_moon_witness_t8",
-            "chronicle_sample_two_c3",
-            "chronicle_random_sample_c3r",
-            "chronicle_full_recovery_c5",
-            "nft_tokenuri_sample_n2_n4",
-            "physical_public_image_review_p2",
-            "physical_recorded_video_review_p3",
-            "physical_live_remote_witness_p4",
-            "physical_onsite_witness_p5",
-            "physical_tool_assisted_flaw_match_p6",
-            "physical_ai_forensic_support_p7",
-            "physical_confidential_challenge_p8",
-            "echo_verification_report_e2_e3"
+            "official_script_audit",
+            "independent_result_reproduction",
+            "notarial_process_scope_check",
+            "remote_live_observation",
+            "onsite_physical_observation",
+            "forensic_physical_examination",
         ]
-        recipe_ids = {r["id"] for r in vr.get("recipes", [])}
+        recipes = {r["id"]: r for r in vr["recipes"]}
+        if vr["source_of_truth"] != procedures_path or len(recipes) != len(vr["recipes"]):
+            errors.append("verification-recipes.json: duplicate IDs or incorrect source")
         for rid in required_recipes:
-            if rid not in recipe_ids:
+            if rid not in recipes:
                 errors.append(f"verification-recipes.json: missing required recipe {rid}")
+        for rid, recipe in recipes.items():
+            profile = profiles.get(recipe["digital_profile"])
+            labels = set(recipe.get("legacy_builder_values", []))
+            if (not profile or not recipe["steps"]
+                    or not labels.issubset(profile["legacy_builder_values"])):
+                errors.append(f"verification-recipes.json: invalid profile, labels or steps for {rid}")
     except Exception as ex:
         errors.append(f"Error validating verification-recipes.json: {ex}")
 
-    # 7. Check verification-quick-map.json
+    # The v2 quick map is keyed by profile, not by translated question wording.
     try:
-        qm = load_json("api/verification-quick-map.json")
-        required_questions = [
-            "Who has final authority?",
-            "Do the Bitcoin Originals exist on-chain?",
-            "Can I verify public mirror data without Arweave access?",
-            "Can I cross-check Arweave / ETH / GitHub consistency?",
-            "Can I verify Chronicle Recovery without restoring all 175?",
-            "Can I verify NFT tokenURI / metadata / media paths?",
-            "Can I verify the physical anchor from public evidence?",
-            "What counts as live physical witness?",
-            "What counts as onsite witness?",
-            "What is the highest physical verification path?",
-            "How do I report component-level findings?",
-            "Can celestial / Star-Moon witness verify capture time?",
-            "How do I know whether a V-level claim is allowed?"
-        ]
-        qm_questions = {e["question"] for e in qm.get("entries", [])}
-        for rq in required_questions:
-            if rq not in qm_questions:
-                errors.append(f"verification-quick-map.json: missing required question: {rq}")
-
-        # Check GitHub fallback entry
-        gh_entry = next((e for e in qm.get("entries", []) if "public mirror data" in e.get("question", "").lower()), None)
-        if gh_entry:
-            ds = gh_entry.get("data_sources", [])
-            if not any("public_covenant_archive.zip" in s for s in ds):
-                errors.append("quick-map GitHub fallback entry missing public_covenant_archive.zip")
-            if not any("hashes.json" in s for s in ds):
-                errors.append("quick-map GitHub fallback entry missing hashes.json")
+        qm = navigation("verification-quick-map")
+        entries = {item["profile"]: item for item in qm["digital_profile_map"]}
+        if (qm["current_sources"]["procedures"] != procedures_path or set(entries) != expected
+                or len(entries) != len(qm["digital_profile_map"])):
+            errors.append("verification-quick-map.json: profile IDs or source differ from procedures")
+        for key, entry in entries.items():
+            if (not entry["question"] or not entry["minimum"]
+                    or set(entry["legacy_builder_values"]) != set(profiles[key]["legacy_builder_values"])):
+                errors.append(f"verification-quick-map.json: invalid navigation for {key}")
     except Exception as ex:
         errors.append(f"Error validating verification-quick-map.json: {ex}")
 
@@ -289,9 +303,6 @@ def main():
         sys.exit(1)
 
     print(f"FINAL: PASS — verification system validated ({len(json_files)} JSON files, {len(required_files)} files checked)")
-    if warnings:
-        for w in warnings:
-            print(f"WARN: {w}")
 
 
 if __name__ == "__main__":
