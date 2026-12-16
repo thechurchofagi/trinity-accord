@@ -55,12 +55,11 @@ Zenodo state records are `../archive/first-star-moon-zenodo-state.json`,
 `../archive/second-star-moon-zenodo-state.json`, and
 `../archive/bubble-constellation-zenodo-state.json`.
 
-The currently verified core repository DOI `10.5281/zenodo.22020122` predates
-this machine index. Consequently, these archives remain outside the declared
-GitHub-independent cold-recovery order until a later verified core repository
-version contains the index and DOI pointers. Their GitHub Releases and Zenodo
-records are nevertheless published, independently readable, and covered by the
-weekly metadata-availability monitor.
+The August 20 repository capsule `10.5281/zenodo.22020122` predates the index.
+For later versions, check `encrypted_witness_archives.cold_recovery_integration`
+in the current [recovery catalog](recovery-catalog.json). A verified entry
+binds the index and three DOI pointers to a publicly restored package.
+The encrypted payloads remain separate downloads.
 
 The deletion/destruction receipts document the completed workflow boundary; they
 do not constitute forensic inspection of device sectors, cloud-sync snapshots,

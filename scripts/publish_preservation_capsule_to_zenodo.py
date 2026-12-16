@@ -320,7 +320,7 @@ def version_entry(record: dict[str, Any]) -> dict[str, Any]:
     return {
         "capsule_id": capsule_id(record),
         "deposition_id": deposition_id(record),
-        "record_id": record.get("record_id") or deposition_id(record),
+        "record_id": int(record.get("record_id") or deposition_id(record)),
         "doi": doi(record),
         "doi_url": doi_url(record),
     }
@@ -367,7 +367,7 @@ def build_state(
         "latest_capsule_id": package["capsule_id"],
         "latest_git_commit_sha": package["git_commit_sha"],
         "latest_git_tree_oid": package["git_tree_oid"],
-        "latest_record_id": published.get("record_id") or deposition_id(published),
+        "latest_record_id": int(published.get("record_id") or deposition_id(published)),
         "latest_doi": current_doi,
         "latest_doi_url": doi_url(published),
         "concept_record_id": published.get("conceptrecid") or old_state.get("concept_record_id"),
@@ -382,6 +382,41 @@ def build_state(
     }
 
 
+def check_series_record(record, state, *, published):
+    require_concept_series(record, state["concept_doi"], int(state["concept_record_id"]))
+    if metadata(record).get("title") != PACKAGE_TITLE:
+        raise SystemExit("Unexpected repository capsule title")
+    if record.get("submitted") is not published:
+        raise SystemExit("Unexpected Zenodo submission state")
+    stage = str(record.get("state") or "").lower()
+    if stage and stage not in ({"done"} if published else {"unsubmitted", "inprogress"}):
+        raise SystemExit("Unsettled Zenodo deposition, reconcile before continuing")
+    if published:
+        rid = int(record.get("record_id") or deposition_id(record))
+        if doi(record) != f"10.5281/zenodo.{rid}":
+            raise SystemExit("Repository DOI differs from its record id")
+
+
+def check_inherited_files(record, state):
+    """Only the exact previous inventory or an empty new version may be replaced."""
+    files = record.get("files")
+    if files == []:
+        return
+    prior = [entry for entry in state.get("versions", [])
+             if entry.get("doi") == state["latest_doi"]]
+    if len(prior) != 1 or not isinstance(files, list):
+        raise SystemExit("Missing verified predecessor inventory")
+    expected = prior[0]["files"]
+    if (len(files) != len(expected) or set(expected) != set(PUBLISHED_FILE_NAMES)
+            or {remote_name(item) for item in files} != set(expected)):
+        raise SystemExit("Unexpected files in the new Zenodo version")
+    for item in files:
+        local = expected[remote_name(item)]
+        checksum = str(item.get("checksum") or "").split(":")[-1].lower()
+        if remote_size(item) != local["bytes"] or checksum != local["md5"]:
+            raise SystemExit("New version files differ from the verified predecessor")
+
+
 def publish_or_reconcile(
     client: ZenodoClient,
     capsule_dir: Path,
@@ -389,54 +424,148 @@ def publish_or_reconcile(
     api_base: str,
 ) -> dict[str, Any]:
     package = verify_local_package(capsule_dir)
-    records = series_records(list_depositions(client))
-    same = [item for item in records if capsule_id(item) == package["capsule_id"]]
-    published_matches = [item for item in same if is_published(item)]
-    draft_matches = [item for item in same if not is_published(item)]
-    if len(published_matches) > 1 or len(draft_matches) > 1:
-        raise SystemExit(f"duplicate Zenodo capsule id: {package['capsule_id']}")
-    if published_matches:
-        published = refresh(client, published_matches[0])
+    listed = list_depositions(client)
+    records = series_records(listed)
+    target = package["capsule_id"]
+    if state:
+        if not state.get("concept_doi") or not state.get("concept_record_id"):
+            raise SystemExit("Missing repository series identity")
+        for item in listed:
+            if (metadata(item).get("title") == PACKAGE_TITLE
+                    or concept_doi(item) == state["concept_doi"]
+                    or concept_record_id(item) == int(state["concept_record_id"])):
+                check_series_record(item, state, published=True)
+    matched = [item for item in records if capsule_id(item) == target]
+    if matched:
+        if (len(matched) != 1 or matched[0] != records[-1]
+                or not is_published(matched[0])):
+            raise SystemExit("Ambiguous, stale or unpublished Zenodo capsule")
+        published = refresh(client, matched[0])
+        if state:
+            check_series_record(published, state, published=True)
+            remote = int(published.get("record_id") or deposition_id(published))
+            local = int(state["latest_record_id"])
+            if remote < local or (remote == local and (
+                    doi(published) != state["latest_doi"] or target != state["latest_capsule_id"])):
+                raise SystemExit("Refusing to rewind or rename a verified Zenodo publication")
+        if (capsule_id(published) != target
+                or deposition_id(published) != deposition_id(matched[0])):
+            raise SystemExit("Published capsule changed during readback")
         verify_remote_files(client, published, capsule_dir)
         return build_state(published, package, api_base, records, state)
 
-    if draft_matches:
-        draft = refresh(client, draft_matches[0])
-    else:
-        published_series = [item for item in records if is_published(item)]
-        orphan_drafts = [item for item in records if not is_published(item)]
-        if len(orphan_drafts) > 1:
-            raise SystemExit("multiple unfinished preservation drafts require reconciliation")
-        if orphan_drafts:
-            draft = refresh(client, orphan_drafts[0])
-        else:
-            draft = create_draft(
-                client,
-                published_series[-1] if published_series else None,
-                package["metadata"],
-            )
-
+    # This established series can only advance from the recorded predecessor.
+    # A pre-existing draft, even one with a matching title, belongs to its editor.
+    if not state or not records:
+        raise SystemExit("Cannot identify the existing Zenodo series")
+    prior = refresh(client, records[-1])
+    check_series_record(prior, state, published=True)
+    linked = (prior.get("links") or {}).get("latest_draft")
+    # Some legacy responses link back to the already published predecessor.
+    self_link = f"{api_base.rstrip('/')}/deposit/depositions/{deposition_id(prior)}"
+    if (deposition_id(prior) != deposition_id(records[-1])
+            or doi(prior) != state["latest_doi"]
+            or capsule_id(prior) != state["latest_capsule_id"]
+            or int(prior.get("record_id") or deposition_id(prior)) != int(state["latest_record_id"])
+            or (linked and linked != self_link)):
+        raise SystemExit("Unexpected predecessor or unresolved Zenodo draft")
+    draft = create_draft(client, prior, package["metadata"])
     draft_id = deposition_id(draft)
+    if draft_id in {deposition_id(r) for r in listed}:
+        raise SystemExit("Zenodo returned a pre-existing deposition")
+    check_series_record(draft, state, published=False)
+    check_inherited_files(draft, state)
+
+    def reread_draft():
+        current = refresh(client, draft)
+        check_series_record(current, state, published=False)
+        if deposition_id(current) != draft_id or capsule_id(current) != target:
+            raise SystemExit("New draft identity or version changed")
+        return current
+
     updated = client.request(
         "PUT", f"/deposit/depositions/{draft_id}", payload={"metadata": package["metadata"]}
     )
-    if not isinstance(updated, dict):
-        raise SystemExit("Zenodo metadata update response is not an object")
-    draft = refresh(client, updated)
+    if not isinstance(updated, dict) or deposition_id(updated) != draft_id:
+        raise SystemExit("Unexpected Zenodo metadata response")
+    draft = reread_draft()
+    check_inherited_files(draft, state)
     clear_files(client, draft)
-    draft = refresh(client, draft)
+    draft = reread_draft()
+    if draft.get("files") != []:
+        raise SystemExit("Expected an empty new version before upload")
     upload_files(client, draft, capsule_dir)
-    draft = refresh(client, draft)
-    verify_remote_files(client, draft, capsule_dir)
+    verify_remote_files(client, reread_draft(), capsule_dir)
     published = client.request(
         "POST", f"/deposit/depositions/{draft_id}/actions/publish", payload={}
     )
-    if not isinstance(published, dict):
-        raise SystemExit("Zenodo publish response is not an object")
+    if not isinstance(published, dict) or deposition_id(published) != draft_id:
+        raise SystemExit("Unexpected Zenodo publication response")
     published = refresh(client, published)
+    check_series_record(published, state, published=True)
+    if (deposition_id(published) != draft_id or capsule_id(published) != target
+            or doi(published) == state["latest_doi"]):
+        raise SystemExit("Zenodo publication identity differs from the staged version")
     verify_remote_files(client, published, capsule_dir)
-    records = series_records(list_depositions(client))
     return build_state(published, package, api_base, records, state)
+
+
+def seal_public_restore(restore_dir: Path, root: Path = ROOT) -> None:
+    """Advance only the live catalog after an independent public download."""
+    state = strict_json(root / "preservation/zenodo-state.json")
+    path = root / "preservation/recovery-catalog.json"
+    catalog = strict_json(path)
+    core = catalog["core_repository"]
+    report = strict_json(restore_dir / "recovery-report.json")
+    expected = {
+        "source": f"zenodo:{state['latest_record_id']}",
+        "result": "pass",
+        "repository_recovery_status": "full_exact_publication_baseline",
+        "source_git_commit_sha": state["latest_git_commit_sha"],
+        "git_tree_oid": state["latest_git_tree_oid"],
+        "package_identity_sha256": state["latest_package_identity_sha256"],
+        "capsule_id": state["latest_capsule_id"],
+        "git_snapshot_bundle_verified": True,
+        "source_snapshot_independently_verified": True,
+    }
+    if (state["concept_doi"] != core["concept_doi"]
+            or state["latest_doi"] != f"10.5281/zenodo.{state['latest_record_id']}"
+            or any(report.get(k) != v for k, v in expected.items())):
+        raise SystemExit("Public restore does not match the intended Zenodo publication")
+    old_doi = core["current_verified_version_doi"]
+    if old_doi != state["latest_doi"]:
+        core["previous_verified_version_doi"] = old_doi
+    core.update(
+        current_verified_version_doi=state["latest_doi"],
+        current_verified_record_id=int(state["latest_record_id"]),
+        current_verified_source_git_commit_sha=state["latest_git_commit_sha"],
+        current_verified_package_identity_sha256=state["latest_package_identity_sha256"],
+    )
+    layer = catalog["encrypted_witness_archives"]
+    index_path = "archive/encrypted-witness-archives.v1.json"
+    if layer["index"] != index_path:
+        raise SystemExit("Unexpected witness index path")
+    files = [index_path] + [
+        entry["state_record"] for entry in strict_json(root / index_path)["archives"].values()
+    ]
+    hashes = {}
+    for relative in files:
+        if Path(relative).parts[:1] != ("archive",) or ".." in Path(relative).parts:
+            raise SystemExit("Unexpected witness state file")
+        raw = (restore_dir / "repository" / relative).read_bytes()
+        if raw != (root / relative).read_bytes():
+            raise SystemExit("Witness discovery file differs from the public restore")
+        hashes[relative] = hashlib.sha256(raw).hexdigest()
+    layer["cold_recovery_integration"].update(
+        status="verified_in_public_core_restore",
+        current_core_version_includes_index=True,
+        current_core_version_doi=state["latest_doi"],
+        current_discovery_requires_github_or_pages=False,
+        restored_file_sha256=hashes,
+        verified_package_identity_sha256=state["latest_package_identity_sha256"],
+        integration_rule="Only discovery metadata was verified inside the core. Retrieve ciphertext separately.",
+    )
+    write_json(path, catalog)
 
 
 def main() -> int:
