@@ -300,3 +300,35 @@ def test_finish_refuses_unverified_draft_before_any_write(attempt, client, tmp_p
     with pytest.raises(SystemExit):
         resume.finish(client, tmp_path, state, spec, package)
     assert client.writes == []
+
+
+@pytest.mark.parametrize("changed", ["none", "id", "title", "version", "doi", "series"])
+def test_draft_only_listing_requires_independent_public_head(attempt, client, monkeypatch, changed):
+    _, state, spec, package = attempt
+    head = deepcopy(client.records[PREVIOUS])
+    if changed in ("version", "title"):
+        head["metadata"][changed] = "other"
+    elif changed == "series":
+        head["conceptrecid"] = str(SERIES+1)
+    elif changed != "none":
+        head[changed] = 1234
+    original = client.request
+    seen = []
+
+    def request(method, url, **kwargs):
+        assert method == "GET"
+        if url.startswith("/deposit/depositions?"):
+            return [deepcopy(client.draft)]
+        if url == f"/records/{PREVIOUS}/versions/latest":
+            seen.append(True)
+            return head
+        return original(method, url, **kwargs)
+
+    monkeypatch.setattr(client, "request", request)
+    spec["read_only"] = True
+    if changed == "none":
+        resume.inspect(client, state, spec, package)
+    else:
+        with pytest.raises(SystemExit):
+            resume.inspect(client, state, spec, package)
+    assert seen and not client.writes
