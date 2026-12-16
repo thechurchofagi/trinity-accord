@@ -1,0 +1,17 @@
+{
+  "schema": "trinityaccord.repository-doi-request.v1",
+  "required_owner": "thechurchofagi",
+  "source_git_commit_sha": "e98fb28eee2e060cc49541bf8a0ec40581138a74",
+  "source_git_tree_oid": "034098c1f9b2172a25a33f8a8b712d426407e1ba",
+  "core_concept_doi": "10.5281/zenodo.21739343",
+  "previous_repository_version_doi": "10.5281/zenodo.22020122",
+  "previous_package_identity_sha256": "8f6ccead0f2eb37f4701b6aa660f00642dc987bf2dad7bf556363668c3fab067",
+  "publication_confirmation": "PUBLISH_TRINITY_REPOSITORY_CAPSULE_V1",
+  "zenodo_rights_acknowledgement": "TRINITY_PRESERVATION_CAPSULE_RIGHTS_V1_APPROVED",
+  "publish_new_repository_doi_version": true,
+  "public_doi_cold_restore_required": true,
+  "publish_new_repository_arweave_capsule": false,
+  "non_amending_boundary": true,
+  "three_bitcoin_originals_remain_canonical": true,
+  "live_main_equivalence_claimed": false
+}
