@@ -118,23 +118,38 @@ def locate(client, state, spec, package):
     rows.remove(targets[0])
     for r in rows:
         pub.check_series_record(r, state, published=True)
-    prior = max(rows, key=pub.deposition_id)
-    require(pub.deposition_id(prior) == int(state["latest_record_id"])
-            and pub.doi(prior) == state["latest_doi"]
-            and pub.capsule_id(prior) == state["latest_capsule_id"],
-            "Repository series changed")
+    # The deposit listing may expose only the draft of the latest version.
+    # Fetch its own identity first, then verify the public head separately.
     draft = pub.refresh(client, targets[0])
     require(pub.deposition_id(draft) == pub.deposition_id(targets[0]), "Deposit changed")
+    if spec.get("read_only") and draft.get("submitted") is False:
+        pub.check_series_record(draft, state, published=False)
+        require(pub.capsule_id(draft) == package["capsule_id"], "Draft version changed")
+        timestamp(draft.get("created"))
+        print("Inspecting candidate", pub.deposition_id(draft), draft["created"], flush=True)
+    if rows:
+        prior = max(rows, key=pub.deposition_id)
+        require(pub.deposition_id(prior) == int(state["latest_record_id"])
+                and pub.doi(prior) == state["latest_doi"]
+                and pub.capsule_id(prior) == state["latest_capsule_id"],
+                "Repository series changed")
+    else:
+        previous_id = int(state["latest_record_id"])
+        head = client.request("GET", f"/records/{previous_id}/versions/latest")
+        pub.require_concept_series(head, state["concept_doi"], int(state["concept_record_id"]))
+        expected = draft if draft.get("submitted") is True else {
+            "id": previous_id, "doi": state["latest_doi"],
+            "metadata": {"version": state["latest_capsule_id"]}}
+        require(pub.deposition_id(head) == pub.deposition_id(expected)
+                and pub.doi(head) == pub.doi(expected)
+                and pub.metadata(head).get("title") == pub.PACKAGE_TITLE
+                and pub.capsule_id(head) == pub.capsule_id(expected),
+                "Independent public series head differs")
     if draft.get("submitted") is True:
         pub.check_series_record(draft, state, published=True)
         require(pub.deposition_id(draft) == spec.get("draft_id")
                 and pub.capsule_id(draft) == package["capsule_id"], "Unexpected publication")
     else:
-        if spec.get("read_only") is True:
-            pub.check_series_record(draft, state, published=False)
-            require(pub.capsule_id(draft) == package["capsule_id"], "Draft version changed")
-            timestamp(draft.get("created"))
-            print("Inspecting candidate", pub.deposition_id(draft), draft["created"], flush=True)
         validate_draft(draft, state, spec, package)
     return rows, draft
 
