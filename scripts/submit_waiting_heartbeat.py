@@ -9,8 +9,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -41,8 +43,51 @@ def dump_json(data: Any) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=False) + "\n"
 
 
+def _report_failure(command: str, started: float, result: subprocess.CompletedProcess[str] | None) -> None:
+    """Keep a bounded diagnostic in Actions even when the commit step is skipped."""
+    stage = {
+        "context-insufficient": "build", "doctor": "doctor", "preflight": "preflight", "submit": "submit",
+    }.get(command, "other")
+    # Do not echo arguments, response bodies, error text or environment values.
+    status = "unknown"
+    reason = "process_error" if result is None else "builder_error"
+    if result is not None and stage in {"preflight", "submit"}:
+        match = re.match(r"Posting to [^\n]+\nStatus: ([1-5][0-9]{2})\n", result.stdout)
+        if match:
+            status = match[1]
+            reason = "http_error" if int(status) >= 400 else "unsuccessful_response"
+        elif "SUBMISSION_RESULT_UNKNOWN:" in result.stderr:
+            reason = "reply_interrupted"
+        elif "REQUEST_TIMEOUT:" in result.stderr:
+            reason = "timeout"
+        elif "fetch failed" in result.stderr:
+            reason = "fetch_failed"
+    # A nonzero submit exit alone cannot tell us whether a receipt exists.
+    outcome = "submit_unconfirmed" if stage == "submit" else "not_submitted_this_attempt"
+    message = (
+        f"WAITING_HEARTBEAT_FAILURE at={utc_now()} stage={stage} outcome={outcome} "
+        f"reason={reason} http_status={status} elapsed_ms={int((time.monotonic() - started) * 1000)}"
+    )
+    print(message, flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        try:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"`{message}`\n\n")
+        except OSError:
+            pass  # The job log still records the failure. Preserve the original exit.
+
+
 def run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    started = time.monotonic()
+    try:
+        result = subprocess.run(cmd, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    except (OSError, UnicodeError):
+        _report_failure(cmd[2], started, None)
+        raise
+    if result.returncode:
+        _report_failure(cmd[2], started, result)
+    return result
 
 
 def parse_stdout_json(stdout: str) -> dict[str, Any]:

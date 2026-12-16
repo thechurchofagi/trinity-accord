@@ -163,4 +163,24 @@ async function resolveRecoveryModule() {
   return pathToFileURL(join(dir, recovery.name)).href;
 }
 
-await import(await resolveRecoveryModule());
+const recoveryModule = await resolveRecoveryModule();
+// The pinned recovery module captures fetch on import. Preserve its bytes for
+// older single-file downloads. An HTTP 200 can still lose the body midway.
+// Let the existing bounded read-only receipt recovery handle that transport
+// failure, under the original request deadline, without repeating the POST.
+if (process.argv[2] === "submit") {
+  const transport = globalThis.fetch.bind(globalThis);
+  globalThis.fetch = async function checkSubmitBody(input, init = {}) {
+    const response = await transport(input, init);
+    if (init.method === "POST" && response.status === 200 &&
+        new URL(input).pathname === "/record-chain/submit") {
+      try {
+        await response.clone().json();
+      } catch {
+        throw new Error("SUBMISSION_RESULT_UNKNOWN: keep the signed file and check the public receipt. Do not repeat the POST.");
+      }
+    }
+    return response;
+  };
+}
+await import(recoveryModule);

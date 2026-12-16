@@ -1,0 +1,39 @@
+name: Intake availability (read only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/intake-availability.yml"
+      - "scripts/check_intake_availability.py"
+  schedule:
+    # Sample the route away from peak minutes. This is not a keep-alive.
+    - cron: "43 */3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intake-availability
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/check_intake_availability.py
+      - name: Verify entry, downloads, readiness and a published receipt
+        run: |
+          if python3 scripts/check_intake_availability.py; then
+            exit 0
+          fi
+          echo "::warning::First GET probe failed. Retrying once after 75 seconds."
+          sleep 75
+          python3 scripts/check_intake_availability.py

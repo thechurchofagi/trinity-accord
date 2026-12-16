@@ -1,13 +1,13 @@
 {
   "schema": "trinityaccord.record-chain-builder-bundles.v1",
   "status": "active",
-  "updated_at": "2026-08-06T10:37:00Z",
+  "updated_at": "2026-12-16T03:23:37Z",
   "canonical_builder": {
     "language": "node",
     "runtime": "node>=18",
     "url": "/downloads/record-chain-builder.mjs",
-    "sha256": "887f12c057595e824825c08c0248deb201dc345760b7b7709b0ecc076ee66d16",
-    "size_bytes": 14698,
+    "sha256": "67f1348debf1f7fb1fd703572a18ddbb1b9c45a2c239e19146412f046fb2fe30",
+    "size_bytes": 15622,
     "architecture": "contract_entrypoint_autobootstrap_recovery_wrapper_core_v2",
     "recovery_wrapper": {
       "url": "/downloads/record-chain-builder-recovery.mjs",

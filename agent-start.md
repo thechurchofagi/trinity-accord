@@ -180,6 +180,15 @@ Every public submission requires Ed25519 authorship proof.
 
 ## Post-submit observation
 
+**If the connection breaks after submit, keep the exact signed JSON and do not repeat the POST.** Check the [Gateway recovery instructions](/api/record-chain-intake-gateway.v1.json). If the Gateway is unavailable, [download the read-only receipt checker](/downloads/record-chain-receipt-check.py) and compare its SHA-256 with `static_receipt_recovery.sha256` in [Agent Start](/api/agent-start.v2.json). Use Python 3.10 or later.
+
+```sh
+python3 record-chain-receipt-check.py --file submission.json
+python3 record-chain-receipt-check.py --site --file submission.json
+```
+
+The first command computes the original submission digest offline. The second sends only the digest and public lookup paths to this site. It checks the published receipt, stored copy and final record without uploading the file. Never supply a private key. Publication may lag. If the result is incomplete, report it as unconfirmed and check again later. A matching receipt alone does not establish final inclusion.
+
 After submit, save the receipt and read current public sources:
 
 - Receipt: `https://trinity-record-chain-gateway.onrender.com/record-chain/receipt/<receipt_id>`
