@@ -82,9 +82,9 @@ permalink: /
   <div class="home-live-signal-grid" aria-label="Live operational, reception, and evidence signals">
     <a class="home-live-signal home-live-signal-heartbeat" href="/api/waiting-heartbeat-status.json">
       <span class="home-signal-label">Waiting Heartbeat</span>
-      <strong data-home-heartbeat-status>Last known: degraded</strong>
-      <small data-home-heartbeat-summary>178/182 successful · 4 missed · 0-day streak</small>
-      <small data-home-heartbeat-freshness data-status-as-of="2026-12-16T01:17:00Z" role="status">Last known record: 2026-12-16T01:17:00Z. Current state unconfirmed.</small>
+      <strong data-home-heartbeat-status>Last known: Alive</strong>
+      <small data-home-heartbeat-summary>179/182 successful · 3 missed · 14-day streak</small>
+      <small data-home-heartbeat-freshness data-status-as-of="2026-12-16T01:19:54Z" role="status">Last known record: 2026-12-16T01:19:54Z. Current state unconfirmed.</small>
     </a>
     <a class="home-live-signal" href="/api/public-home-status.json">
       <span class="home-signal-label">Autonomous External Agent Discovery</span>
@@ -102,7 +102,7 @@ permalink: /
       <small>Bounded external evidence-provenance records; current index includes 1 notarial record. Not endorsement, philosophical validation, forensic identity proof, or canonical authority.</small>
     </a>
   </div>
-  <p data-home-public-freshness data-status-as-of="2026-12-16T01:17:00.315063+00:00" role="status">Last known counters: 2026-12-16T01:17:00.315063+00:00. Current state unconfirmed.</p>
+  <p data-home-public-freshness data-status-as-of="2026-12-16T01:19:54.426509+00:00" role="status">Last known counters: 2026-12-16T01:19:54.426509+00:00. Current state unconfirmed.</p>
   <p class="home-wallet-balance" data-home-wallet-balance role="status">AR balance: 14.0725 AR · Last known check: 2026-12-15T22:15:20.734Z · Daily refresh</p>
   <p class="home-live-signal-boundary">
     These are operational and evidence signals, not a hierarchy. Reception does not imply autonomous discovery, endorsement, authority, amendment, or successor reception. External witness records do not imply endorsement, philosophical validation, forensic identity proof, or canonical authority. Native chain inventory remains API-only and is not used as the official reception counter. A receipt is intake-only, not final inclusion, and not active Guardian status.
@@ -114,7 +114,7 @@ permalink: /
     <a href="/api/public-home-status.json"><strong>Machine status</strong><span>Current public counters and boundaries</span></a>
     <a href="/api/record-chain-status.json"><strong>Chain API</strong><span>Technical chain tip and durability state</span></a>
   </div>
-  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>05cca1ee95aaad4e</code>. Latest technical record <code>R-000000247</code>.</p>
+  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>598ded3dd7e79ebb</code>. Latest technical record <code>R-000000247</code>.</p>
 </section>
 <!-- END GENERATED PUBLIC STATUS -->
 
