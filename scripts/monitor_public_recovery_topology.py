@@ -9,6 +9,7 @@ check.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from datetime import datetime, timezone
 import json
 import os
@@ -224,14 +225,31 @@ def load_expected_contract(root: Path = ROOT) -> dict[str, Any]:
     )
 
     cold_integration = catalog_archives.get("cold_recovery_integration", {})
-    require(
-        cold_integration.get("status") == "pending_next_verified_core_repository_version",
-        "encrypted witness cold-recovery boundary is missing",
-    )
-    require(
-        cold_integration.get("current_core_version_includes_index") is False,
-        "current core version must not claim to include the encrypted witness index",
-    )
+    if cold_integration.get("status") == "verified_in_public_core_restore":
+        index_path = "archive/encrypted-witness-archives.v1.json"
+        paths = {index_path}
+        for archive in index_archives.values():
+            require(isinstance(archive, dict), "invalid witness index entry")
+            path = archive.get("state_record")
+            require(isinstance(path, str) and Path(path).parts[:1] == ("archive",)
+                    and ".." not in Path(path).parts, "invalid restored witness state path")
+            paths.add(path)
+        require(
+            catalog_archives.get("index") == index_path
+            and cold_integration.get("current_core_version_includes_index") is True
+            and cold_integration.get("current_discovery_requires_github_or_pages") is False
+            and cold_integration.get("verified_package_identity_sha256")
+            == repository_state["latest_package_identity_sha256"]
+            and cold_integration.get("restored_file_sha256")
+            == {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in paths},
+            "encrypted witness discovery data differs from the verified repository capsule",
+        )
+    else:
+        require(
+            cold_integration.get("status") == "pending_next_verified_core_repository_version"
+            and cold_integration.get("current_core_version_includes_index") is False,
+            "encrypted witness cold-recovery boundary is missing",
+        )
     require(
         cold_integration.get("current_core_version_doi") == latest_doi,
         "encrypted witness cold-recovery boundary names the wrong core DOI",
