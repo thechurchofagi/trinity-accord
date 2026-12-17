@@ -1,0 +1,30 @@
+name: Harvard Epoch III metadata and capacity
+on:
+  push:
+    branches: [preservation/harvard-epoch-iii-20261217]
+    paths: ['.github/workflows/epoch3-draft.yml']
+permissions:
+  contents: read
+concurrency: harvard-epoch3-deposit
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            preservation/epoch-ii
+            preservation/epoch-iii
+      - name: Create or recover one empty draft and confirm custom terms
+        env:
+          HD_API_TOKEN: ${{ secrets.HD }}
+        run: python3 -IB preservation/epoch-iii/build/dataverse.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: epoch3-draft
+          path: ${{ runner.temp }}/epoch3-draft.json
+          if-no-files-found: warn
+          retention-days: 30
