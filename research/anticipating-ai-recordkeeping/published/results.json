@@ -1,0 +1,306 @@
+{
+  "bitcoin": {
+    "97631551": "2025-06-19T23:42:14+00:00",
+    "98369145": "2025-06-29T09:31:49+00:00",
+    "98387475": "2025-06-29T10:49:16+00:00",
+    "103034280": "2025-08-10T09:50:40+00:00"
+  },
+  "calendar_checks": [
+    {
+      "closing": 0,
+      "days": 7,
+      "ending": "2025-06-29",
+      "prior_at_least_as_many": 464,
+      "prior_peak": 8,
+      "prior_windows": 464
+    },
+    {
+      "closing": 1,
+      "days": 14,
+      "ending": "2025-06-29",
+      "prior_at_least_as_many": 436,
+      "prior_peak": 14,
+      "prior_windows": 457
+    },
+    {
+      "closing": 6,
+      "days": 21,
+      "ending": "2025-06-29",
+      "prior_at_least_as_many": 293,
+      "prior_peak": 17,
+      "prior_windows": 450
+    },
+    {
+      "closing": 9,
+      "days": 29,
+      "ending": "2025-06-29",
+      "prior_at_least_as_many": 280,
+      "prior_peak": 22,
+      "prior_windows": 442
+    },
+    {
+      "closing": 5,
+      "days": 7,
+      "ending": "2025-06-18",
+      "prior_at_least_as_many": 84,
+      "prior_peak": 8,
+      "prior_windows": 453
+    },
+    {
+      "closing": 9,
+      "days": 14,
+      "ending": "2025-06-18",
+      "prior_at_least_as_many": 84,
+      "prior_peak": 14,
+      "prior_windows": 446
+    },
+    {
+      "closing": 13,
+      "days": 21,
+      "ending": "2025-06-18",
+      "prior_at_least_as_many": 89,
+      "prior_peak": 17,
+      "prior_windows": 439
+    },
+    {
+      "closing": 19,
+      "days": 29,
+      "ending": "2025-06-18",
+      "prior_at_least_as_many": 58,
+      "prior_peak": 22,
+      "prior_windows": 431
+    }
+  ],
+  "index_differences": {
+    "0": 2,
+    "3": 171,
+    "5": 2
+  },
+  "june": [
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174
+  ],
+  "june7_to_close_days": 22,
+  "last_two_inscription_seconds": 4647,
+  "metadata_inventory_matches": 175,
+  "n": 175,
+  "preclosure": 174,
+  "term_hits": [
+    [
+      67,
+      68,
+      70,
+      71,
+      73,
+      74,
+      80
+    ],
+    [
+      75,
+      142
+    ],
+    [
+      168
+    ]
+  ],
+  "trace": {
+    "67": {
+      "block": 21388298,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885233.md",
+      "identity_log_index": 427,
+      "local": "2024-12-13T02:44:23+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreieqwves25kdshuf3d7xiqk2g6o7k7kpvh3pgbsjbuxstvvt663xfy",
+      "old_log_index": 424,
+      "transaction": "0x73d49cc91bfb6162b563f6a31d1270013d4e31a394d0bb618d6479f88750326f"
+    },
+    "68": {
+      "block": 21398967,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885234.md",
+      "identity_log_index": 372,
+      "local": "2024-12-14T14:29:11+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreibdpenlkehu5tadfanuutpc7xmtnnucrvv7wf6sclj2ywp7igqel4",
+      "old_log_index": 369,
+      "transaction": "0x783a8a70b2e890059f704ffc6aaedb3623ed79e851959aecc49b86917dad538a"
+    },
+    "70": {
+      "block": 21436618,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885245.md",
+      "identity_log_index": 314,
+      "local": "2024-12-19T20:38:59+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreihqfe6d5wjrqskxextgzmu7yriw3ssbffbeumoy74t7wzlsdnxn7y",
+      "old_log_index": 314,
+      "transaction": "0x83aec527d3b14be4d2b72539da3097f2c5b763c74b24bd967f11ece978226cb5"
+    },
+    "71": {
+      "block": 21445428,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885246.md",
+      "identity_log_index": 720,
+      "local": "2024-12-21T02:09:35+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreidiot4ffjnzpncplq2vlxomobkgidj7gzgjcjgg36mmtgatjkwrpu",
+      "old_log_index": 717,
+      "transaction": "0x2770ebf965df71b55926d095b36023a9aa7f134eb01e5843148c23ca8c59e135"
+    },
+    "73": {
+      "block": 21479401,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885248.md",
+      "identity_log_index": 319,
+      "local": "2024-12-25T20:10:47+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreigidntd3youjjdryrzmjw5zuig37ttmrfi7uzxcizdprtnvtcgyei",
+      "old_log_index": 316,
+      "transaction": "0x5bc245ba0d3d1e4d9a53475330112efd1da393e1260cf7af118fa2646c2ecdb6"
+    },
+    "74": {
+      "block": 21479787,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885249.md",
+      "identity_log_index": 266,
+      "local": "2024-12-25T21:28:23+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreif5abp4jdzwaxmi5pfsjlkme224fxmolaaemn2k5qdztd5smpe3c4",
+      "old_log_index": 266,
+      "transaction": "0xa6309cb117a3c10afa7d29bc08580f9320ed3680f740417e5b2df2a40e778fd0"
+    },
+    "75": {
+      "block": 21486656,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885250.md",
+      "identity_log_index": 595,
+      "local": "2024-12-26T20:31:47+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreifpdnsvhnorfrpnvmpg5dhnxruvqqlzt42y3qwulqdu25n6pi64wi",
+      "old_log_index": 592,
+      "transaction": "0x34682c1200e17f3dbf00296d263c7c41f48c0e11d6d27338e66a4ddcb01e2f52"
+    },
+    "80": {
+      "block": 21572869,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885255.md",
+      "identity_log_index": 515,
+      "local": "2025-01-07T21:23:47+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreiezbyyvmmul323dql7hla5zyba3wcyxa76ywli6btxrn5wf3uywem",
+      "old_log_index": 512,
+      "transaction": "0xc68aafed071b1bd104598bedb3b4ebc80d721fb698340dd6010b47ef508f3f4d"
+    },
+    "142": {
+      "block": 22260298,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885321.md",
+      "identity_log_index": 95,
+      "local": "2025-04-13T21:17:59+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreif455fzjldky23txuswqaogzmadgh525zwugerjhqfnict6wlsose",
+      "old_log_index": 92,
+      "transaction": "0x9aa17b02ea28e4e3ee35e4a65909c97e186795e6a526c1ae210268d35559bb67"
+    },
+    "166": {
+      "block": 22639187,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885345.md",
+      "identity_log_index": 501,
+      "local": "2025-06-05T23:05:35+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreiehkwrrt4id2cqpazzwl6tnttbp5hdqgaxju3yzk4vim6u4kamgx4",
+      "old_log_index": 498,
+      "transaction": "0x9be2575d5355b5126f9518a91c1abc77ec996b0422cb8b7925e99aceb98cccd4"
+    },
+    "167": {
+      "block": 22641622,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885346.md",
+      "identity_log_index": 153,
+      "local": "2025-06-06T07:15:35+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreiansrziw22mtfivaunszvt5ouwaid5ruyshkjpo5pqd6fvv6aq6zu",
+      "old_log_index": 150,
+      "transaction": "0x30ab0129990a2a6507a1237f2591debf6746a9384c8e99598866ba846b1b1108"
+    },
+    "168": {
+      "block": 22650150,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885347.md",
+      "identity_log_index": 319,
+      "local": "2025-06-07T11:54:11+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreiheybk7rdn5kr4phuelkk6n7pvfyhgxpzcsdpxbw47t5yh5ean5lm",
+      "old_log_index": 316,
+      "transaction": "0xd872e3bff8c93492cab719d8b1b4c150784d14daebe8922a597ceed235cd42d6"
+    },
+    "169": {
+      "block": 22677350,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885348.md",
+      "identity_log_index": 791,
+      "local": "2025-06-11T07:08:47+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreieebvshuvpcvr7c2ackofygrasyfyqqiy3lztw6ref3lspma4bjum",
+      "old_log_index": 788,
+      "transaction": "0x08276bb0bc0a54d35af1371957213d8aa41a29c1650274ed3b1b34c32998dc97"
+    },
+    "170": {
+      "block": 22699051,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885349.md",
+      "identity_log_index": 304,
+      "local": "2025-06-14T07:55:23+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreics5zpyu2ghjydsd7wph424xtxajwgxpkw7x33xvsmgx2527mcpey",
+      "old_log_index": 301,
+      "transaction": "0x61f4dce4d15b046e37ad4c5511944c5e3dffafd0ffdc5c41e0ee1d6c3e89dc7e"
+    },
+    "171": {
+      "block": 22706325,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885350.md",
+      "identity_log_index": 410,
+      "local": "2025-06-15T08:18:23+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreidvkkkb77a2pgi5ybxz76cfxli54i4cn24mvxqugyg7naq7ppaniu",
+      "old_log_index": 407,
+      "transaction": "0xce910ca2e4bdc9fa7f788ea8c85f570a9cb3e8512a78ab4f9bbb284d628c032d"
+    },
+    "172": {
+      "block": 22709511,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885351.md",
+      "identity_log_index": 361,
+      "local": "2025-06-15T19:01:59+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreibztv2gdsvqb7pi5hcscuqgcfglztd3ax2ngxgkxvye3rudaovcha",
+      "old_log_index": 358,
+      "transaction": "0x9cd6401f810307d234fb791e6c34479182de36976169e7d4b788bd3b88e03c2d"
+    },
+    "173": {
+      "block": 22710622,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885352.md",
+      "identity_log_index": 169,
+      "local": "2025-06-15T22:46:11+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreicukoqjugn6vj7bwok2ilt6tp7ir7nrsfkzg4hmfw6f7tsszobxo4",
+      "old_log_index": 166,
+      "transaction": "0xeb02478315ff71ef60f71dcd39532fc3b153c9c332a04149e7eb31015353802b"
+    },
+    "174": {
+      "block": 22729344,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885353.md",
+      "identity_log_index": 607,
+      "local": "2025-06-18T13:41:11+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreicaop3me3bpwckgataanck2nngtswc7jwl7xwdnvdylhcq7hfyo7e",
+      "old_log_index": 604,
+      "transaction": "0xf2e7fabad7f0806b1564a38876ba4b7c6f24603579172a31a7eb418db6ee4105"
+    },
+    "175": {
+      "block": 23101699,
+      "file": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885354.md",
+      "identity_log_index": 605,
+      "local": "2025-08-09T14:26:23+08:00",
+      "metadata_car_match": true,
+      "metadata_cid": "bafkreiczj4vzomdwaxfhzqw35achue44i7foa2og4ztvdn47vctkv7ja5q",
+      "old_log_index": 602,
+      "transaction": "0x40c89efb1db80c666426c570fe43c5912834557f5671a294ec275469917acae3"
+    }
+  },
+  "unique_term_hits": 10
+}

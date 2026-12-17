@@ -1,0 +1,14 @@
+{
+  "report_number": "TA-TR-2026-32",
+  "version": "1.0",
+  "review": "Author-directed preprint. Internal computational checks and AI-assisted editorial review only.",
+  "source_revision": "7528d35e87195e0297d0af02115cc4376dd9e227",
+  "scope": "175 event joins, 29 pinned files, selected passages, alternative dates and four window widths. A log-index discrepancy is retained. No independent verification of exact wording at mint.",
+  "sha256": {
+    "ledger.csv": "9bd35d20fcb6850553c4dfb33ded3cc63dac546454cfc3acc9c603add6d7c797",
+    "results.json": "86cf452ad4072561d6a66acccaaabbcb743dcdacaf358a81868f6cb4a81df533",
+    "source.tex": "9d7befa6ffd6ef3a086b7d8fd25ea88c4b6128c24014cb26917ccf45009e69fc",
+    "sources.json": "73e5e9d87e314a073e3ac2611a2d7a2d4e9b22231bcaa2f74644486703c3c7dc",
+    "trace.py": "cf7966920bd0164e6d73c9f7d688706568eea64abb6b81a11af524ea29350af8"
+  }
+}
