@@ -6,9 +6,9 @@
   "core_repository": {
     "concept_doi": "10.5281/zenodo.21739343",
     "resolution_rule": "Resolve the concept DOI and select its latest published version.",
-    "current_verified_version_doi": "10.5281/zenodo.25277555",
-    "current_verified_source_git_commit_sha": "e98fb28eee2e060cc49541bf8a0ec40581138a74",
-    "previous_verified_version_doi": "10.5281/zenodo.22020122",
+    "current_verified_version_doi": "10.5281/zenodo.25320371",
+    "current_verified_source_git_commit_sha": "2702de30a03f941295311335d1283871fd394330",
+    "previous_verified_version_doi": "10.5281/zenodo.25277555",
     "restore_program_name": "restore-trinity-accord.py",
     "coverage_rule": "Each version restores the exact immutable Git-tracked publication baseline named in its manifest; no version claims byte equality with a later moving GitHub main.",
     "final_evidence_freeze": {
@@ -70,8 +70,8 @@
       "verifier": "evidence/bitcoin-inscription-proof-annex-v2/verification/verify_annex.py",
       "published_repository_version_boundary": "The eight-inscription Sequence 4 checkpoint predates v2. Check the selected version's tracked-files.json for the v2 manifest, report and verifier before attributing the 12-inscription proof to that version."
     },
-    "current_verified_package_identity_sha256": "a32a89c9d774ae694eeed6fc08aeaaa90b8056d72f4b22af7da95d551ba6e9ec",
-    "current_verified_record_id": 25277555,
+    "current_verified_package_identity_sha256": "4718dbb5deccecce71329874938179e6435797682a058046b1ce935d2ecc96e8",
+    "current_verified_record_id": 25320371,
     "current_repository_arweave_publication_status": "deferred_by_owner_cost_boundary"
   },
   "external_binary_annexes": {
@@ -94,7 +94,7 @@
     "cold_recovery_integration": {
       "status": "verified_in_public_core_restore",
       "current_core_version_includes_index": true,
-      "current_core_version_doi": "10.5281/zenodo.25277555",
+      "current_core_version_doi": "10.5281/zenodo.25320371",
       "current_discovery_requires_github_or_pages": false,
       "integration_rule": "Only discovery metadata was verified inside the core. Retrieve ciphertext separately.",
       "restored_file_sha256": {
@@ -103,7 +103,7 @@
         "archive/second-star-moon-zenodo-state.json": "9145bfb4cca90037834f1d98ff91fff85bf1834f5a0a2f7b051b89d7c4a5a63d",
         "archive/bubble-constellation-zenodo-state.json": "55613dc5511b3b5eadbc80c94f56832d9c0d902a174f418897c2a9340f37e9f5"
       },
-      "verified_package_identity_sha256": "a32a89c9d774ae694eeed6fc08aeaaa90b8056d72f4b22af7da95d551ba6e9ec"
+      "verified_package_identity_sha256": "4718dbb5deccecce71329874938179e6435797682a058046b1ce935d2ecc96e8"
     },
     "first_star_moon_witness": {
       "status": "published_verified",

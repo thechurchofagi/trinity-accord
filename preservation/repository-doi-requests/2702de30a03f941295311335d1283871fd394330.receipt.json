@@ -1,0 +1,15 @@
+{
+  "schema": "trinityaccord.repository-doi-receipt.v1",
+  "request_commit": "d23b46b65594fec8c77c22529149c03902d54f8a",
+  "resume_commit": "1964204392e111e5ec7988612b4ab1d72e053e56",
+  "draft_id": 25320371,
+  "source_git_commit_sha": "2702de30a03f941295311335d1283871fd394330",
+  "git_tree_oid": "eb3ad3c0ea7ab645a06087a7e252bdd58145c833",
+  "repository_doi": "10.5281/zenodo.25320371",
+  "record_id": 25320371,
+  "package_identity_sha256": "4718dbb5deccecce71329874938179e6435797682a058046b1ce935d2ecc96e8",
+  "github_run_id": "50011193714",
+  "actor": "thechurchofagi",
+  "local_and_public_restore_verified": true,
+  "non_amending_boundary": true
+}
