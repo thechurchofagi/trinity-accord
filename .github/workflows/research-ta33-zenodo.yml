@@ -1,0 +1,61 @@
+name: TA33 chronicle source audit preprint - reserve or publish exact edition
+on:
+  push:
+    branches: [research/chronicle-source-audit-v1-20261217]
+    paths:
+      - research/chronicle-source-audit/AUDIT-RECEIPT.json
+      - research/chronicle-source-audit/PUBLISH-AUTHORIZATION.json
+      - research/chronicle-source-audit/publication.py
+      - .github/workflows/research-ta33-zenodo.yml
+permissions:
+  contents: write
+concurrency:
+  group: ta33-chronicle-source-audit-zenodo-v1
+  cancel-in-progress: false
+jobs:
+  publication:
+    if: >-
+      github.repository == 'thechurchofagi/trinity-accord' &&
+      (contains(github.event.head_commit.message, '[ta33-prepare]') ||
+       contains(github.event.head_commit.message, '[ta33-publish]') ||
+       contains(github.event.head_commit.message, '[ta33-readback]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+      - name: Record toolchain provenance
+        run: |
+          python3 scripts/toolchain_provenance.py > "$RUNNER_TEMP/toolchain-provenance.json"
+          cat "$RUNNER_TEMP/toolchain-provenance.json"
+      - name: Verify author policy, source and archival checks
+        working-directory: research/chronicle-source-audit
+        run: |
+          set -euo pipefail
+          python3 publication.py preflight
+          python3 reproduce.py --checkout ../.. | diff -u results.json -
+      - name: Reserve one DOI after source review
+        if: contains(github.event.head_commit.message, '[ta33-prepare]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/chronicle-source-audit/publication.py prepare
+      - name: Verify DOI-bound manifest and first page
+        if: contains(github.event.head_commit.message, '[ta33-publish]')
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 research/chronicle-source-audit/publication.py verify
+      - name: Publish only the reviewed reservation
+        if: contains(github.event.head_commit.message, '[ta33-publish]')
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 research/chronicle-source-audit/publication.py publish
+      - name: Anonymous public metadata, file and DOI checks
+        if: contains(github.event.head_commit.message, '[ta33-publish]') || contains(github.event.head_commit.message, '[ta33-readback]')
+        run: python3 research/chronicle-source-audit/publication.py readback
+      - name: Preserve operation receipts on this branch
+        if: always()
+        run: python3 research/chronicle-source-audit/publication.py persist

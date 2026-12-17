@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor,graphicx,booktabs,array,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{soft}{HTML}{ECF5F3}
+\definecolor{rust}{HTML}{9C442D}
+\definecolor{muted}{HTML}{465C69}
+\definecolor{track}{HTML}{E0E9E9}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle},pdfauthor={Hongju Liu},pdfsubject={A Source-Critical Audit of the Trinity Accord AI Chronicle}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}HISTORY OF AI \enspace / \enspace TA-TR-2026-33}
+\fancyhead[R]{\sffamily\small\color{ink}Reading the Chronicle Against the Record}
+\fancyfoot[L]{\sffamily\small\color{muted}Hongju Liu \quad / \quad 17 December 2026 \quad / \quad v1.0}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.07}\selectfont
+\newcommand{\pagehead}[3]{\newpage\pdfbookmark[1]{#3}{s#1}{\sffamily\bfseries\small\color{teal}#1 \enspace / \enspace #2\par}\vspace{1mm}{\sffamily\bfseries\color{ink}\fontsize{20.74}{24}\selectfont #3\par}\vspace{2mm}}
+\newcommand{\subh}[1]{\par\vspace{1mm}{\sffamily\bfseries\large\color{ink}#1\par}\nopagebreak}
+\newcommand{\field}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\conf}[1]{\textsf{\textbf{\color{rust}#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\repo}[2]{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/#1}{#2}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par}
+\newcommand{\captionline}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\barplot}[1]{\leavevmode\rlap{\textcolor{track}{\rule{120pt}{7pt}}}\textcolor{teal}{\rule{#1pt}{7pt}}\hspace{\dimexpr120pt-#1pt}}
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[1]{Abstract and research question}{front}
+{\sffamily\bfseries\color{teal} HISTORY OF AI \enspace / \enspace DIGITAL ARCHIVES \hfill TA-TR-2026-33}
+\par\vspace{3mm}{\color{teal}\hrule height 1.1pt}\vspace{7mm}
+{\sffamily\bfseries\color{ink}\fontsize{24.88}{29}\selectfont \resizebox{\linewidth}{!}{Reading the Chronicle Against the Record}\par}
+{\sffamily\color{teal}\fontsize{17.28}{20}\selectfont A Source-Critical Audit of the Trinity Accord AI Chronicle\par}
+\vspace{4mm}
+{\large\textbf{Hongju Liu}}\par
+Independent researcher, Shenzhen, China\\
+Author contact: liuhongju3@163.com\par
+{\sffamily\small 17 December 2026 \enspace / \enspace English preprint \enspace / \enspace No independent peer review}\\
+{\sffamily\small DOI: \href{https://doi.org/DOIBIND}{DOIBIND} \enspace / \enspace CC BY 4.0}
+\vspace{2mm}
+\subh{Abstract}
+In May 2024 a token commemorating AlphaFold 3 appeared one calendar day after the public announcement. Its opening sentence dated the event two months too early. This discrepancy illustrates a problem for historians of AI. How much confidence should a reader place in a record made close to the event?
+
+This study examines all 175 indexed items in the Trinity Accord's ASIMilestones collection. It separates a later website backup and seeks two checkable propositions in each of the remaining 174 entries. Of 330 selected assessments, 253 agree with the cited evidence, 61 need qualification, eight show conflicts and eight remain unresolved. Seven discrepancies concern dates, events or attribution. The eighth is a time-zone error clarified by the original blog feed. A later entry already corrects one of the date errors.
+
+Across 143 dated comparisons, the median difference between source and mint calendar dates is one day. Coverage is uneven. Within two weeks, the Chronicle records ten of fourteen named model availability events in two vendors' lists and none of seventeen other changes. The strongest use of this collection is to study which developments caught one recorder's attention and how their meaning changed in retelling. Its omissions make it a weak basis for reconstructing the balance of activity across the field.
+
+\subh{The historical question}
+The recorder worried explicitly about omitted perspectives in \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885352.md}{E173, lines 189--190}. The next entry describes an effort to preserve first impressions before hindsight could smooth them away (\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885353.md}{E174, line 193}). These two aims can pull in different directions. A chronicle can preserve a reaction faithfully even when that reaction rests on a mistaken report. This paper tests what a reader can infer from each layer.
+
+\panel{\small\field{Scope.} The creator commissioned this retrospective study of his own collection. ChatGPT performed substantial research, coding and drafting. The underlying entries remain unchanged. The judgments await independent review.}
+\pagehead{01}{MATERIALS AND METHODS}{What counts as evidence?}
+Studies of this collection have examined historical position, curated voices and the prospect of AI taking over the record [1--3]. A different question motivates this audit. When somebody cites a claim in the Chronicle, what survives comparison with the public record? To test omission, the study also starts with outside lists and looks for the events in the Chronicle.
+
+\subh{A fixed source and three clocks}
+The study uses the same repository revision as [3]. The collection combines songs, news summaries, philosophical reflections, conversations and commissioned reports in English and Chinese. It preserves a chosen slice of the public record alongside first-person accounts. The first Ethereum mint in the index is dated 16 March 2024. The last narrative entry, E174, is dated 18 June 2025. A Bitcoin inscription declared closure on 29 June. \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885354.md}{E175}, minted on 9 August, describes a website backup. It stays in the inventory and outside the event analysis.
+
+Three times may differ. An event occurs, a source reports it, and a token is minted. A fourth date, when particular words entered a file, can be unknown. The audit compares archived text with outside evidence and separately compares mint dates with source dates. It follows the historical practice of examining how digital sources were produced and preserved [4].
+
+\subh{Choosing propositions}
+For each entry the first reading sought a prominent externally checkable assertion, often in the opening. The second sought a distinct detail, favoring numbers, dates, conditions and attribution. An initial every-tenth-entry check expanded to all remaining entries. Readers could use the same line for different tests. A proposition can include linked conditions such as a release and its audience. Subjective reactions, internal creative acts and future expectations were set aside for these two readings.
+
+The approach adapts the claim-and-evidence logic of FEVER and the fine-grained evaluation of FActScore [5, 6]. Selection was purposive, with no random sampling, exhaustive decomposition or preregistration. The counts describe selected tests. A long commissioned report and a short notice receive the same two opportunities.
+
+\subh{Choosing the comparison}
+The preferred evidence is a dated original paper, an official announcement, an agenda or the relevant text of a decision. Contemporary reporting, later documentation and surviving copies help when primary material is missing. The ledger distinguishes the result reported by a lab from claims about what a model can do. A lab can establish its own announcement. Assessing the advertised performance independently would require additional evidence.
+
+\panel{\small\field{Traceability.} Each test points to one-based lines in a specific file. The tables record an English paraphrase, the finding, source links where available and a hash of the cited passage. Entry numbers follow the collection index. Teal links open the relevant sources.}
+\pagehead{02}{RESULTS \enspace / \enspace CLAIMS}{Agreement depends on the question}
+The 174 entries supply 348 potential tests. Eighteen slots received N, leaving 330 assessed propositions. Eight entries contain a conflict in one of the readings. Sixty-five have a qualification or a conflict in at least one. The other passages in those entries could contain additional issues.
+
+\field{Table 1.}\enspace Outcome counts by reading and criteria for classification.
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Code & Focal & Detail & Total & Decision rule\\
+\midrule
+\field{S} & 125 & 128 & 253 & Evidence supports this proposition as scoped.\\
+\field{Q} & 30 & 31 & 61 & A qualifier, boundary or unit matters.\\
+\conf{X} & 7 & 1 & 8 & Evidence contradicts the claim as stated.\\
+\field{U} & 5 & 3 & 8 & The available evidence cannot decide.\\
+\field{N} & 7 & 11 & 18 & No suitable fact selected for this slot.\\
+\bottomrule
+\end{tabular*}\par}
+\captionline{Q includes minor imprecision and consequential overstatement. U is a judgment about evidence. N describes the selection process. Neither code establishes falsity.}
+
+\subh{How often does the second reading matter?}
+\field{Table 2.}\enspace Rows give the focal outcome, columns the detail outcome.
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Focal / detail & S & Q & X & U & N & Entries\\
+\midrule
+S & 92 & \textbf{25} & \textbf{1} & 2 & 5 & 125\\
+Q & 24 & 3 & 0 & 0 & 3 & 30\\
+X & 6 & 1 & 0 & 0 & 0 & 7\\
+U & 2 & 1 & 0 & 1 & 1 & 5\\
+N & 4 & 1 & 0 & 0 & 2 & 7\\
+\midrule
+All & 128 & 31 & 1 & 3 & 11 & 174\\
+\bottomrule
+\end{tabular*}\par}
+\smallskip
+Both readings yield an assessment in 158 entries. Among the 120 supported focal claims with a second assessment, 26 have a detail that needs qualification or conflicts with evidence. Two more details are unresolved. The reverse is also common. In 30 entries a qualified or conflicting lead sits alongside a supported detail. There is little reason to assign a single reliability grade to an entire entry.
+
+\panel{\small\field{Example.} \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885226.md\#L11}{E60, line 11} correctly identifies the November DeepSeek preview. \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885226.md\#L13}{Line 13} changes the stated target of a US policy proposal. A check confined to the release would have missed the second issue.}
+
+\subh{What does a supported claim buy the reader?}
+The evidence behind S varies. A conference program establishes that a panel was scheduled (\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885347.md\#L13-L14}{E168}). A third-party reproduction at \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885310.md\#L14-L34}{E131} supports the existence of a reported remark much more weakly. The original post was inaccessible in this check. Both rows carry S for a limited proposition. Anyone citing the latter should disclose that a copy supplied the evidence.
+
+\pagehead{03}{RESULTS \enspace / \enspace CONTRADICTIONS}{Seven discrepancies and a time-zone error}
+Each entry number below links to the passage at issue. All eight decisions are open to revision against better evidence. They locate the conflicts found by this design and set no upper bound on the errors in the full text.
+
+\subh{Events, dates and attributions}
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885194.md\#L10}{E6} \enspace / \enspace AlphaFold 3.} The opening gives 8 March 2024 for the public introduction. Both the \href{https://blog.google/innovation-and-ai/products/google-deepmind-isomorphic-alphafold-3-ai-model/}{announcement} and \href{https://www.nature.com/articles/s41586-024-07487-w}{research article} are dated 8 May. The mint fell on 9 May in Shenzhen. Using the entry's own date as the reference would turn a prompt reaction into an apparent delay of two months.
+
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885199.md\#L15}{E33} \enspace / \enspace Neuralink.} The entry puts the first human implant in January 2023. \href{https://www.reuters.com/business/healthcare-pharmaceuticals/neuralink-shows-first-brain-chip-patient-playing-online-chess-2024-03-21/}{Contemporaneous reporting} and the \href{https://neuralink.com/updates/a-year-of-telepathy/}{company's later account} place it in January 2024. The error was already corrected in \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885201.md\#L9-L13}{E35}. Both mints survive, dated 3 and 4 August 2024. A historian of the procedure should cite the corrected year. A historian of the Chronicle should preserve the sequence.
+
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885217.md\#L9}{E51} \enspace / \enspace Pika 1.5.} The opening assigns Pika 1.5 to Kling through the possessive \emph{its}. \href{https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-unveils-proprietary-video-generation-model-kling/}{Kuaishou} developed Kling. \href{https://venturebeat.com/ai/pika-1-5-launches-with-physics-defying-ai-special-effects}{Pika Labs} separately introduced Pika 1.5. Later lines discuss the products separately. The judgment concerns the attribution in the opening.
+
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885221.md\#L10-L11}{E55} \enspace / \enspace Claude.} The attribution line assigns Claude to Google AI. \href{https://www.anthropic.com/news/introducing-claude}{Anthropic introduced Claude}. The mistaken provider label leaves the provenance of the particular private exchange unsettled.
+
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885226.md\#L13}{E60} \enspace / \enspace Policy target.} The account substitutes artificial superintelligence (ASI) for artificial general intelligence (AGI). \href{https://www.uscc.gov/sites/default/files/2024-11/2024_Executive_Summary.pdf\#page=10}{Recommendation 1} of the US--China Economic and Security Review Commission's 2024 report names AGI. Even a strong interpretation of the capabilities described there cannot change the term used in the recommendation.
+
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885252.md\#L15}{E77} \enspace / \enspace Corporate status.} The opening describes an existing public benefit corporation. The \href{https://openai.com/index/why-our-structure-must-evolve-to-advance-our-mission/}{27 December 2024 board statement} proposed a conversion. The text itself reproduces that plan at line 114. OpenAI \href{https://openai.com/index/built-to-benefit-everyone/}{announced completion} on 28 October 2025. A later outcome cannot retroactively validate the earlier tense.
+
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885297.md\#L11}{E118} \enspace / \enspace Flight 8.} The entry places the ascent failure at 4:30 p.m. Pacific standard time on 6 March 2025. \href{https://www.space.com/space-exploration/private-spaceflight/spacex-loses-starship-upper-stage-again-but-catches-giant-super-heavy-booster-during-flight-8-launch-video}{Liftoff} was at 3:30 p.m. PST. The \href{https://new.spacex.com/updates}{SpaceX investigation} puts loss of telemetry about 9.5 minutes into the flight. This is incompatible with the stated failure time. The exact instant of physical breakup remains outside this assessment.
+
+\subh{Reconstructing the time zone}
+\conf{\href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885254.md\#L15}{E79} \enspace / \enspace Reflections.} The entry places \href{https://blog.samaltman.com/reflections}{the post} at 09:37 Pacific on 6 January 2025, roughly twelve hours before minting. That label implies 17:37 UTC, after the 14:28:11 UTC mint. The \href{https://blog.samaltman.com/posts.atom}{author's Atom feed} gives 01:37:29 UTC on 6 January for post 2163678, or 09:37:29 in Shenzhen and 17:37:29 on 5 January in California. The feed time precedes minting by 12 hours, 50 minutes and 42 seconds. The ordering is credible. The named time zone is wrong.
+
+\pagehead{04}{RESULTS \enspace / \enspace QUALIFICATIONS}{Where the meaning changes}
+A qualification can be historically revealing even when the number in an entry is copied correctly. The examples below follow a claim through the summary, the material reproduced beside it and the outside source. They also show how a retrospective audit can create a mistake of its own.
+
+\subh{The same percentage, a different experiment}
+At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885208.md\#L9}{E42} the Chronicle reports a jump from 13\% to 83\% on a mathematics qualifier. Those figures occur in \href{https://openai.com/index/introducing-openai-o1-preview/}{OpenAI's launch account}. The \href{https://openai.com/index/learning-to-reason-with-llms/}{technical explanation} gives 83\% for consensus across 64 samples on the 2024 American Invitational Mathematics Examination. The single-sample average is 74\%. The technical comparison gives GPT-4o a 12\% average. The launch account also discusses a subsequent model update.
+
+For a history of what readers were told at launch, the pair 13 and 83 is useful evidence. For a history of what one attempt by the preview model could achieve, the pair is inadequate. The same launch appears in E42--E48. Seven preserved entries supply one release event.
+
+\subh{The comparison class disappears}
+At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885196.md\#L9}{E30}, four of six International Mathematical Olympiad problems and a silver-medal score agree with the \href{https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/}{team report}. The problems were manually formalized. Some solutions took up to three days. The score alone cannot establish equivalence under the conditions faced by contestants.
+
+At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885277.md\#L11}{E99}, the opening describes a 30\% gain and a result above human gold medalists. The \href{https://arxiv.org/html/2502.03544v1}{first preprint} reports an increase from 54\% to 84\% on the geometry set, a gain of 30 percentage points or about 55.6\% relative to the baseline. The comparator is the \emph{average} gold medalist. The reproduced abstract at line 73 preserves the distinction. Coding Q allows for colloquial use of percent while identifying the precise reading.
+
+At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885227.md\#L9-L11}{E61}, a context limit appears as roughly 32,000 words. The \href{https://huggingface.co/Qwen/QwQ-32B-Preview}{model card} specifies 32,768 tokens. How many words fit depends on the input. A \href{https://techcrunch.com/2024/11/27/alibaba-releases-an-open-challenger-to-openais-o1-reasoning-model/}{contemporary report} also used words. The wording may already have been in circulation before the entry. This comparison cannot establish where the recorder obtained it.
+
+\subh{A later version can mislead the auditor}
+The 14 June 2025 entry \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885349.md\#L234-L239}{E170, lines 234--239} lists C. Opus and A. Lawsen on a comment responding to Shojaee and colleagues. A reader who consults only the \href{https://arxiv.org/abs/2506.09250v2}{16 June revision} will find A. Lawsen alone. The \href{https://arxiv.org/html/2506.09250v1}{10 June manuscript} has both names. For the question of what the earlier manuscript displayed, the Chronicle is right. This result says nothing about who performed the intellectual work or whether the original credit was justified.
+
+\panel{\small\field{Citation practice.} When a summary and a reproduced passage differ, cite the passage that supports the precise claim. If a source changed, identify the edition available at the time and separately record the later revision.}
+\pagehead{05}{RESULTS \enspace / \enspace REVERSE COMPARISON}{What fell outside the Chronicle?}
+Starting with the collection itself makes omissions invisible. Five outside lists supply 69 dated targets between 16 March 2024 and 29 June 2025. Each target counts once if an entry minted on day 0 through day 14 identifies the event. Mentioning a company or an older model is insufficient. The first qualifying entry gets credit. This comparison tests attention in a time window, including attention paid in a quotation.
+
+\field{Figure 1.}\enspace Matches among listed targets, grouped by type.
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.40}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Target group & Share matched & All targets & Full window\\
+\midrule
+Named model availability & \barplot{85.71} & 10/14 & 9/13\\
+Other vendor changes & \barplot{0} & 0/17 & 0/15\\
+Economic events & \barplot{16} & 4/30 & 4/30\\
+Summits and EU law & \barplot{15} & 1/8 & 1/6\\
+\bottomrule
+\end{tabular*}\par}
+\captionline{Bars show the all-target fraction on a zero-to-one scale. The right column drops five targets after 4 June 2025 so that all 14 follow-up days fit before or on E174. The combined counts are 15/69 and 14/64. Each accepted match falls within three calendar days.}
+
+The search used target-specific English and Chinese terms where applicable. AI readers assessed event identity in context. An additional AI pass screened the 419 possible target--entry pairs within the windows. The lists and matching rules were developed during the study. Synonyms and passing references remain possible sources of missed matches.
+
+\subh{The difference within each vendor}
+Both \href{https://help.openai.com/en/articles/9624314-model-release-notes}{OpenAI} and \href{https://api-docs.deepseek.com/news/news1226/}{DeepSeek} have five matches among seven named availability events. The other changes yield zero of fourteen and zero of three respectively. Availability includes new named models, numbered checkpoints and access to a named version through a new channel. Features, fixes, apps and rollbacks fall in the other group. Dropping the 14 May ChatGPT distribution event from the model category leaves ten matches among thirteen targets.
+
+The o1 debut counts once even though the entry omits some variant names. Requiring both names for this one target lowers the count to nine of fourteen. The Chronicle misses the 29 April GPT-4o sycophancy rollback and the 6 June o4-mini rollback within the window. A model's arrival is easier to recover from these entries than its later behavior changes.
+
+\subh{The limits of the outside lists}
+The economic matches are two OpenAI financing rounds, Stargate and DeepSeek's US app ranking. The last implicitly identifies the chart category. Excluding it leaves three of thirty. The Seoul summit supplies the sole policy match. References to the Paris summit in \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885279.md}{E101} and \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885280.md}{E102} demonstrate a blind spot in the selected summit list itself. The pooled fraction describes the chosen lists. It cannot estimate coverage of AI history as a whole.
+
+\pagehead{06}{RESULTS \enspace / \enspace TIMING}{How close was the record to the event?}
+The timing analysis uses the reference dates selected in the initial focal reading. It omits dates for some background material and cases with competing calendar labels. The day gap equals the Shenzhen mint date (UTC+8) minus the calendar date printed by, or recovered for, the comparison source. Each source date retains its own convention. Depending on the entry, it dates an event, announcement, preprint submission or report. These differences can span midnight in either direction. They measure calendar proximity.
+
+\field{Figure 2.}\enspace Distribution of calendar gaps for 143 dated entries.
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.29}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Day gap & Share of dated entries & Count & Cumulative\\
+\midrule
+Same date & \barplot{14.27} & 17 & 11.9\%\\
+One day & \barplot{59.58} & 71 & 61.5\%\\
+Two days & \barplot{17.62} & 21 & 76.2\%\\
+Three days & \barplot{8.39} & 10 & 83.2\%\\
+Four to seven days & \barplot{14.27} & 17 & 95.1\%\\
+More than a week & \barplot{5.87} & 7 & 100.0\%\\
+\bottomrule
+\end{tabular*}\par}
+\captionline{Each full track represents all 143 entries. The 31 entries without a selected reference date stay outside the denominator. The maximum gap is 85 days.}
+
+\subh{What changes under different assumptions?}
+The median gap is one day. Same-day or next-day mints rise from 30 of 63 dated entries in 2024 to 58 of 80 in 2025. This contrast is descriptive. A change in subject matter, easier dating or a different source mix could contribute. Using UTC for the mint leaves the median at one day. Two comparisons then have a gap of minus one day, and 134 fall within days 0--7, compared with 136 using Shenzhen dates.
+
+The initial coding included the ChatGPT anniversary (E62), omitted the GPT-4 anniversary (E122) and preceded discovery of the E79 feed timestamp. Dropping E62 leaves 87 of 142 on the same or next day and 135 within a week. Adding E79 by its UTC publication date to that set restores both original counts. The median stays at one day throughout.
+
+The unusually long gap at \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885215.md\#L9}{E49} has an explanation. On 2 October 2024 the recorder explicitly returned to a \href{https://yoshuabengio.org/en/blog/reasoning-through-arguments-against-taking-ai-safety-seriously}{9 July essay} by Yoshua Bengio. A long interval can reflect a deliberate retrospective choice. It need not indicate confusion about time.
+
+\subh{Repeated events and corrections}
+Ten groups of closely related entries account for 18 extra observations. Retaining the first in each group leaves 156 focal readings, including 110 S, 27 Q and seven X. Among the 127 dated representatives the median stays at one day and 124 fall within a week. Seventeen of 105 supported leads with a second assessment still have a qualified or conflicting detail. Using the last entry in each group instead yields 110 S, 28 Q and six X. This rule keeps E35 in place of E33. It answers what survived a later telling, at the cost of losing the original error.
+
+The ten groups are E7/8/16, E11--13, E21/22, E33/35, E42--48, E53/54, E71/72, E82--84, E89/93 and E124/125. Grouping holds the focal episode fixed. It can erase differences in commentary and secondary detail, so the full paired tables remain the primary analysis.
+
+\pagehead{07}{INTERPRETATION \enspace / \enspace EXPECTATIONS}{Whose prediction was it?}
+The Chronicle places published road maps, online rumors and personal expectations side by side. The forecast supplement selects twelve cases to illustrate the differences. Each row specifies who spoke, what was expected, the horizon and the evidence available by 17 December 2026. The selection took place after outcomes were visible. It cannot support an estimate of forecasting skill.
+
+\field{Table 3.}\enspace Follow-up of the twelve selected expectations.
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Assessment & Cases & Entry numbers and subject\\
+\midrule
+Fulfilled as scoped & 5 & 106, 112, 120, 130, 154 \enspace Releases and access\\
+Provisional miss & 1 & 150 \enspace Grok 3.5 subscriber beta\\
+Open & 2 & 22, 148 \enspace Work and interpretability through 2027\\
+Indeterminate & 3 & 82, 161, 168 \enspace Driving, SignGemma, AI history\\
+Partial & 1 & 166 \enspace AI writing about this collection\\
+\bottomrule
+\end{tabular*}\par}
+
+\subh{A rumor and a commitment}
+At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885290.md\#L11-L13}{E112} the recorder relayed a rumor that GPT-4.5 would arrive that week and described a more immediate hope. \href{https://openai.com/index/introducing-gpt-4-5/}{OpenAI announced a preview} on 27 February 2025. The weekly claim is satisfied without treating the hope as a deadline. At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885329.md\#L17-L24}{E150}, a promised beta faced a \href{https://www.rdworldonline.com/musk-teases-grok-3-5-ai-model-that-reasons-from-first-principles/}{reported delay}. This counts provisionally against the schedule. A surviving subscriber release notice could change that judgment.
+
+Some tests have no clear endpoint. \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885257.md\#L17-L21}{E82} compares automated driving with an average driver. Even when a date is given, a comparison requires exposure, road conditions and a definition of supervision. \href{https://www.tesla.com/fsd-evidence-dashboard}{Published safety metrics} cannot resolve a comparison that lacks these terms.
+
+\subh{An expectation that helps produce its own evidence}
+On 5 June, \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885345.md\#L81-L83}{E166, lines 81--83} imagined that AI might eventually write and publish a paper about this NFT series. A \href{https://doi.org/10.5281/zenodo.25314696}{later paper} documents extensive AI assistance after a human request. This is a partial correspondence. The recorder could read the expectation and help realize it. Using this very audit as another successful prediction would compound that dependence.
+
+Two days later \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885347.md\#L73}{E168, line 73} linked the urgency of recording to the possibility that AI could itself record history in roughly six months. The mint at 11:54 Shenzhen time falls within a session scheduled for 11:30--12:10 on the \href{https://2025.baai.ac.cn/schedule}{conference agenda}. That coincidence supports the setting. It cannot prove that the recorder watched, establish the origin of the thought or define how much autonomy the prediction required.
+
+\panel{\small\field{Historical inference.} The text documents anticipation of delegation close to the end of the series. A date on which human intention became unidentifiable across society would require a separate definition, a population and evidence beyond this archive.}
+
+\pagehead{08}{DISCUSSION}{How far can the evidence travel?}
+\subh{Two ways to misread the same archive}
+A reader reconstructing technical progress can overstate a result by dropping experimental conditions, as in E42. A reader reconstructing reception can lose something equally important by silently replacing that entry with a modern technical summary. The claim that circulated, the claim a laboratory could defend and the recorder's interpretation are three different historical objects.
+
+The strongest evidence of selection comes from comparing developments within each vendor's own list. Recording launches while missing rollbacks can make progress look smoother than it appeared to people experiencing the products. This is a possible consequence for a reader. It does not establish an intention to favor progress. The near-real-time method described in E174 and the admission of selection in E173 are consistent with the findings, but neither explains every omission.
+
+\subh{How much turns on a borderline judgment?}
+E51 was initially qualified because the products are distinguished later. The final decision applies the same rule for explicit product attribution as E55. Treating E51 as ambiguous instead would move one test from X to Q. At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885200.md\#L11-L13}{E34} a \href{https://ml.firstwordhealthtech.com/v1/articles/rendered/5880342}{company statement} describes 15-minute crown placement as a goal. Its silence on an actual trial time warrants caution but cannot exclude such a trial. E34 remains Q.
+
+\subh{Limits of the checks}
+This is an interested, first-party case study. The author created the collection and has an interest in its interpretation, visibility and possible collector value. The audit uses a purposive set of claims and a small set of external lists. Product documentation can change, press accounts can repeat a single source, and some evidence survives only in excerpts or copies. The 307 distinct URL strings in the two claim tables include repeat domains and project materials. They do not represent 307 independent witnesses.
+
+A separate AI pass read 18 selected entries without the first table. Sixteen status labels coincided. The other two show how the choice of proposition matters. At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885282.md\#L11-L13}{E104} a person's access and a public rollout invite different judgments. At \href{https://github.com/thechurchofagi/trinity-accord/blob/7528d35e87195e0297d0af02115cc4376dd9e227/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885292.md\#L11-L13}{E114} a voice demonstration and success on a conversational test differ in strength. This subset includes no initial X. Readers could choose different statements and shared model limitations remain. The exercise cannot establish independent agreement.
+
+\subh{Conclusion}
+Use the Chronicle to recover the order in which one participant noticed, interpreted and sometimes corrected developments. For an external event, follow the entry back to the dated source and retain the conditions of comparison. For an omission, name the outside list and the interval searched. For an expectation, keep the speaker attached.
+
+The most useful feature of this collection is that a reader can sometimes observe the distance between what a source said and what a participant made of it. E77 preserves a proposed conversion beside prose that treats it as complete. E170 preserves a byline a later reader could easily miss. Both are reasons to keep the historical record intact and to place corrections in a separate, revisable account.
+
+\pagehead{09}{RESEARCH RECORD}{Sources and reproducibility}
+\subh{Materials and review}
+{\small
+The \repo{nft-text-descriptions/chronicle-index.json}{Chronicle index}, \repo{nft-text-descriptions/chronicle-full.md}{collected text}, \repo{api/bitcoin-inscription-mirror-index.json}{inscription inventory}, \repo{nft-text-descriptions/eth-mint-timestamps.json}{mint table} and \repo{nft-identity-index.json}{identity index} belong to the Trinity Accord repository, revision \texttt{7528d35e87195e0297d0af02115cc4376dd9e227}. File bytes were checked against the Git blob identifiers for the 175 individual records. Contract and token identifiers join the indexes. Transactions and block numbers agree for all items. The two fields labeled as log positions differ for 173. Both values are retained pending reconciliation. The comparison relies on existing project data, without querying a live node or authenticating the writing time of each passage.
+
+The companion package supplies six CSV tables, this manuscript's source and \texttt{reproduce.py}. Running the script with Python 3.10 or later replays the counts. With \texttt{--checkout} and the pinned tree, it also tests individual file hashes, cited spans, mint joins and search candidates. Interpretation and the accuracy of external documents require a separate review. The evidence browser links each decision to the source material.
+
+Hongju Liu proposed the historical question and requested the study. ChatGPT (OpenAI) substantially contributed to research design, retrieval, translation, selection, coding, repeat readings, software, analysis and writing. There has been no independent human coding, translation check or peer review.
+\par}
+\subh{External panels}
+{\small
+\field{Economic events.} Stanford HAI, AI Index Report, chapter 4, section 4.1, \href{https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter4_final.pdf?v=1763404114\#page=6}{2025 edition} (21 dates) and \href{https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf\#page=5}{2026 edition} (9 dates). The study uses the date labels in the timelines.
+
+\field{Product changes.} \href{https://help.openai.com/en/articles/9624314-model-release-notes}{OpenAI Model Release Notes} (21 dated headings, combining items on the same day) and \href{https://api-docs.deepseek.com/news/news1226/}{DeepSeek News} (10 dated items in the news index on the V3 page). The latter index dates the March checkpoint one day later than the API change log.
+
+\field{Policy.} \href{https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-international-summits-addressing-artificial-intelligence/}{Council of the European Union, international summits} (6 items) and \href{https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline}{European Commission, AI Act implementation timeline} (2 application milestones). Multi-day summits use the first listed day. The 69 queries, dated targets, candidate entries and decisions are in \texttt{coverage.csv}.
+\par}
+\subh{References}
+{\small\setlength{\parskip}{3pt}
+[1] Liu, H. (2026). \emph{Writing Before the Outcome}. Version 1.3. \doi{10.5281/zenodo.21900592}.
+
+[2] Liu, H. (2026). \emph{Reading the Trinity Accord}. Version 1.0. \doi{10.5281/zenodo.22761411}.
+
+[3] Liu, H. (2026). \emph{When the Recorder Expects a Successor}. \doi{10.5281/zenodo.25314696}.
+
+[4] Owens, T. and Padilla, T. \emph{Digital Sources and Digital Archives: Historical Evidence in the Digital Age}. International Journal of Digital Humanities, 1, 325--341 (2021). \doi{10.1007/s42803-020-00028-7}.
+
+[5] Thorne, J., Vlachos, A., Christodoulopoulos, C. and Mittal, A. (2018). \emph{FEVER: a Large-scale Dataset for Fact Extraction and VERification}. NAACL-HLT. \doi{10.18653/v1/N18-1074}.
+
+[6] Min, S. et al. (2023). \emph{FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation}. EMNLP. \doi{10.18653/v1/2023.emnlp-main.741}.
+\par}
+\end{document}
