@@ -1,0 +1,28 @@
+{
+  "id": "TA-TR-2026-33",
+  "type": "report",
+  "title": "Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle",
+  "author": [
+    {
+      "family": "Liu",
+      "given": "Hongju"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        12,
+        17
+      ]
+    ]
+  },
+  "genre": "Research preprint",
+  "number": "TA-TR-2026-33",
+  "publisher": "Zenodo",
+  "DOI": "10.5281/zenodo.25317834",
+  "URL": "https://doi.org/10.5281/zenodo.25317834",
+  "version": "1.0",
+  "language": "en",
+  "note": "Affiliation: Independent researcher, Shenzhen, China. Author contact: liuhongju3@163.com. No independent peer review."
+}
