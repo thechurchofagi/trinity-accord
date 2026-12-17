@@ -1,0 +1,17 @@
+{
+  "schema": "trinityaccord.repository-doi-resume.v1",
+  "inspection_commit": "01e38fcb4872cf4bdcbbcfa0c645f55592082136",
+  "inspection": {
+    "schema": "trinityaccord.repository-doi-inspection.v1",
+    "read_only": true,
+    "request_commit": "d23b46b65594fec8c77c22529149c03902d54f8a",
+    "source_git_commit_sha": "2702de30a03f941295311335d1283871fd394330",
+    "package_identity_sha256": "4718dbb5deccecce71329874938179e6435797682a058046b1ce935d2ecc96e8",
+    "started_utc": "2026-12-17T08:16:09Z",
+    "failed_utc": "2026-12-17T08:21:21Z"
+  },
+  "draft_id": 25320371,
+  "created": "2026-12-17T08:20:23.265043+00:00",
+  "publication_confirmation": "RESUME_EXACT_REPOSITORY_DRAFT_V1",
+  "zenodo_rights_acknowledgement": "TRINITY_PRESERVATION_CAPSULE_RIGHTS_V1_APPROVED"
+}
