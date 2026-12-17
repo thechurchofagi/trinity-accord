@@ -1,0 +1,60 @@
+name: Prepare and validate offline proof dependencies
+on:
+  push:
+    branches: [checks/chronicle-offline-restore-20261217]
+    paths: ['.github/workflows/chronicle-offline-restore-check.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/ethereum-proof-primitives-v1
+            evidence/ethereum-evidence-annex-v1
+            evidence/nft-proof-annex-v1
+            evidence/bitcoin-inscription-proof-annex-v1
+            evidence/bitcoin-inscription-proof-annex-v2
+            scripts
+            archive
+            bitcoin-inscription-mirrors
+            api
+            preservation
+      - name: Download published Python 3.12 proof packages
+        run: |
+          set -euo pipefail
+          mkdir -p deps
+          printf '%s\n' 'rlp==4.1.0' 'eth-hash==0.7.1' 'trie==3.1.0' 'pycryptodome==3.24.1' > deps/requirements.txt
+          python3 --version
+          python3 -m pip download --only-binary=:all: --dest deps/linux -r deps/requirements.txt
+          python3 -m venv /tmp/proof-test
+          /tmp/proof-test/bin/python -m pip install --no-index --find-links=deps/linux -r deps/requirements.txt
+          /tmp/proof-test/bin/python -m pip check
+          /tmp/proof-test/bin/python -m pip freeze > deps/proof.lock
+          cat deps/proof.lock
+      - name: Prepare corresponding binaries for other readers
+        run: |
+          for platform in win_amd64 macosx_14_0_arm64; do
+            python3 -m pip download --only-binary=:all: --platform "$platform" --python-version 3.12 --abi cp312 --implementation cp --dest "deps/$platform" -r deps/proof.lock || { echo "::warning::No complete build for $platform"; rm -rf "deps/$platform"; }
+          done
+          cd deps
+          sha256sum */*.whl > wheels.sha256
+      - name: Store proof runtime for the recovery test
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chronicle-proof-python312
+          path: deps/
+          retention-days: 2
+      - name: Exercise repository proof verifiers with only local data
+        run: |
+          set -euo pipefail
+          for path in bitcoin-inscription-proof-annex-v2 ethereum-evidence-annex-v1 nft-proof-annex-v1; do
+            entry=verify_annex
+            if [ "$path" = nft-proof-annex-v1 ]; then entry=verify_nft_proof_annex; fi
+            /tmp/proof-test/bin/python -B "evidence/$path/verification/$entry.py" > /tmp/observed.json
+            python3 -c 'import json,sys; a,b=(json.load(open(f)) for f in sys.argv[1:]); assert a == b and a["result"]=="PASS"; print(sys.argv[2], "identical result")' /tmp/observed.json "evidence/$path/reports/OFFLINE-VERIFICATION.json"
+          done
