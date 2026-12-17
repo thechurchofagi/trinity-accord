@@ -1,0 +1,34 @@
+{
+  "action": "created",
+  "id": 14560127,
+  "pid": "doi:10.7910/DVN/MGYOIO",
+  "title": "Trinity Accord — Chronicle Provenance, Research Corpus and Offline Verification Data · Preservation Epoch III",
+  "source": "26a2f3af1d2b8c2c50bebf54f365cdd89e713e0c",
+  "prior": [
+    {
+      "pid": "doi:10.7910/DVN/YUCG12",
+      "version": "1.0",
+      "files": 13,
+      "inventory_sha256": "c97079a8d94a9a224d386e3432948e95d8912cbb99fb8ec3026187f0b1d813bf"
+    },
+    {
+      "pid": "doi:10.7910/DVN/W9Y3IV",
+      "version": "1.0",
+      "files": 419,
+      "inventory_sha256": "abd514c7d80e5573c6af87e0979f8c99b9608f1d059a07f356df72c7eb4f4be3"
+    }
+  ],
+  "state": "DRAFT",
+  "files": 0,
+  "custom_terms_sha256": "c553d988d4efa0cf08f6720d6891fb51d7b69682d12f633d1619ce0943be832f",
+  "description_sha256": "b3cc5938025d6750dff9f3d00ddf8a6aec19869ea6b5a7b0bd8dc6a9f2b9dd92",
+  "capacity": {
+    "uploadlimits": {
+      "uploadLimits": {
+        "numberOfFilesRemaining": 1000
+      }
+    },
+    "storage/quota?showInherited=true": {},
+    "storage/use": {}
+  }
+}

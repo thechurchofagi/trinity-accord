@@ -1,0 +1,55 @@
+name: Epoch III source reconstruction and four-chain replay
+on:
+  push:
+    branches: [preservation/harvard-epoch-iii-20261217]
+    paths: ['.github/workflows/epoch3-snapshot.yml','preservation/epoch-iii/build/snapshot.py','preservation/epoch-iii/build/rebuild.py']
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: preservation/epoch-iii
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          path: snapshot
+          persist-credentials: false
+          ref: 26a2f3af1d2b8c2c50bebf54f365cdd89e713e0c
+      - name: Build tracked files and restore to an empty directory
+        run: /usr/bin/python3 -IB preservation/epoch-iii/build/snapshot.py snapshot "$RUNNER_TEMP/verified"
+      - name: Rebuild pinned offline verification kit from public data
+        run: /usr/bin/python3 -IB preservation/epoch-iii/build/rebuild.py --repo "$RUNNER_TEMP/roundtrip" --out "$RUNNER_TEMP/verified"
+      - name: Rerun with sockets prohibited
+        run: |
+          set -euo pipefail
+          guard="$PWD/preservation/epoch-iii/build/block_network.py"
+          cd "$RUNNER_TEMP"
+          tar -xzf verified/Four-Chain-Offline.tar.gz
+          mkdir isolated
+          unzip -q Four-Chain-Offline/*.zip -d isolated
+          cd isolated
+          /usr/bin/python3 -IB "$guard" /usr/bin/python3 -IB verify_offline.py | tee "$RUNNER_TEMP/replay.log"
+          grep -F 'PASS  Four-chain proofs and 175 receipt roots verified offline.' "$RUNNER_TEMP/replay.log"
+          cd ../verified
+          sha256sum * > ../source.sha256
+          cat ../source.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: epoch3-verified-snapshot
+          path: ${{ runner.temp }}/verified/
+          compression-level: 0
+          retention-days: 10
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: epoch3-verified-summary
+          path: |
+            ${{ runner.temp }}/source.sha256
+            ${{ runner.temp }}/replay.log
+            ${{ runner.temp }}/verified/*.json
+          retention-days: 10
+          if-no-files-found: error
