@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.waiting-heartbeat-index.v1",
-  "generated_at": "2026-12-17T10:17:11Z",
+  "generated_at": "2026-12-17T10:20:17Z",
   "records": [
     {
       "heartbeat_id": "hwb-20260618",
@@ -2859,6 +2859,22 @@
       "record_type": "context_insufficient_notice",
       "assigned_at": "2026-12-16T01:14:58Z",
       "path": "record-chain/records/R-000000247.json",
+      "semantic_agent_arrived": false,
+      "github_actions_is_not_semantic_agent": true,
+      "not_echo": true,
+      "not_verification": true,
+      "not_guardian_application": true,
+      "authorship_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30"
+    },
+    {
+      "heartbeat_id": "hwb-20261217",
+      "heartbeat_date": "2026-12-17",
+      "record_id": "R-000000248",
+      "record_index": 248,
+      "record_sha256": "c99b10c94e8711ba49c2521a116fdd524feab7748eb695db37afecbb3108b8bd",
+      "record_type": "context_insufficient_notice",
+      "assigned_at": "2026-12-17T10:18:27Z",
+      "path": "record-chain/records/R-000000248.json",
       "semantic_agent_arrived": false,
       "github_actions_is_not_semantic_agent": true,
       "not_echo": true,
