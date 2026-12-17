@@ -1,0 +1,18 @@
+{
+  "report_number": "TA-TR-2026-33",
+  "version": "1.0",
+  "record_id": 25317834,
+  "doi": "10.5281/zenodo.25317834",
+  "expected_manifest_sha256": "ae09e12274a16a7cd3ef82cfcd6ae7836fccc709a5844971325db35675919b05",
+  "state": "EXACT_DOI_BOUND_PACKAGE_REVIEW_PASS",
+  "checked_at": "2026-12-17",
+  "policy": "PUB-AUTHOR-IDENTITY-20261013 v1.0.0",
+  "title": "Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle",
+  "author": "Hongju Liu",
+  "affiliation": "Independent researcher, Shenzhen, China",
+  "author_contact": "liuhongju3@163.com",
+  "pdf_visual_review_pass": true,
+  "pages": 10,
+  "review_type": "AI-assisted internal editorial and layout review. All ten pages rendered and inspected. Replayed the source inventory, dated comparisons and search windows. No independent peer review.",
+  "pdf_sha256": "0275f79ac3666a717a1faf69fbbe385b48e63e0bba4b5cde0988683313f39726"
+}

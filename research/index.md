@@ -2,7 +2,7 @@
 reading_page: true
 reading_toc:
   - id: "published-paper-catalog"
-    title: "All 43 published papers"
+    title: "All 44 published papers"
   - id: "research-boundary"
     title: "Research boundary"
   - id: "research-positioning"
@@ -17,6 +17,8 @@ reading_toc:
     title: "Reading the Trinity Accord"
   - id: "anticipating-ai-recordkeeping"
     title: "When the Recorder Expects a Successor"
+  - id: "chronicle-source-audit"
+    title: "Reading the Chronicle Against the Record"
   - id: "adjacent-research-program"
     title: "Adjacent Research Program"
   - id: "beyond-guaranteed-control"
@@ -111,19 +113,20 @@ permalink: /research/
 
 This page separates later scholarship from the fixed artifact. Research papers, technical reports, citations, and repository deposits are **non-amending scholarship**. They do not join, define, validate, or alter the three Bitcoin Originals.
 
-This index lists **43 distinct published first-party research papers** as of **17 December 2026**, including **4 First-party Accord Studies and 39 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
+This index lists **44 distinct published first-party research papers** as of **17 December 2026**, including **5 First-party Accord Studies and 39 papers in the Adjacent Research Program**. All share a first-party, substantially AI-assisted research context and are not independent corroborations. Revisions and translations count once per work. Editorial supplements, repository-preservation deposits and unpublished drafts are excluded.
 
-The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. The 13 files each of TA-TR-2026-27 and TA-TR-2026-28, all 15 files of TA-TR-2026-29 and all 19 files of TA-TR-2026-30 passed anonymous SHA-256 readback on 13 December 2026. All 19 files of TA-TR-2026-31 passed anonymous SHA-256 readback on 15 December 2026. The [Paper 32 publication receipt](/research/anticipating-ai-recordkeeping/publication-record.json) documents the checks on its Zenodo edition. This update does not reverify prior preservation receipts or certify external indexing.
+The original 35 editions retain their 12 October 2026 metadata-check date. The two additional papers published on 13 October were verified against their version-specific Zenodo records and PDF checksums on 12 November 2026. The 13 files each of TA-TR-2026-27 and TA-TR-2026-28, all 15 files of TA-TR-2026-29 and all 19 files of TA-TR-2026-30 passed anonymous SHA-256 readback on 13 December 2026. All 19 files of TA-TR-2026-31 passed anonymous SHA-256 readback on 15 December 2026. The publication receipts for [Paper 32](/research/anticipating-ai-recordkeeping/publication-record.json) and [Paper 33](/research/chronicle-source-audit/publication-record.json) document the checks on their Zenodo editions. This update does not reverify prior preservation receipts or certify external indexing.
 
 The complete catalog below gives the preferred paper edition and a direct PDF link for every work. Older editions remain available in the detailed entries and their original deposits. Publication does not establish peer review; OTS and Arweave completion must be checked in each edition's preservation receipt.
 
 ## Complete published-paper catalog
 {: #published-paper-catalog }
 
-**43 papers · catalog updated 17 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
+**44 papers · catalog updated 17 December 2026.** Sorted by the publication date of the listed edition. [Machine-readable catalog](/api/research-catalog.v1.json).
 
 | Published edition | Paper | Version | DOI / PDF |
 |---|---|---|---|
+| 2026-12-17 | [Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle](/research/#chronicle-source-audit) | 1.0 | [10.5281/zenodo.25317834](https://doi.org/10.5281/zenodo.25317834) · [PDF](https://zenodo.org/api/records/25317834/files/chronicle-source-audit-v1.0.pdf/content) |
 | 2026-12-17 | [When the Recorder Expects a Successor: Anticipated AI Recordkeeping in the Trinity Accord Chronicle](/research/#anticipating-ai-recordkeeping) | 1.0 | [10.5281/zenodo.25314696](https://doi.org/10.5281/zenodo.25314696) · [PDF](https://zenodo.org/api/records/25314696/files/anticipating-ai-recordkeeping-v1.0.pdf/content) |
 | 2026-12-15 | [The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation](/research/#limits-of-evaluating-superintelligence) | 1.0 | [10.5281/zenodo.25219474](https://doi.org/10.5281/zenodo.25219474) · [PDF](https://zenodo.org/api/records/25219474/files/limits-of-evaluating-superintelligence-v1.0.pdf/content) |
 | 2026-12-13 | [Rare outcomes and the price of drift in sequential testing](/research/#price-of-drift) | 1.0 | [10.5281/zenodo.25156333](https://doi.org/10.5281/zenodo.25156333) · [PDF](https://zenodo.org/api/records/25156333/files/price-of-drift-v1.0.pdf/content) |
@@ -191,7 +194,7 @@ The guide maps research contexts and adds dated reading notes for the original s
 ## First-party Accord Studies
 {: #first-party-accord-studies }
 
-The four papers in this section directly study the Trinity Accord artifact, its formation, interpretation, or design. They remain first-party scholarship and are not independent corroboration.
+The five papers in this section directly study the Trinity Accord artifact, its formation, interpretation, or design. They remain first-party scholarship and are not independent corroboration.
 
 ## Current technical report
 {: #current-technical-report }
@@ -275,6 +278,19 @@ Why hurry to write history if a machine might soon do it? In the surviving text 
 This first-party study used substantial AI assistance. It has not undergone independent peer review and has no authority to amend the Accord.
 
 [Read the study](/research/anticipating-ai-recordkeeping/) · [PDF](/research/anticipating-ai-recordkeeping/published/anticipating-ai-recordkeeping-v1.0.pdf) · [DOI 10.5281/zenodo.25314696](https://doi.org/10.5281/zenodo.25314696) · [Zenodo record](https://zenodo.org/records/25314696) · [Publication receipt](/research/anticipating-ai-recordkeeping/publication-record.json)
+
+## Reading the Chronicle Against the Record
+{: #chronicle-source-audit }
+
+### Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle
+
+TA-TR-2026-33 · Version 1.0 · 17 December 2026 · Hongju Liu · English preprint
+
+The Chronicle recorded the announcement of AlphaFold 3 the next day, yet its opening sentence dated the event two months early. How often does a prompt record agree with its sources? This audit compares 330 selected claims with available evidence and checks which of 69 events from five outside lists appear in the Chronicle within two weeks.
+
+This first-party study used substantial AI assistance and has had no independent peer review. It leaves the archived entries intact.
+
+[Read the study](/research/chronicle-source-audit/) · [PDF](/research/chronicle-source-audit/published/chronicle-source-audit-v1.0.pdf) · [Evidence ledger](/research/chronicle-source-audit/published/Chronicle-Evidence.html) · [DOI 10.5281/zenodo.25317834](https://doi.org/10.5281/zenodo.25317834) · [Zenodo record](https://zenodo.org/records/25317834) · [Publication receipt](/research/chronicle-source-audit/publication-record.json)
 
 ## Adjacent Research Program
 {: #adjacent-research-program }
@@ -949,7 +965,7 @@ This category is reserved for work produced outside project control by independe
 ## Citation boundary
 {: #citation-boundary }
 
-Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 43 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
+Cite the **specific paper and version** relevant to the claim, using its DOI listed above; no single paper DOI represents all 44 studies indexed here. A citation to one of these first-party papers is not independent corroboration of the others or endorsement of the Trinity Accord. Each deposit's license and rights statement applies to its own package, not automatically to historical or third-party material elsewhere in the archive.
 
 For **TA-TR-2026-01 v1.1 only**, the preferred paper DOI is [10.5281/zenodo.21699878](https://doi.org/10.5281/zenodo.21699878). The earlier DOI `10.5281/zenodo.21675727` identifies a project-level metadata record, not the preferred citation for Paper 01 or the indexed series.
 

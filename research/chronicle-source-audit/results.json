@@ -1,0 +1,398 @@
+{
+  "URLs": 307,
+  "assessed": 330,
+  "by_period": {
+    "2024": {
+      "bins": {
+        "0": 4,
+        "1": 26,
+        "2": 15,
+        "3": 6,
+        "4": 2,
+        "5": 4,
+        "9": 1,
+        "11": 3,
+        "13": 1,
+        "85": 1
+      },
+      "max": 85,
+      "median": 2,
+      "min": 0,
+      "n": 63,
+      "zero_or_one": 30,
+      "zero_to_seven": 57,
+      "zero_to_two": 45
+    },
+    "2025": {
+      "bins": {
+        "0": 13,
+        "1": 45,
+        "2": 6,
+        "3": 4,
+        "4": 7,
+        "5": 3,
+        "6": 1,
+        "8": 1
+      },
+      "max": 8,
+      "median": 1.0,
+      "min": 0,
+      "n": 80,
+      "zero_or_one": 58,
+      "zero_to_seven": 79,
+      "zero_to_two": 64
+    }
+  },
+  "combined": {
+    "N": 18,
+    "Q": 61,
+    "S": 253,
+    "U": 8,
+    "X": 8
+  },
+  "coverage": {
+    "A": {
+      "matched": 0,
+      "n": 2
+    },
+    "C": {
+      "matched": 1,
+      "n": 6
+    },
+    "D": {
+      "matched": 5,
+      "n": 10
+    },
+    "D-model": {
+      "matched": 5,
+      "n": 7
+    },
+    "D-other": {
+      "matched": 0,
+      "n": 3
+    },
+    "O": {
+      "matched": 5,
+      "n": 21
+    },
+    "O-model": {
+      "matched": 5,
+      "n": 7
+    },
+    "O-other": {
+      "matched": 0,
+      "n": 14
+    },
+    "S": {
+      "matched": 4,
+      "n": 30
+    },
+    "all": {
+      "matched": 15,
+      "n": 69
+    },
+    "all-full-window": {
+      "matched": 14,
+      "n": 64
+    },
+    "economy": {
+      "matched": 4,
+      "n": 30
+    },
+    "economy-full-window": {
+      "matched": 4,
+      "n": 30
+    },
+    "named": {
+      "matched": 10,
+      "n": 14
+    },
+    "named-full-window": {
+      "matched": 9,
+      "n": 13
+    },
+    "other": {
+      "matched": 0,
+      "n": 17
+    },
+    "other-full-window": {
+      "matched": 0,
+      "n": 15
+    },
+    "policy": {
+      "matched": 1,
+      "n": 8
+    },
+    "policy-full-window": {
+      "matched": 1,
+      "n": 6
+    }
+  },
+  "date_label": {
+    "bins": {
+      "0": 17,
+      "1": 71,
+      "2": 21,
+      "3": 10,
+      "4": 9,
+      "5": 7,
+      "6": 1,
+      "8": 1,
+      "9": 1,
+      "11": 3,
+      "13": 1,
+      "85": 1
+    },
+    "max": 85,
+    "median": 1,
+    "min": 0,
+    "n": 143,
+    "zero_or_one": 88,
+    "zero_to_seven": 136,
+    "zero_to_two": 109
+  },
+  "first_date_label": {
+    "bins": {
+      "0": 17,
+      "1": 68,
+      "2": 14,
+      "3": 10,
+      "4": 7,
+      "5": 7,
+      "6": 1,
+      "9": 1,
+      "11": 1,
+      "85": 1
+    },
+    "max": 85,
+    "median": 1,
+    "min": 0,
+    "n": 127,
+    "zero_or_one": 85,
+    "zero_to_seven": 124,
+    "zero_to_two": 99
+  },
+  "first_detail": {
+    "N": 9,
+    "Q": 22,
+    "S": 121,
+    "U": 3,
+    "X": 1
+  },
+  "first_in_group": {
+    "N": 7,
+    "Q": 27,
+    "S": 110,
+    "U": 5,
+    "X": 7
+  },
+  "first_paired": {
+    "S_then_QX": 17,
+    "S_with_detail": 105,
+    "any_conflict": [
+      6,
+      33,
+      51,
+      55,
+      60,
+      77,
+      79,
+      118
+    ],
+    "any_qualified_or_conflict": 53,
+    "assessable": 142,
+    "cross": {
+      "NN": 2,
+      "NQ": 1,
+      "NS": 4,
+      "QN": 1,
+      "QQ": 3,
+      "QS": 23,
+      "SN": 5,
+      "SQ": 16,
+      "SS": 86,
+      "SU": 2,
+      "SX": 1,
+      "UN": 1,
+      "UQ": 1,
+      "US": 2,
+      "UU": 1,
+      "XQ": 1,
+      "XS": 6
+    },
+    "first_only_supported": 19,
+    "second_only_supported": 31,
+    "total": 156
+  },
+  "forecasts": {
+    "fulfilled": 5,
+    "indeterminate": 3,
+    "missed": 1,
+    "open": 2,
+    "partial": 1
+  },
+  "inventory": 175,
+  "last_in_group": {
+    "N": 7,
+    "Q": 28,
+    "S": 110,
+    "U": 5,
+    "X": 6
+  },
+  "latest_matched_gap": 3,
+  "log_discrepancies": 173,
+  "paired": {
+    "S_then_QX": 26,
+    "S_with_detail": 120,
+    "any_conflict": [
+      6,
+      33,
+      51,
+      55,
+      60,
+      77,
+      79,
+      118
+    ],
+    "any_qualified_or_conflict": 65,
+    "assessable": 158,
+    "cross": {
+      "NN": 2,
+      "NQ": 1,
+      "NS": 4,
+      "QN": 3,
+      "QQ": 3,
+      "QS": 24,
+      "SN": 5,
+      "SQ": 25,
+      "SS": 92,
+      "SU": 2,
+      "SX": 1,
+      "UN": 1,
+      "UQ": 1,
+      "US": 2,
+      "UU": 1,
+      "XQ": 1,
+      "XS": 6
+    },
+    "first_only_supported": 28,
+    "second_only_supported": 32,
+    "total": 174
+  },
+  "primary": {
+    "N": 7,
+    "Q": 30,
+    "S": 125,
+    "U": 5,
+    "X": 7
+  },
+  "recheck": {
+    "changes": [
+      104,
+      114
+    ],
+    "n": 18
+  },
+  "reverse_QX_then_S": 30,
+  "revision": "7528d35e87195e0297d0af02115cc4376dd9e227",
+  "secondary": {
+    "N": 11,
+    "Q": 31,
+    "S": 128,
+    "U": 3,
+    "X": 1
+  },
+  "sensitivity": {
+    "excluding_distribution_probe_48": {
+      "matched": 10,
+      "n": 13
+    },
+    "feed79_seconds_before_mint": 46242,
+    "qualify_E51": {
+      "N": 18,
+      "Q": 62,
+      "S": 253,
+      "U": 8,
+      "X": 7
+    },
+    "requiring_both_variants_probe_34": {
+      "matched": 9,
+      "n": 14
+    },
+    "requiring_chart_category_probe_23": {
+      "matched": 3,
+      "n": 30
+    },
+    "without_anniversaries": {
+      "bins": {
+        "0": 16,
+        "1": 71,
+        "2": 21,
+        "3": 10,
+        "4": 9,
+        "5": 7,
+        "6": 1,
+        "8": 1,
+        "9": 1,
+        "11": 3,
+        "13": 1,
+        "85": 1
+      },
+      "max": 85,
+      "median": 1.0,
+      "min": 0,
+      "n": 142,
+      "zero_or_one": 87,
+      "zero_to_seven": 135,
+      "zero_to_two": 108
+    },
+    "without_anniversaries_plus_feed79": {
+      "bins": {
+        "0": 17,
+        "1": 71,
+        "2": 21,
+        "3": 10,
+        "4": 9,
+        "5": 7,
+        "6": 1,
+        "8": 1,
+        "9": 1,
+        "11": 3,
+        "13": 1,
+        "85": 1
+      },
+      "max": 85,
+      "median": 1,
+      "min": 0,
+      "n": 143,
+      "zero_or_one": 88,
+      "zero_to_seven": 136,
+      "zero_to_two": 109
+    }
+  },
+  "utc_mints": {
+    "bins": {
+      "-1": 2,
+      "0": 38,
+      "1": 50,
+      "2": 19,
+      "3": 11,
+      "4": 8,
+      "5": 7,
+      "6": 1,
+      "8": 1,
+      "9": 1,
+      "11": 3,
+      "13": 1,
+      "85": 1
+    },
+    "max": 85,
+    "median": 1,
+    "min": -1,
+    "n": 143,
+    "zero_or_one": 88,
+    "zero_to_seven": 134,
+    "zero_to_two": 107
+  },
+  "window_pairs": 419
+}

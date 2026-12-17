@@ -1,0 +1,21 @@
+{
+  "report_number": "TA-TR-2026-33",
+  "version": "1.0",
+  "review": "Author-directed research. Internal AI-assisted checks. No independent human peer review.",
+  "source_revision": "7528d35e87195e0297d0af02115cc4376dd9e227",
+  "scope": "175 indexed files, 174 core records, 330 judgments, 69 reverse targets, 12 expectations and 18 repeat readings. Source hashes, dates and replay checked. The Atom feed clarifies E79. The log-position discrepancy is preserved.",
+  "sha256": {
+    "Chronicle-Evidence.html": "c730cc0f6d1864982e5a8c9e8522b1c0e9807154d50c4c3e67b47e2f299267e9",
+    "coverage.csv": "7d28249101cb0023c70a359f2ebc3109f739dbf4d2d7680c5bd6f45899305d01",
+    "forecasts.csv": "bc130dba6a68553a568723c26457dc773122b3324da5acf4064332499df32e69",
+    "inventory.csv": "a3b54afda3c530f26b0a86182a05909dabe31137951a6e47d7ef289e1220e75c",
+    "primary.csv": "4ac4b36f98812b10f6097719fb6a2143b4961195069cc62d016531bc59e45c64",
+    "render_ledger.py": "5b2a12556ac7d4ea28d71d60a55ea4facffd608dac324f4f7ddf1878ab9ab17f",
+    "repeat.csv": "054019494a4a4424b4227a66df49ceeb9745f0904220373896a5748151a9fda9",
+    "reproduce.py": "eb4d847906d00126b813389c96d163d76bf96fd7af35aff3ea1849d6039389db",
+    "results.json": "1b6d7ba34d6cbd58a42b54dddb5eed61d1027ff5962ea383c16c016462a447d2",
+    "secondary.csv": "e4eee8a39b13fdcbae5f2cc652e9b7417575be2b6e90eeef1d2828d6fa405cf9",
+    "source-index.sha256": "225ff7877ce98b67b1bca53bb0151d37e77d7bcaff32dbbf4f1ed5f3d436b714",
+    "source.tex": "7509565c16c617b6ad993a864b40af9bf107abbb32c2a086da7b027bbe0cb769"
+  }
+}

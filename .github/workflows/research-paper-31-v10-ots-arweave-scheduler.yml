@@ -1,5 +1,5 @@
 # Paper publication fees use the independent strict 0.1 AR budget.
-name: Research Papers 31 and 32 v1.0 OTS and Arweave Scheduler
+name: Research Papers 31, 32 and 33 v1.0 OTS and Arweave Scheduler
 
 on:
   push:
@@ -38,6 +38,10 @@ jobs:
             report: TA-TR-2026-32
             doi: 10.5281/zenodo.25314696
             record_id: 25314696
+          - batch: 2026-12-17-paper33-v10
+            report: TA-TR-2026-33
+            doi: 10.5281/zenodo.25317834
+            record_id: 25317834
     steps:
       - name: Authorize write workflow actor
         if: github.event_name == 'workflow_dispatch'
