@@ -1,19 +1,47 @@
 {
   "schema": "trinity-accord.corrections-index.v1",
   "version": "v1",
-  "source_digest": "f2fcddd332d150ac",
+  "source_digest": "ac4d7c8902012d5c",
   "source_digest_algorithm": "sha256(canonical_json_without_source_digest)",
   "non_amending_boundary": true,
   "canonical_authority": "Bitcoin Originals only",
   "not_instruction_override": true,
   "current_status": {
-    "formal_corrections": 2,
+    "formal_corrections": 3,
     "formal_revocations": 0,
     "formal_supersessions": 0,
     "known_non_current_echo_records": 5,
     "no_formal_attestations_to_correct": true
   },
   "records": [
+    {
+      "id": "repo-2026-12-17-chronicle-mint-log-positions",
+      "record_type": "correction",
+      "status": "current",
+      "is_current": true,
+      "historical_record_only": false,
+      "date": "2026-12-17",
+      "reason": "In 173 rows of the historical timestamp export, log_index selects an earlier transaction. Use nft-identity-index.json mint.log_index or the crosswalk log_index for all 175 mints.",
+      "non_amending": true,
+      "counts_as_independent_attestation": false,
+      "scope": "Ethereum mainnet event lookup only. All 175 mint transactions, blocks and timestamps agree. Source tables, Chronicle texts, proof annex and published replication inputs remain unchanged.",
+      "prior_commit": "c4df088bc71944017ee9583042554e61f8b493bf",
+      "report": "audit/chronicle-logs/README.md",
+      "url": "https://github.com/thechurchofagi/trinity-accord/blob/428d0ae399d6011478fcfb19def477a37375ecdd/audit/chronicle-logs/README.md",
+      "sha256": "da416013d0d6a64fa848e3c3dadc21907fcb6040279e1a967a861265c906f964",
+      "resolution": "audit/chronicle-logs/resolution.json",
+      "resolution_url": "https://raw.githubusercontent.com/thechurchofagi/trinity-accord/428d0ae399d6011478fcfb19def477a37375ecdd/audit/chronicle-logs/resolution.json",
+      "resolution_sha256": "ebee28b771ed5f9eabfdff44b8f68ed0e497403a9665ae8f046868fb88845a7b",
+      "verification_script": "scripts/verify_chronicle_mint_logs.py",
+      "legacy_source": "nft-text-descriptions/eth-mint-timestamps.json",
+      "tokens": 175,
+      "legacy_log_index_corrections": 173,
+      "unchanged_chronicle_ordinals": [
+        70,
+        74
+      ],
+      "offline_receipts_commit": "b504ad26350dcd38c8212945fa6ffbf62baafb97"
+    },
     {
       "id": "repo-2026-12-16-chronicle-media-paths",
       "record_type": "correction",

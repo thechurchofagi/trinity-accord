@@ -12,9 +12,9 @@
 
 ### 铸造日志位置复核 · 2026-12-17
 
-查找铸造事件，请使用[逐条对照表](../audit/chronicle-logs/resolution.json)中的 `log_index`，或读取[身份索引](../nft-identity-index.json)的 `mint.log_index`。两者均从 0 起算，表示该日志在整个区块内的位置。请用链、合约地址和完整的十进制代币编号配对，勿按行号配对。
+查找铸造事件，请使用[逐条对照表](https://github.com/thechurchofagi/trinity-accord/blob/428d0ae399d6011478fcfb19def477a37375ecdd/audit/chronicle-logs/resolution.json)中的 `log_index`，或读取[身份索引](../nft-identity-index.json)的 `mint.log_index`。两者均从 0 起算，表示该日志在整个区块内的位置。请用链、合约地址和完整的十进制代币编号配对，勿按行号配对。
 
-原始时间表 `eth-mint-timestamps.json` 留作历史复现。175 项交易哈希、区块号及时间均经核对，其中 173 项的旧日志号会指向其他交易。第 70、74 项的旧日志号正确。请参见[复核证据、原因和离线验证方法](../audit/chronicle-logs/README.md)。
+原始时间表 `eth-mint-timestamps.json` 留作历史复现。175 项交易哈希、区块号及时间均经核对，其中 173 项的旧日志号会指向其他交易。第 70、74 项的旧日志号正确。请参见[复核证据、原因和离线验证方法](https://github.com/thechurchofagi/trinity-accord/blob/428d0ae399d6011478fcfb19def477a37375ecdd/audit/chronicle-logs/README.md)。
 
 ### 第 76 条勘误
 

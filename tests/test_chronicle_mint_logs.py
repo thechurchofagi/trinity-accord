@@ -1,5 +1,6 @@
 """Offline regression tests for the 175 archived mint lookups and read-only scans."""
 import contextlib
+import hashlib
 import io
 import json
 import sys
@@ -19,6 +20,18 @@ class TestChronicleMintLogs(unittest.TestCase):
         cls.report = audit.verify()
         cls.raw = audit.read(audit.TIMES)
         cls.corrected = audit.corrected_timestamps(cls.report)
+
+    def test_correction_points_to_verified_lookup(self):
+        index = json.loads((audit.ROOT / 'api/corrections-index.json').read_bytes())
+        matches = [r for r in index['records'] if r['id'] == 'repo-2026-12-17-chronicle-mint-log-positions']
+        self.assertEqual(len(matches), 1)
+        record = matches[0]
+        self.assertTrue(record['non_amending'])
+        self.assertEqual(record['legacy_source'], audit.TIMES)
+        self.assertEqual(record['legacy_log_index_corrections'], sum(a != b for a, b in zip(self.raw, self.corrected)))
+        self.assertEqual(audit.ROOT / record['resolution'], audit.RESOLUTION)
+        self.assertEqual(record['resolution_sha256'], hashlib.sha256(audit.RESOLUTION.read_bytes()).hexdigest())
+        self.assertEqual(record['sha256'], hashlib.sha256((audit.ROOT / record['report']).read_bytes()).hexdigest())
 
     def test_offsets_and_controls(self):
         entries = self.report['entries']

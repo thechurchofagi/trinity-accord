@@ -19,7 +19,7 @@
 
 The canonical NFT identity is the chain, contract address and token ID together. A mint transaction hash is a direct evidence link, but it is not sufficient by itself because one transaction can mint multiple NFTs. The `mint.log_index` field gives the zero-based position of the event across the entire block. The receipt-local position counts only logs within the transaction. For ERC-1155 batches, `batch_index` selects the item within the event.
 
-The [17 December 2026 reconciliation](audit/chronicle-logs/README.md) verified all 175 positions against ordered block receipts. Use this identity index or the [machine-readable crosswalk](audit/chronicle-logs/resolution.json) for event lookup. The older timestamp export retains 173 historical log numbers that point to other transactions.
+The [17 December 2026 reconciliation](https://github.com/thechurchofagi/trinity-accord/blob/428d0ae399d6011478fcfb19def477a37375ecdd/audit/chronicle-logs/README.md) verified all 175 positions against ordered block receipts. Use this identity index or the [machine-readable crosswalk](https://github.com/thechurchofagi/trinity-accord/blob/428d0ae399d6011478fcfb19def477a37375ecdd/audit/chronicle-logs/resolution.json) for event lookup. The older timestamp export retains 173 historical log numbers that point to other transactions.
 
 ## Storage boundary
 
