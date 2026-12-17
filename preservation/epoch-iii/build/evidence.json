@@ -1,0 +1,52 @@
+{
+  "pid": "doi:10.7910/DVN/MGYOIO",
+  "source": "26a2f3af1d2b8c2c50bebf54f365cdd89e713e0c",
+  "cold_recovery": "pass",
+  "files": {
+    "Entry-76-Recovery.json": {
+      "bytes": 1067,
+      "description": "Provenance of the single recovered text, prior placeholder and both digests.",
+      "sha256": "77ff85abd7c530c5489cf6ceae7d869fbfbb2c6729ad2eb233ad8bf7cd85afdc"
+    },
+    "Four-Chain-Offline.tar.gz": {
+      "bytes": 43626260,
+      "description": "Offline proof kit, ordered receipt data, software, local dependencies, replay receipt and third-party notices.",
+      "sha256": "d01b12e56a2fd24f884ca6abe6a85a8232a8d5c3ed5199cbc3870b2f80513d0c"
+    },
+    "Historical-Mint-Export.json": {
+      "bytes": 76693,
+      "description": "Original Ethereum mint-time export, kept unchanged for comparison.",
+      "sha256": "1e2b520ded7e66bdfbd46573db9f78418a5f26817b3b702ee38169312449f4f6"
+    },
+    "Mint-Position-Crosswalk.json": {
+      "bytes": 127199,
+      "description": "Paired prior and reconstructed event locations for 175 mints.",
+      "sha256": "ebee28b771ed5f9eabfdff44b8f68ed0e497403a9665ae8f046868fb88845a7b"
+    },
+    "Record-Sequence.json": {
+      "bytes": 107508,
+      "description": "248 numbered record identifiers, types and digest links with a prior snapshot flag.",
+      "sha256": "80624a55556048c674b5a652cefd49a6fa60264c311daff32eddaa1a806fcd42"
+    },
+    "Source-Changes.json": {
+      "bytes": 306629,
+      "description": "Machine-readable source comparison against the September 2026 baseline.",
+      "sha256": "8ab9a4bc1354b7f4e6174525de4ca34a24974bb7987782fb1d3fe8c27e05657d"
+    },
+    "Source-Snapshot.tar.gz": {
+      "bytes": 308790529,
+      "description": "Complete source tree of 9,501 tracked files at the cutoff, without repository history.",
+      "sha256": "ed556c0b531639728b4ef50d035f9a98e880241638170998083e339d01358e77"
+    },
+    "Tracked-Files.json": {
+      "bytes": 2165420,
+      "description": "Source inventory with path, Git blob ID, byte length, mode and SHA-256.",
+      "sha256": "9d8ce3cfa10fe023c6ad3140386a1284df5db038f3ee471e15c7b0b3bc9fff6f"
+    },
+    "restore-source.py": {
+      "bytes": 2528,
+      "description": "Standard-library source verification and optional restoration program.",
+      "sha256": "2cc2b19c6f9f87451b3a4312b41cc33d0ecc5aee872791bf90b1914eb653364c"
+    }
+  }
+}

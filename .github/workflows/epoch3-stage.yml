@@ -1,0 +1,37 @@
+name: Harvard Epoch III verified evidence upload and full download
+on:
+  push:
+    branches: [preservation/harvard-epoch-iii-20261217]
+    paths: ['.github/workflows/epoch3-stage.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency: harvard-epoch3-deposit
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            preservation/epoch-ii
+            preservation/epoch-iii/build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: epoch3-verified-snapshot
+          path: ${{ runner.temp }}/staged
+          github-token: ${{ github.token }}
+          run-id: 50039598667
+      - name: Validate pinned manifest and read back each uploaded dataset object
+        env:
+          HD_API_TOKEN: ${{ secrets.HD }}
+        run: python3 -IB preservation/epoch-iii/build/transfer.py "$RUNNER_TEMP/staged" evidence.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: epoch3-evidence-readback
+          path: ${{ runner.temp }}/epoch3-upload.json
+          if-no-files-found: warn
+          retention-days: 30
