@@ -1,0 +1,154 @@
+{
+  "state": "PUBLISHED_AND_PUBLIC_READBACK_PASS",
+  "report_number": "TA-TR-2026-33",
+  "title": "Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle",
+  "version": "1.0",
+  "record_id": 25317834,
+  "doi": "10.5281/zenodo.25317834",
+  "record_url": "https://zenodo.org/records/25317834",
+  "submitted": true,
+  "file_count": 20,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 1561,
+      "sha256": "e5b70b87cff8b49567133815cb5a4404a1f755cbd1cc6f79589346c4ad29afa0",
+      "public_url": "https://zenodo.org/api/records/25317834/files/AUDIT-RECEIPT.json/content"
+    },
+    {
+      "name": "Chronicle-Evidence.html",
+      "bytes": 482839,
+      "sha256": "c730cc0f6d1864982e5a8c9e8522b1c0e9807154d50c4c3e67b47e2f299267e9",
+      "public_url": "https://zenodo.org/api/records/25317834/files/Chronicle-Evidence.html/content"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1795,
+      "sha256": "2681cedeb222eace206ffb6691d174abf8eaffe9eb26f558829ca22ff9476542",
+      "public_url": "https://zenodo.org/api/records/25317834/files/README-LICENSE.txt/content"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 10652,
+      "sha256": "28c3dbf6aca135293f23575e48197d24611f4ab5bc3bbefb5a5dd7b06c420230",
+      "public_url": "https://zenodo.org/api/records/25317834/files/REVIEW-AND-SOURCES.md/content"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1587,
+      "sha256": "310e38c0aca1e9b8992a67381c7e17709d232668c0c043c6e75b380652e4bb75",
+      "public_url": "https://zenodo.org/api/records/25317834/files/SHA256SUMS.txt/content"
+    },
+    {
+      "name": "chronicle-source-audit-v1.0.pdf",
+      "bytes": 157566,
+      "sha256": "0275f79ac3666a717a1faf69fbbe385b48e63e0bba4b5cde0988683313f39726",
+      "public_url": "https://zenodo.org/api/records/25317834/files/chronicle-source-audit-v1.0.pdf/content"
+    },
+    {
+      "name": "chronicle-source-audit-v1.0.tex",
+      "bytes": 43788,
+      "sha256": "a898c1cda88d3d02944dc8e905521a1e8e7b28a88841e755d68b07f137314e2e",
+      "public_url": "https://zenodo.org/api/records/25317834/files/chronicle-source-audit-v1.0.tex/content"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 474,
+      "sha256": "a5b1722999c479f9470ab62d958838bd89acafbe4453bb6dc07a1ecaf4676c4c",
+      "public_url": "https://zenodo.org/api/records/25317834/files/citation.bib/content"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 684,
+      "sha256": "656e5af5b1e9512fed0893ffc195bbdbfe8dd68b10fc537098fe0c6450cf1bd9",
+      "public_url": "https://zenodo.org/api/records/25317834/files/citation.csl.json/content"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 400,
+      "sha256": "ff5dcf9bf02688b7bdce53a38f589859e5513ea123c94c6e273fd10522aaed93",
+      "public_url": "https://zenodo.org/api/records/25317834/files/citation.ris/content"
+    },
+    {
+      "name": "coverage.csv",
+      "bytes": 18710,
+      "sha256": "7d28249101cb0023c70a359f2ebc3109f739dbf4d2d7680c5bd6f45899305d01",
+      "public_url": "https://zenodo.org/api/records/25317834/files/coverage.csv/content"
+    },
+    {
+      "name": "forecasts.csv",
+      "bytes": 8151,
+      "sha256": "bc130dba6a68553a568723c26457dc773122b3324da5acf4064332499df32e69",
+      "public_url": "https://zenodo.org/api/records/25317834/files/forecasts.csv/content"
+    },
+    {
+      "name": "inventory.csv",
+      "bytes": 99424,
+      "sha256": "a3b54afda3c530f26b0a86182a05909dabe31137951a6e47d7ef289e1220e75c",
+      "public_url": "https://zenodo.org/api/records/25317834/files/inventory.csv/content"
+    },
+    {
+      "name": "primary.csv",
+      "bytes": 121526,
+      "sha256": "4ac4b36f98812b10f6097719fb6a2143b4961195069cc62d016531bc59e45c64",
+      "public_url": "https://zenodo.org/api/records/25317834/files/primary.csv/content"
+    },
+    {
+      "name": "render_ledger.py",
+      "bytes": 8781,
+      "sha256": "5b2a12556ac7d4ea28d71d60a55ea4facffd608dac324f4f7ddf1878ab9ab17f",
+      "public_url": "https://zenodo.org/api/records/25317834/files/render_ledger.py/content"
+    },
+    {
+      "name": "repeat.csv",
+      "bytes": 9160,
+      "sha256": "054019494a4a4424b4227a66df49ceeb9745f0904220373896a5748151a9fda9",
+      "public_url": "https://zenodo.org/api/records/25317834/files/repeat.csv/content"
+    },
+    {
+      "name": "reproduce.py",
+      "bytes": 9234,
+      "sha256": "eb4d847906d00126b813389c96d163d76bf96fd7af35aff3ea1849d6039389db",
+      "public_url": "https://zenodo.org/api/records/25317834/files/reproduce.py/content"
+    },
+    {
+      "name": "results.json",
+      "bytes": 6230,
+      "sha256": "1b6d7ba34d6cbd58a42b54dddb5eed61d1027ff5962ea383c16c016462a447d2",
+      "public_url": "https://zenodo.org/api/records/25317834/files/results.json/content"
+    },
+    {
+      "name": "secondary.csv",
+      "bytes": 112837,
+      "sha256": "e4eee8a39b13fdcbae5f2cc652e9b7417575be2b6e90eeef1d2828d6fa405cf9",
+      "public_url": "https://zenodo.org/api/records/25317834/files/secondary.csv/content"
+    },
+    {
+      "name": "source-index.sha256",
+      "bytes": 312,
+      "sha256": "225ff7877ce98b67b1bca53bb0151d37e77d7bcaff32dbbf4f1ed5f3d436b714",
+      "public_url": "https://zenodo.org/api/records/25317834/files/source-index.sha256/content"
+    }
+  ],
+  "expected_manifest_sha256": "ae09e12274a16a7cd3ef82cfcd6ae7836fccc709a5844971325db35675919b05",
+  "public_readback_authenticated": false,
+  "public_file_readback_pass": true,
+  "doi_resolution_pass": true,
+  "doi_resolver": {
+    "state": "RESOLVER_PASS",
+    "http_status": 200,
+    "final_url": "https://zenodo.org/records/25317834",
+    "matches_record": true
+  },
+  "source_commit": "c5cdf8dd9a80b76d0d17dca1ce3fa26eb7bf00ab",
+  "workflow_run_id": "49994424082",
+  "prior_doi_records_modified": false,
+  "bitcoin_originals_modified": false,
+  "peer_reviewed": false,
+  "global_originality_certified": false,
+  "manuscript_language": "eng",
+  "public_description_contact": true,
+  "orcid_status": "PENDING_VERIFICATION",
+  "landing_contact": "PASS",
+  "openalex": "PENDING_INDEXING"
+}
