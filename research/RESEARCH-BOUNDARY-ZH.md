@@ -7,7 +7,7 @@ permalink: /research/research-boundary/zh.html
 
 # 研究边界
 
-**目录更新（2026 年 12 月 15 日）：已发表研究论文 42 篇，其中直接协定研究 3 篇、相邻研究 39 篇。修订版、翻译和编辑说明不重复计数。完整题名、版本和 DOI 见[论文总目录](/research/#published-paper-catalog)及[机器可读目录](/api/research-catalog.v1.json)。下文有日期的证据审查保留其原始范围。**
+**截至 2026 年 12 月 17 日，目录共收录已发表研究论文 43 篇，其中直接协定研究 4 篇、相邻研究 39 篇。修订版、翻译和编辑说明不重复计数。完整题名、版本和 DOI 见[论文总目录](/research/#published-paper-catalog)及[机器可读目录](/api/research-catalog.v1.json)。下文有日期的证据审查保留其原始范围。**
 
 **状态：** 非修订性的编辑与机器路由规则，v1.1，2026 年 9 月 22 日。本页不是一篇新论文，也不是独立同行评审。[English](/research/research-boundary/)。
 
@@ -30,7 +30,7 @@ permalink: /research/research-boundary/zh.html
 
 ## 分类依据与逐篇证据边界
 
-**01—03 仍为第一方协定研究，04—16 仍为相邻研究。**依据是论文主要研究什么、试图建立什么，不是编号顺序、声望或是否赞同项目。
+**第 01、02、03 和 32 篇属于第一方协定研究，其他 39 篇属于相邻研究。** 分类取决于论文的主要研究对象和论证目标。
 
 **04—05 应进一步标为“案例关联扩展”**，而不是完全无关的研究：第 4 篇把一般共存框架用于《星舟圣约》的批判性考察，第 5 篇从档案案例发展有限的恢复模型。一篇论文可以同时有一般理论贡献与案例应用，二者均不会取得正典地位。
 
@@ -98,6 +98,8 @@ permalink: /research/research-boundary/zh.html
 
 Paper 22 was added on 2 October 2026 as adjacent first-party mathematics. This addition preserves the preceding dated audit and does not extend it to certify later papers. The new manuscript and supplement are English only.
 
+
+[第 32 篇](/research/anticipating-ai-recordkeeping/)考察记录者为何急于记史。第 168 条将这种紧迫感与 AI 未来可能自行记录历史联系起来。仅凭铸造时间，无法确定每句话何时定稿，也无法解释第一部编年史为何在 2025 年 6 月 29 日封存。
 
 ## 2026-10-12 新增关系目录
 
