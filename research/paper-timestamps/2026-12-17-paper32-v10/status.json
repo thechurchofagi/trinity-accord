@@ -1,0 +1,23 @@
+{
+  "batch": "2026-12-17-paper32-v10",
+  "files": [
+    {
+      "bitcoin_heights": [],
+      "bytes": 135213,
+      "doi": "10.5281/zenodo.25314696",
+      "name": "anticipating-ai-recordkeeping-v1.0.pdf",
+      "pending_calendar_attestations": 4,
+      "proof": "research/paper-timestamps/2026-12-17-paper32-v10/proofs/TA-TR-2026-32/anticipating-ai-recordkeeping-v1.0.pdf.ots",
+      "proof_sha256": "28a8fd75eba448881433beda227adbb792dec1f0d74aa068aaa25301d2c7e3b3",
+      "report": "TA-TR-2026-32",
+      "role": "Complete English research preprint",
+      "sha256": "7afa70bb0d067fcfc2911397f4cf62f5e5f5c0a8aa90d6903fc0d4ab4298eca8",
+      "state": "PENDING_BITCOIN"
+    }
+  ],
+  "paper_count": 1,
+  "pdf_count": 1,
+  "schema": "trinityaccord.paper-ots-status.v1",
+  "state": "WAITING",
+  "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
+}
