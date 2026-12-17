@@ -1,0 +1,27 @@
+name: Recover nine original supplemental files using fixed historical SHA-256
+on:
+  push:
+    branches: [preservation/harvard-epoch-iii-20261217]
+    paths: ['.github/workflows/epoch3-early.yml','preservation/epoch-iii/build/early.py']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            preservation/epoch-iii/build
+            research/editorial-supplement/2026-09-19/metadata-links
+      - run: python3 -IB preservation/epoch-iii/build/early.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: epoch3-early
+          path: ${{ runner.temp }}/early
+          compression-level: 0
+          retention-days: 10
+          if-no-files-found: warn
