@@ -11,23 +11,19 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          sparse-checkout: |
-            evidence/nft-proof-annex-v1
-            evidence/ethereum-proof-primitives-v1
-            nft-text-descriptions
-            audit/chronicle-logs
+      - name: Check dependencies of the legacy reader
+        run: |
+          git grep -lE 'enrich_nft_timestamps|enrich-nft-timestamps|eth-mint-timestamps|nft-text-descriptions/README.md' -- '*.py' '*.yml' '*.sh' '*.mjs' '*.js' | head -100
+          git ls-files | grep -iE '/?nft-identity-index.md$|run-current-tests|AGENTS.md$' | head -100
       - run: python3 -m pip install 'trie==3.1.0' 'eth-hash[pycryptodome]==0.7.1' 'rlp==4.1.0'
-      - run: python3 -u audit/chronicle-logs/capture.py
-      - if: always()
+      - run: python3 -u audit/chronicle-logs/replay.py --collect
+      - run: python3 -u audit/chronicle-logs/replay.py
+      - name: Save self-contained block witnesses on audit branch
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for p in audit/chronicle-logs/*.json.gz; do
-            if test -s "$p"; then git add -f -- "$p"; fi
-          done
-          git diff --cached --quiet || {
-            git commit -m 'audit: retain public RPC observations and block counts [skip ci]'
-            git push origin HEAD:audit/chronicle-mint-logs-20261217
-          }
+          du -sh audit/chronicle-logs/blocks
+          git add -f -- audit/chronicle-logs/blocks
+          git commit -qm 'audit: retain ordered Ethereum receipts for offline replay [skip ci]'
+          git push origin HEAD:audit/chronicle-mint-logs-20261217
