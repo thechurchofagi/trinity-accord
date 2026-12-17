@@ -1,0 +1,119 @@
+name: Harvard Epoch III verified submission for review
+on:
+  push:
+    branches: [preservation/harvard-epoch-iii-20261217]
+    paths: ['.github/workflows/epoch3-review.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency: harvard-epoch3-deposit
+jobs:
+  review:
+    if: github.repository == 'thechurchofagi/trinity-accord' && github.event.before == 'de78350bbe3f437b261a9b3e1e39d606dbbf7448'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: de78350bbe3f437b261a9b3e1e39d606dbbf7448
+          persist-credentials: false
+          sparse-checkout: |
+            preservation/epoch-ii
+            preservation/epoch-iii/build
+            preservation/epoch-iii/supplement
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: epoch3-upload
+          path: ${{ runner.temp }}/verified
+          github-token: ${{ github.token }}
+          run-id: 50041641134
+      - name: Check the complete readback and submit the matching draft once
+        env:
+          HD_API_TOKEN: ${{ secrets.HD }}
+        run: |
+          python3 -IB - <<'PY'
+          """Check the immutable upload receipt and submit only the verified Harvard Epoch III draft."""
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path('preservation/epoch-iii/build').resolve()))
+          import transfer as t
+
+          def submit():
+              check = t.check
+              root = t.ROOT
+              pid = 'doi:10.7910/DVN/MGYOIO'
+              check(t.pid == pid and t.i == 14560127, 'target')
+              check(t.SERVER == 'https://dataverse.harvard.edu', 'service')
+              manifest = root / 'accepted.json'
+              candidate = t.digest(manifest)
+              check(candidate == '9114e4c57de1a11e57100f5187bf807b410b786beb0ac4789e0c74a2ba2b6c6a', 'candidate')
+              wanted = t.read(manifest)
+              files = wanted['files']
+              check(wanted['pid'] == pid and wanted['source'] == t.SOURCE and wanted['cold_recovery'] == 'pass', 'source')
+              check(len(files) == 18 and sum(x['bytes'] for x in files.values()) == 404548561, 'size')
+              report = t.read(Path(os.environ['RUNNER_TEMP']) / 'verified' / 'epoch3-upload.json')
+              check(report['pid'] == pid and report['id'] == t.i and report['source'] == t.SOURCE, 'receipt target')
+              check(report['prior'] == t.target['prior'] and report['candidate_sha256'] == candidate, 'receipt scope')
+              check(report['state'] == 'DRAFT' and report['submitted'] is False, 'upload stage')
+              check(report['file_count'] == 18 and report['bytes'] == 404548561 and report['full_download'] == 'pass', 'download')
+              t.checkset(report['files'], files, True)
+              check(all(row['readback'] == 'pass' for row in report['files'].values()), 'file readbacks')
+              proof = root.parent / 'supplement' / 'Verification-Results.json'
+              check(t.digest(proof) == files[proof.name]['sha256'], 'test report')
+              tests = t.read(proof)
+              check(tests['snapshot']['restore'] == 'PASS' and tests['snapshot']['unchanged_prior_records'] == 152, 'restore')
+              check(tests['research']['historical_sha256_matches'] == 449 and tests['research']['pdf_count'] == 44, 'corpus')
+              check(tests['four_chains']['offline_replay'] == 'PASS', 'replay')
+              check(t.sha(t.terms().encode()) == t.target['custom_terms_sha256'], 'terms')
+              t.credentials()
+              live, before = t.remote(strict=False)
+              t.checkset(live, files, True)
+              check(all(live[n]['id'] == report['files'][n]['id'] for n in files), 'file identifiers')
+              print('PASS exact target, custom terms, both frozen inventories, cold restore and 18 authenticated readbacks.', flush=True)
+              print('Before:', before, flush=True)
+              calls = 0
+              result = 'already submitted or released'
+              if before == 'DRAFT':
+                  check(not t.api('/api/datasets/14560127/locks'), 'pending lock')
+                  check(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'no resubmission on rerun')
+                  calls = 1
+                  try:
+                      t.api(t.query('submitForReview'), method='POST', data=b'')
+                      result = 'OK'
+                  except RuntimeError as e:
+                      result = str(e)
+                  print('submitForReview:', result, flush=True)
+              else:
+                  check(before in ('InReview', 'RELEASED'), 'unrecognized state')
+              for delay in (0, 2, 4, 8):
+                  if delay:
+                      t.time.sleep(delay)
+                  final, state = t.remote(strict=False)
+                  t.checkset(final, files, True)
+                  check(final == live, 'file changed')
+                  if state in ('InReview', 'RELEASED'):
+                      break
+              print('After:', state, flush=True)
+              check(t.old() == t.target['prior'], 'previous inventories changed')
+              receipt = dict(id=t.i, pid=pid, source=t.SOURCE, candidate_sha256=candidate,
+                             file_count=len(final), bytes=report['bytes'], prior=t.target['prior'],
+                             custom_terms_sha256=t.target['custom_terms_sha256'], full_download=report['full_download'],
+                             upload_checked=report['finished'], initial_state=before, submit_for_review_calls=calls,
+                             result=result, final_state=state, checked=t.stamp(), run_id=os.environ['GITHUB_RUN_ID'],
+                             file_ids={n:final[n]['id'] for n in sorted(files)})
+              t.save(Path(os.environ['RUNNER_TEMP']) / 'epoch3-review.json', receipt)
+              print('REVIEW_RECEIPT', json.dumps(receipt, separators=(',', ':')), flush=True)
+              check(state in ('InReview', 'RELEASED'), 'review not confirmed, do not automatically retry')
+
+          submit()
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch3-review
+          path: ${{ runner.temp }}/epoch3-review.json
+          retention-days: 90
+          if-no-files-found: warn
