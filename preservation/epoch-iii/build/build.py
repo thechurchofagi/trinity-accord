@@ -17,7 +17,7 @@ def tar(m):
     return dst.getvalue()
 def build(root,out):
     raw=lzma.decompress(base64.b64decode((here/'sources.b64.txt').read_text().strip(),validate=True))
-    v.need(v.sha(raw)=='7ca3023c70f8bd2775a07349881b08437beda563f2ac741cd17fa46d335dbb3e','source index')
+    v.need(v.sha(raw)=='d39572612dd4f01e961abeb3d070e9625507a34674f747d87b6b6e94451faa53','source index')
     src=json.loads(raw);m={'catalog.json':src.pop('catalog').encode(),'verify.py':(here/'verify.py').read_bytes()}
     cat=v.j(m,'catalog.json');works={x['work_id']:x for x in cat['works']}
     if (root/'receipts'/'errors.json').exists():
@@ -29,16 +29,18 @@ def build(root,out):
     for k in sorted(works,key=lambda k:(not k.startswith('TA-TR-'),k)):
         w=works[k];r=records[k];s=src['works'][k];pr=s['receipt_origin'];base='works/'+v.valid_name(k)+'/'
         m[base+'publication-record.json']=s.pop('receipt').encode()
+        if 'additional_receipt' in s:m[base+'version-inventory.json']=s.pop('additional_receipt').encode()
+        hist=r.get('inventory_source')=='historical_project_receipts'
         rel=base+'files/';pn=w['pdf_filename'];pf=fidx[k,pn]
         license=r.get('license')
         if isinstance(license,dict):license=license.get('id',json.dumps(license,sort_keys=True,ensure_ascii=False))
         papers.append(dict(work_id=k,title=w['title'],version=w['version'],date=w['publication_date'],doi=w['doi'],relation=w['relation'],listed_license=license or 'see source terms',file_count=len(r['files']),pdf_path=rel+pn,pdf_sha256=pf['sha256'],receipt_path=base+'publication-record.json',receipt_commit=pr['ref'],receipt_source=pr['path'],receipt_blob=pr['git_blob'],catalog_ai_assisted=w['ai_assisted'],catalog_peer_reviewed=w['peer_reviewed']))
         for item in sorted(r['files'],key=lambda x:x['key']):
-            n=v.valid_name(item['key']);f=fidx[k,n];p=rel+n;dg=f['sha256']
+            n=v.release_name(k,item['key']);f=fidx[k,n];p=rel+n;dg=f['sha256']
             v.need(len(dg)==64 and all(x in '0123456789abcdef' for x in dg),'asset name')
             asset=root/'assets'/dg;v.need(asset.is_file() and not asset.is_symlink(),'missing asset')
             m[p]=asset.read_bytes();e=s['files'].get(n,{})
-            ledger.append(dict(work_id=k,doi=w['doi'],name=n,path=p,bytes=f['bytes'],md5=f['md5'],sha256=dg,comparison=e.get('evidence','record_metadata'),source_commit=pr['ref'] if e.get('path') else '',source_path=e.get('path',''),source_blob=e.get('git_blob',''),embedded_path=e.get('embedded_path','')))
+            ledger.append(dict(work_id=k,doi=w['doi'],name=n,path=p,bytes=f['bytes'],md5=f['md5'],md5_basis='computed only' if hist else 'Zenodo metadata',sha256=dg,comparison=e['evidence'],source_commit=pr['ref'] if e.get('path') else '',source_path=e.get('path',''),source_blob=e.get('git_blob',''),embedded_path=e.get('embedded_path','')))
     m['papers.csv']=tabl(papers);m['files.csv']=tabl(ledger);m['sources.json']=dump(src)
     m['README.txt']="""Trinity Accord | Research data and publication files
 Preservation Epoch III | Research catalog 1.0.7 | 2026-12-17
@@ -56,7 +58,9 @@ Directory guide
   catalog.json               Original catalog from the fixed source snapshot
   papers.csv                 One row per work, including its preferred PDF
   files.csv                  One row per deposit file, including its digest
-  receipts/records.json      Selected fields of public Zenodo version records
+  works/<work_id>/version-inventory.json
+                             Additional historical inventories for 01 and 02
+  receipts/records.json      Version records and identified historical inputs
   receipts/files.json        Matching file inventory with computed SHA-256
   sources.json               Earlier source paths, commits and hashes
   SHA256SUMS                 Integrity list for every other file in this tree
@@ -77,22 +81,26 @@ availability. Hashes checked against the enclosed manifests establish
 internal consistency. Preserve the archive checksum independently.
 
 What was compared
-The 449 version-specific file entries are matched to the public record
-metadata by name, length and MD5. Files may come from matching source trees
-or the public deposit. SHA-256 is computed for each file. This process does
-not claim a new HTTP transfer of every file from Zenodo. Each entry has one
-comparison label in files.csv.
+Every one of the 449 version-specific file entries was compared by name,
+length and SHA-256 against a prior project receipt. The two earliest studies
+have additional before/after inventories from the September metadata update.
+Both inventories preserve the same file identities. The slash in the name
+of study 01's GitHub archive is preserved as a single safe subdirectory.
+
+The files can come from a matching source tree or the public deposit. See
+md5_basis in files.csv to distinguish checks against Zenodo metadata from
+MD5 computed only on recovered bytes. Entries explicitly marked as
+historical_project_receipts use prior evidence if current public metadata
+is unavailable. No claim is made of a fresh HTTP transfer of every item.
+Each entry has one comparison label in files.csv.
 
   git_blob                 Same bytes in a pinned main or research branch
   embedded_pdf             PDF decoded from the pinned main timestamp bundle
   receipt_reconstruction   Checksum text recreated in the release build order
-  receipt_only             Archive compared with the historical SHA-256
-  record_metadata          Record metadata plus a newly computed SHA-256
+  receipt_only             File matched against the historical SHA-256
 
-For 440 entries the earlier audit obtained or reconstructed matching bytes.
-One additional research supplement has a prior receipt hash. The remaining
-eight entries for the first two works use the public file metadata without
-a claim of an earlier project SHA-256 match. All 44 preferred PDFs match
+For 440 entries an earlier source audit obtained or reconstructed matching
+bytes. The other nine have a receipt comparison here. All 44 PDFs match
 historical project receipts. For study 01 the standalone PDF incorporates
 the August correction. A historical repository ZIP can contain the earlier
 PDF at the same version number. Preserve the distinction. For study 12 the

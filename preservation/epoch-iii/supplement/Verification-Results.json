@@ -1,0 +1,89 @@
+{
+  "cutoff": "2026-12-17",
+  "source": "26a2f3af1d2b8c2c50bebf54f365cdd89e713e0c",
+  "tree": "77a9fa534bd93327393e28288ae686b24943d35b",
+  "previous_sources": [
+    {
+      "pid": "doi:10.7910/DVN/YUCG12",
+      "version": "1.0",
+      "files": 13,
+      "inventory_sha256": "c97079a8d94a9a224d386e3432948e95d8912cbb99fb8ec3026187f0b1d813bf"
+    },
+    {
+      "pid": "doi:10.7910/DVN/W9Y3IV",
+      "version": "1.0",
+      "files": 419,
+      "inventory_sha256": "abd514c7d80e5573c6af87e0979f8c99b9608f1d059a07f356df72c7eb4f4be3"
+    }
+  ],
+  "snapshot": {
+    "tracked_files": 9501,
+    "uncompressed_bytes": 468571305,
+    "restore": "PASS",
+    "sha256_and_git_tree": "PASS",
+    "source_job": "https://github.com/thechurchofagi/trinity-accord/actions/runs/50039598667",
+    "record_link_continuity": 248,
+    "unchanged_prior_records": 152,
+    "individual_chronicle_texts_changed": 1
+  },
+  "four_chains": {
+    "offline_replay": "PASS",
+    "environment": "Linux x86-64, CPython 3.12, socket restriction inherited by child processes",
+    "controls": [
+      70,
+      74
+    ],
+    "historical_identity_differences": 0,
+    "offline_log": [
+      "Verified network restriction: socket creation denied. Child processes inherit filter.",
+      "PASS 222 package digests and original archive hash",
+      "PASS 26 archived Harvard and Zenodo manifest entries agree (metadata only).",
+      "No broken requirements found.",
+      "1/2  Original four-chain verifier",
+      "PASS package file digests",
+      "PASS bitcoin-inscription-proof-annex-v2",
+      "PASS digest-manifest.json -> BTC 913079 & 913081",
+      "PASS digest-manifest.csv -> BTC 913079 & 913081",
+      "PASS verify-report.json -> BTC 913079 & 913081",
+      "MATCH BTC and ETH inputs 97631551 1183 4e89bfabe03c8b53f80eb7979d56c8cccf0ae382c9647a2bea3b1477054616a8",
+      "MATCH BTC and ETH inputs 98369145 1710 003ef48c72307243b1f7a17c0578b311ee76d6f9a8078850773ad8fba04ab86d",
+      "MATCH BTC and ETH inputs 98387475 15637 25edaa35e7116614d3381ab6734ab5ee3369fb628fe11289e199d8871c2498ba",
+      "PASS ethereum-evidence-annex-v1",
+      "PASS nft-proof-annex-v1",
+      "PASS transactions and receipt logs {'polygon': 156, 'base': 61}",
+      "PASS 156 Polygon branches to 117 Ethereum checkpoint receipts.",
+      "Scope excludes Base L1 derivation, sidechain consensus finality, and external media bytes.",
+      "2/2  Reconstruct all 175 Ethereum receipt roots and Chronicle positions",
+      "Verified 175 mints, 34435 receipts, 89182 logs. 173 legacy differences, 2 controls, 0 identity differences.",
+      "{\"identity_differences\": 0, \"legacy_differences\": 173, \"logs\": 89182, \"receipt_roots\": 175, \"receipts\": 34435, \"status\": \"PASS\", \"unchanged\": 2}",
+      "PASS  Four-chain proofs and 175 receipt roots verified offline.",
+      "Scope excludes full rollup derivation, supplementary finality shards and media. See START-HERE.txt."
+    ],
+    "exclusions": [
+      "Full consensus validation",
+      "Base L1 derivation",
+      "Supplementary finality shards",
+      "Media playback"
+    ]
+  },
+  "research": {
+    "archive": "Research-Corpus.tar.gz",
+    "archive_bytes": 49284033,
+    "archive_members": 504,
+    "archive_sha256": "b7da1d967a7f2d5409b6c0a54bb4f4510556cc3405b15335a4ff206f6574a24a",
+    "embedded_pdf": 1,
+    "git_blob": 438,
+    "historical_records": 44,
+    "historical_sha256_matches": 449,
+    "md5_local_only": 449,
+    "pdf_bytes": 10061414,
+    "pdf_count": 44,
+    "receipt_only": 9,
+    "receipt_reconstruction": 1,
+    "release_bytes": 57697127,
+    "release_files": 449,
+    "work_count": 44,
+    "zip_crc_pass": 21
+  },
+  "qualification": "Research integrity checks are scoped to these artifacts and cannot establish interpretation, autonomous discovery, or intent. These checks precede institutional upload and do not assert public release."
+}

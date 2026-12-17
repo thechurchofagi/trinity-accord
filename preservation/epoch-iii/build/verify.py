@@ -13,6 +13,10 @@ def md5(data):return hashlib.md5(data,usedforsecurity=False).hexdigest()
 def valid_name(s):
     need(isinstance(s,str) and s and s.strip()==s and s not in ('.','..') and not re.search(r'[\x00-\x1f/\\:*?"<>|]',s),'unsafe name')
     return s
+def release_name(k,n):
+    if k=='TA-TR-2026-01' and n=='thechurchofagi/trinity-accord-ta-tr-2026-01-v1.1-zenodo.zip':
+        return clean_path(n)
+    return valid_name(n)
 def clean_path(p):
     need(all(valid_name(x) for x in p.split('/')),'unsafe path')
     return p
@@ -61,15 +65,32 @@ def verify(m):
         else:
             val=pub.get('standalone_pdf_sha256',pub.get('pdf_sha256'))
             need(val==q['pdf_sha256'],'historical PDF '+k)
+            meta_path='works/'+k+'/version-inventory.json'
+            ext=j(m,meta_path);expected_paths.add(meta_path)
+            need(git_id(m[meta_path])==src['additional_origin']['git_blob'],'historical receipt Git '+k)
+            rr=ext['result']
+            need(rr['doi']==ext['before_metadata']['doi']==w['doi'] and not rr['body_version_changed'],'historical DOI '+k)
+            need(rr['files']==ext['before_files'],'before/after release identity '+k)
+            ref={f['name']:f for f in rr['files']}
+            need(len(rr['files'])==len(ref)==len(names) and set(ref)==set(names),'historical files '+k)
+        hist=r.get('inventory_source')=='historical_project_receipts'
+        count['historical_records' if hist else 'zenodo_records']+=1
         for n,t in names.items():
-            path='works/'+k+'/files/'+valid_name(n);expected_paths.add(path)
+            path='works/'+k+'/files/'+release_name(k,n);expected_paths.add(path)
             data=m[path];row=by_file[k,n];f=index[k,n]
             dg=sha(data);ck=md5(data)
             need(row['doi']==f['doi']==w['doi'] and f['path']==path,'source '+path)
             need(t['size']==len(data)==row['bytes']==int(f['bytes']),'size '+path)
-            need(t['checksum'].lower()=='md5:'+ck and ck==row['md5']==f['md5'],'MD5 '+path)
+            need(ck==row['md5']==f['md5'],'local MD5 '+path)
+            if hist:
+                need(t.get('checksum') is None and t['historical_sha256']==dg and f['md5_basis']=='computed only','historical identity '+path)
+                count['md5_local_only']+=1
+            else:
+                need(t['checksum'].lower()=='md5:'+ck and f['md5_basis']=='Zenodo metadata','public record MD5 '+path)
+                count['md5_zenodo_matches']+=1
             need(row['sha256']==f['sha256']==dg,'ledger '+path)
-            if n in ref:need(ref[n]['bytes']==len(data) and ref[n]['sha256']==dg,'publication receipt '+path)
+            need(n in ref and ref[n]['bytes']==len(data) and ref[n]['sha256']==dg,'publication receipt '+path)
+            count['historical_sha256_matches']+=1
             if n.lower().endswith('.zip'):
                 with zipfile.ZipFile(io.BytesIO(data)) as z:
                     need(z.testzip() is None,'archive CRC '+path)
@@ -89,12 +110,12 @@ def verify(m):
                     got=''.join(ref[name]['sha256']+'  '+name+'\n' for name in src_file['order']).encode()
                     need(got==data,'recreated checksums')
                 else:need(method in ('embedded_pdf','receipt_only'),'unknown source')
-            else:method='record_metadata'
+            else:raise ValueError('missing comparison '+path)
             need(method==f['comparison'],'provenance '+path)
             count[method]+=1;count['release_bytes']+=len(data);count['release_files']+=1
     need({p for p in m if p.startswith('works/')}==expected_paths,'extra work files')
     count['work_count']=len(works)
-    need(count['pdf_count']==44 and count['pdf_bytes']==10061414 and count['record_metadata']==8 and count['receipt_only']==1,'boundaries')
+    need(count['pdf_count']==44 and count['pdf_bytes']==10061414 and count['historical_sha256_matches']==449 and count['receipt_only']==9 and count['md5_local_only']+count['md5_zenodo_matches']==449,'boundaries')
     return dict(sorted(count.items()))
 def main():
     root=Path(__file__).resolve().parent

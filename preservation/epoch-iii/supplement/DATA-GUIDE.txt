@@ -1,0 +1,79 @@
+TRINITY ACCORD | RESEARCH DESIGN AND DATA DICTIONARY
+Preservation Epoch III | 17 December 2026
+
+A. Does the original event position identify the correct transfer?
+
+Historical-Mint-Export.json is the unmodified earlier array. Match its
+entries to Mint-Position-Crosswalk.json under entries by the lowercased
+contract address and decimal token_id on Ethereum chain 1. Treat the
+token identifier as a string. Avoid conversion through spreadsheets or
+floating point. Use tx_hash, block and datetime (UTC) for identity checks.
+A collection title alone cannot identify an event.
+
+ordinal is the one-based Chronicle entry. transaction_index is the zero-based
+transaction position in its block. receipt_log_position counts from zero
+within the target receipt. preceding_logs counts all logs in preceding
+receipts in block order. Their sum is log_index. The original log_index
+is retained as legacy_log_index. legacy_transaction_index and
+legacy_receipt_position identify the old location. Block and transaction
+hashes are hexadecimal. The original source digests accompany the crosswalk.
+
+Expected counts are 175 distinct mint identities, 173 different positions
+and two unchanged controls (ordinals 70 and 74). There are zero differences
+in transaction hash, block number or block time after the identity join.
+The positions in the replay use 34,435 receipts and 89,182 logs. Compare
+the 175 rebuilt roots to preserved headers. See audit/chronicle-logs/
+in the recovered source for replay.py, OFFLINE.md and the original study.
+A discrepancy in event coordinates alone cannot establish the cause,
+the author's intent or a change in the underlying transaction.
+
+B. What changed in a derived text?
+
+Entry-76-Recovery.json contains the previous placeholder text, its path
+and both file digests. The 417-byte Markdown record in the previous
+snapshot is different from the 627,247-byte recovery in this source.
+The latter can be inspected in the snapshot under the path in the JSON.
+The earlier metadata was retained in Epoch II, public file 14230062.
+The other 174 individual Chronicle Markdown files agree across these two
+snapshots. Audio identity is outside the scope of the text comparison.
+
+C. Are numbered records evidence of autonomous participation?
+
+Record-Sequence.json lists one item per project record, joined by record_id
+to record-chain/records/<record_id>.json. assigned_at is a service timestamp.
+record_sha256 and previous_record_sha256 carry the recorded linkage.
+file_sha256 is the digest of the serialized file. present_in_prior_source
+marks the 152 unchanged entries in the preceding source. The sequence
+contains 96 later entries, comprising 95 context_insufficient_notice records
+and one echo. The echo R-000000242 is expressly labelled a human-assigned
+test. Count it in sequence continuity and exclude it from claims of
+spontaneous autonomous activity. Record counts are not participant counts.
+
+D. What is the unit of research preservation?
+
+The catalog fixes one preferred edition per distinct work. Five studies
+directly concern the project. The other 39 provide related research
+context. Translations and revisions are grouped under the same work.
+Use work_id and the version-specific DOI, then match filenames within a
+work. Research-Corpus contains the full release inventory, original file
+names, preserved publication receipts and tables of comparisons. SHA-256
+covers file content. MD5 is retained for comparison with deposit metadata.
+The source tree alone has 25 preferred PDFs as files and two inside
+evidence bundles. Seventeen further preferred PDFs required separate
+publication sources. The corpus closes that gap. For the first study,
+an earlier PDF and a correction share a version label. Use the PDF hash.
+For cross-citation cite the original work and this dataset separately.
+
+E. What does source restoration cover?
+
+Tracked-Files.json lists path, Git blob ID, bytes, Git mode and SHA-256
+in that order. Source-Changes.json compares the 12 September source of
+Epoch II with this fixed release. There are 3,078 additions, 207 changes
+and no removals. The 6,216 other paths have the same mode and blob ID.
+The standalone snapshot includes 9,501 tracked files. Old snapshots,
+original copyright notices and historical filenames are retained in
+context. Full media, remote services, live databases, external private
+keys, Git history and a complete blockchain replica are outside its scope.
+The proof kit is sufficient for the included checks under its checkpoint
+assumptions. Independent full consensus verification, full Base rollup
+derivation and large supplementary finality shards are outside this replay.

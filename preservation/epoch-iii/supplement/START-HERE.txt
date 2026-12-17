@@ -1,0 +1,85 @@
+TRINITY ACCORD | PRESERVATION EPOCH III
+Chronicle provenance, research corpus and offline verification data
+Hongju Liu | 17 December 2026 | 10.7910/DVN/MGYOIO
+
+Research questions
+How much of the dated record can be independently checked from retained
+bytes? Which observations changed between archival cutoffs? What can be
+recovered from a research citation, a source tree or an on-chain event?
+
+Start with the data
+Read DATA-GUIDE.txt for fields, joins, controls and limitations.
+Mint-Position-Crosswalk.json and Historical-Mint-Export.json let readers
+compare all 175 mint positions. Entry-76-Recovery.json records a separate
+text recovery. Record-Sequence.json provides a 248-row longitudinal index.
+Research-Index.json links the 44 research works to their specific versions,
+preferred PDFs and release inventories. The archive is organized so that
+a given publication and its evidence can be studied as a unit.
+
+Integrity and reproduction
+Download the files into one directory, preserving their original names.
+Obtain SHA256SUMS.txt from the dataset. Check the listed files before
+extracting anything. On Linux use the following command in that directory.
+
+    sha256sum -c SHA256SUMS.txt
+
+Review the scripts before running them. Use a fresh, nonprivileged offline
+environment. Allow 3 GB of free working space. Start with CPython 3.12
+including venv and ensurepip. The first two checks use the standard library.
+
+1. Source recovery
+   Place restore-source.py beside Source-Snapshot.tar.gz and Tracked-Files.json.
+   Use a new output directory on a case-sensitive filesystem.
+
+    python3.12 -IB restore-source.py --extract restored
+
+   The restored directory contains the exact tracked files at the cutoff.
+   It has no active repository history. Retained workflows are historical
+   source files. Do not deploy the website or run automation to verify data.
+
+2. Research corpus
+   Extract Research-Corpus.tar.gz in a separate directory. Read README.txt
+   inside Research-Corpus and check its internal inventories.
+
+    python3.12 -IB Research-Corpus/verify.py
+
+   The check covers 44 preferred PDFs and 449 version-specific file entries,
+   including the PDFs. Counts are per work and filename. Identical byte
+   objects may appear in different deposits. A file integrity check does
+   not execute the research code or establish the truth of a conclusion.
+
+3. Four-chain offline replay
+   Extract Four-Chain-Offline.tar.gz separately. Inside Four-Chain-Offline,
+   read README.txt and extract the portable 17 December ZIP. In the directory
+   containing verify_offline.py run the following command while disconnected.
+
+    python3.12 -IB verify_offline.py
+
+   Python is external. The distribution includes local dependencies with
+   per-component notices. The tested environment was Linux x86-64.
+   Read Verification-Results.json for results and exclusions.
+
+Version boundaries
+The fixed source revision is 26a2f3af1d2b8c2c50bebf54f365cdd89e713e0c.
+The corresponding Git tree is 77a9fa534bd93327393e28288ae686b24943d35b.
+The earlier same-day Zenodo repository deposit 10.5281/zenodo.25320371
+ends at 2702de30a03f941295311335d1283871fd394330 with 247 numbered records.
+This Harvard dataset ends at 248. The research catalog is the same.
+Historical derivatives may document an earlier or incomplete check.
+The fixed source records a pending supplementary Bitcoin timestamp for
+TA-TR-2026-33. The deposit does not upgrade that timestamp or its status.
+
+Retain the preceding Harvard datasets 10.7910/DVN/YUCG12 and
+10.7910/DVN/W9Y3IV. The latter retains the large media, prior witnesses and
+additional finality shards. Their exact source paths, identifiers and hashes
+are recorded under preservation/epoch-ii in the restored tree. Neither
+earlier deposit needs to be rewritten. The three original Bitcoin texts
+remain the project's only canonical texts.
+
+Rights and disclosure
+Read TERMS-OF-USE.txt and AI-DISCLOSURE.txt. Component licenses, citations,
+authorship and third-party rights are retained. Generative AI was used in
+drafting, analysis, code, editing, verification and preparation. The human
+depositor directed the project, selected its scope, authorized the submission
+and takes responsibility for the deposited record. Hosting implies no
+endorsement, peer review or validation of the project's claims.
