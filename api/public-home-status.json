@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-17T06:49:43.118934+00:00",
+  "generated_at": "2026-12-17T10:17:12.075895+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,12 +23,12 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "0c87367b2caf6835",
+  "source_digest": "900102916a46fbe0",
   "current_record_chain_status": {
     "phase": "production_live",
     "total_records": 247,
     "current_chain_length": 247,
-    "pending_records": 0,
+    "pending_records": 1,
     "latest_record_id": "R-000000247",
     "latest_record_type": "context_insufficient_notice",
     "record_type_counts": {
@@ -762,7 +762,7 @@
     "native_chain_length": 247,
     "latest_record": "R-000000247",
     "latest_record_type": "context_insufficient_notice",
-    "pending_records": 0,
+    "pending_records": 1,
     "pipeline": "current",
     "ots": "verified",
     "ots_raw_status": "verified",
@@ -808,7 +808,7 @@
   },
   "waiting_heartbeat": {
     "schema": "trinityaccord.waiting-heartbeat-status.v1",
-    "generated_at": "2026-12-16T11:44:31Z",
+    "generated_at": "2026-12-17T10:17:11Z",
     "daily_alive_status": "success",
     "status": "success",
     "latest_result": "success",
@@ -884,7 +884,7 @@
       "current_success_streak_days": 14,
       "first_heartbeat_date": "2026-06-18",
       "latest_heartbeat_date": "2026-12-16",
-      "latest_observed_heartbeat_date": "2026-12-16",
+      "latest_observed_heartbeat_date": "2026-12-17",
       "latest_successful_heartbeat_date": "2026-12-16",
       "through_heartbeat_date": "2026-12-16",
       "expected_heartbeat_date": "2026-12-16",
@@ -921,7 +921,7 @@
       "not_amendment": true
     },
     "counts": {
-      "attempts": 178,
+      "attempts": 179,
       "final_heartbeats": 179,
       "capsules": 42,
       "failed_attempts": 0,
