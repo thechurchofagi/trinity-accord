@@ -1,4 +1,4 @@
-name: Inspect public repository series and sidechain archive availability
+name: Restore the public Zenodo version and check offline receipt proofs
 on:
   push:
     branches: [checks/chronicle-offline-restore-20261217]
@@ -6,104 +6,179 @@ on:
 permissions:
   contents: read
 jobs:
-  repository-public-head:
+  public-download:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    steps:
-      - name: Check the public repository version without signing in
-        run: |
-          python3 - <<'PY'
-          import json, time, urllib.request
-          for path in ['21739343','25277555/versions/latest']:
-              url='https://zenodo.org/api/records/'+path
-              try:
-                  with urllib.request.urlopen(url,timeout=90) as r:
-                      data=json.load(r)
-              except Exception as exc:
-                  print('Lookup failed',path,type(exc).__name__,getattr(exc,'code',None))
-                  continue
-              md=data['metadata']
-              print('PUBLIC', path, data['id'], data['doi'], md['version'], data.get('created'),len(data['files']),flush=True)
-              if md['version']=='repository-2702de30a03f':
-                  print('Matching version already public')
-                  break
-          PY
-  annex-presence:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 65
+    env:
+      SOURCE: '2702de30a03f941295311335d1283871fd394330'
+      TREE: 'eb3ad3c0ea7ab645a06087a7e252bdd58145c833'
+      RECORD: '25320371'
+      PACKAGE: '4718dbb5deccecce71329874938179e6435797682a058046b1ce935d2ecc96e8'
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: 2702de30a03f941295311335d1283871fd394330
           persist-credentials: false
           sparse-checkout: |
-            preservation/epoch-ii
-      - name: Compare the two archived sidechain DOI records with the Harvard readback
+            scripts
+      - name: Require the matching public DOI before downloading any files
         run: |
           python3 - <<'PY'
-          from pathlib import Path
-          import urllib.request, json, hashlib, time, concurrent.futures
-
-          proof=Path("preservation/epoch-ii/public-readback-20260923.json").read_bytes()
-          assert hashlib.sha256(proof).hexdigest() == 'ffb2b34124fefd0d6a30eef248b0da204f0f29b4990a1e03bf989e373a074eaf'
-          data=json.loads(proof)["files"]
-          final={Path(n).name:row for n,row in data.items() if n.startswith("60-polygon-base-finality/")}
-          assert len(final)==26
-          items=[('22710291',n,row) for n,row in sorted(final.items())]
-          items+=[('22012616',Path(n).name,row) for n,row in data.items() if row["datafile_id"]==14230055]
-          assert len(items)==27
-          def fetch(url,op):
-              req=urllib.request.Request(url,headers={'User-Agent':'Trinity-Accord-preservation-check/1.0'})
-              for trial in range(3):
-                  try:
-                      with urllib.request.urlopen(req,timeout=120) as r:
-                          assert r.status==200 and r.url.startswith('https://')
-                          return op(r)
-                  except (OSError,ValueError):
-                      if trial==2:
-                          raise RuntimeError("Public read failed: "+url) from None
-                      time.sleep(6+trial*12)
-          catalog={}
-          for number in ('22710291','22012616'):
-              record=fetch('https://zenodo.org/api/records/'+number,json.load)
-              assert str(record["id"])==number and record['doi']=='10.5281/zenodo.'+number
-              catalog[number]={v['key']:v for v in record['files']}
-          print("Additional deposit files", sorted(set(catalog['22710291'])-set(final)),flush=True)
-          print("Missing evidence files", sorted(set(final)-set(catalog['22710291'])),flush=True)
-          assert set(final).issubset(catalog['22710291'])
-          def read(args):
-              number,name,old=args
-              remote=catalog[number][name]
-              assert remote['size']==old['bytes'] and old['full_byte_readback_verified']
-              result={'file':name,'zenodo_record':number,'harvard_datafile_id':old['datafile_id'],
-                  'bytes':old['bytes'],'harvard_sha256':old['sha256'],'zenodo_checksum':remote['checksum'],
-                  'verified_now':'catalogue filename and byte length'}
-              if '.tar.zst.part-' not in name:
-                  def measure(r):
-                      h=hashlib.sha256()
-                      m=hashlib.md5(usedforsecurity=False)
-                      size=0
-                      while buf:=r.read(2**20):
-                          size+=len(buf)
-                          assert size<=old['bytes']
-                          h.update(buf)
-                          m.update(buf)
-                      assert size==old['bytes'] and h.hexdigest()==old['sha256']
-                      assert 'md5:'+m.hexdigest()==remote['checksum']
-                      return h.hexdigest()
-                  result['download_sha256']=fetch('https://zenodo.org/api/records/'+number+'/files/'+name+'/content',measure)
-                  result['verified_now']='public file download and SHA-256'
-              print(number,name,result['verified_now'],flush=True)
-              return result
-          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-              rows=list(pool.map(read,items))
-          assert sum('download_sha256' in row for row in rows)==8
-          report={'scope':'19 finality shards checked by name and size only. SHA-256 of 7 finality files and the base archive computed on downloaded bytes.','extra_deposit_files':sorted(set(catalog['22710291'])-set(final)),'files':rows}
-          Path('archive-readback.json').write_text(json.dumps(report,indent=2)+'\n')
+          import json, os, time, urllib.request
+          target = os.environ['RECORD']
+          source = os.environ['SOURCE']
+          start = time.monotonic()
+          for attempt in range(20):
+              try:
+                  with urllib.request.urlopen('https://zenodo.org/api/records/'+target,timeout=60) as r:
+                      data = json.load(r)
+              except (OSError,ValueError):
+                  if time.monotonic()-start>2400: break
+                  time.sleep(120)
+                  continue
+              assert str(data["id"])==target and data["doi"]=="10.5281/zenodo."+target
+              assert data["metadata"]["version"]=="repository-"+source[:12]
+              assert str(data["conceptrecid"])=="21739343" and len(data['files'])==8
+              print("Confirmed publicly readable version",data["doi"],flush=True)
+              break
+          else:
+              raise SystemExit("Public record is not yet available.")
+          if "data" not in globals():
+              raise SystemExit("Public read did not complete.")
           PY
-      - name: Retain the public sidechain receipt
+      - name: Retrieve the public eight-file record anonymously
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/python -m pip install --only-binary=:all: 'rlp==4.1.0' 'eth-hash==0.7.1' 'trie==3.1.0' 'pycryptodome==3.24.1'
+          mkdir results
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, json, sys, hashlib
+          sys.path.insert(0, 'scripts')
+          import restore_preservation_capsule as r
+          target = Path('/tmp/anonymous-deposit')
+          import tempfile, time
+          for attempt in range(3):
+              target = Path('/tmp/anonymous-deposit-'+str(attempt))
+              try:
+                  r.download_zenodo_record(os.environ['RECORD'], 'https://zenodo.org/api', target)
+              except (SystemExit, OSError) as err:
+                  print("Public record read did not complete",attempt+1, type(err).__name__,flush=True)
+                  if attempt==2: raise
+                  time.sleep(20*(attempt+1))
+                  continue
+              target.rename('/tmp/anonymous-deposit')
+              target=Path('/tmp/anonymous-deposit')
+              break
+          assert len(list(target.iterdir())) == len(r.PUBLISHED_FILE_NAMES) == 8
+          assert Path('scripts/restore_preservation_capsule.py').read_bytes() == (target/'restore-trinity-accord.py').read_bytes()
+          inventory = {x.name: {'size': x.stat().st_size, 'sha256': r.file_digest(x)} for x in sorted(target.iterdir())}
+          data = dict(record_id=int(os.environ['RECORD']), doi='10.5281/zenodo.'+os.environ['RECORD'],
+                      source=os.environ['SOURCE'], tree=os.environ['TREE'], files=inventory)
+          Path('results/public-files.json').write_text(json.dumps(data, indent=2)+'\n')
+          print('Public download verified', data['doi'], len(inventory), sum(f['size'] for f in inventory.values()))
+          PY
+      - name: Restore from the downloaded script without networking
+        run: |
+          set -euo pipefail
+          cat > /tmp/offline.py <<'PY'
+          import ctypes as c, errno, os, socket, sys
+          lib = c.CDLL('libseccomp.so.2')
+          lib.seccomp_init.restype = c.c_void_p
+          lib.seccomp_rule_add.argtypes = [c.c_void_p,c.c_uint32,c.c_int,c.c_uint32]
+          lib.seccomp_load.argtypes = [c.c_void_p]
+          ctx = lib.seccomp_init(0x7fff0000)
+          for name in (b'socket', b'connect', b'sendto', b'sendmsg', b'sendmmsg', b'bind', b'listen', b'accept', b'accept4'):
+              nr = lib.seccomp_syscall_resolve_name(name)
+              if nr >= 0 and lib.seccomp_rule_add(ctx,0x00050000|errno.EPERM,nr,0):
+                  raise SystemExit('Network guard setup failed')
+          if lib.seccomp_load(ctx):
+              raise SystemExit('Network guard load failed')
+          try:
+              socket.socket()
+          except PermissionError:
+              print('Network denied in offline subprocesses',flush=True)
+          else:
+              raise SystemExit('Network guard inactive')
+          os.execvp(sys.argv[1], sys.argv[1:])
+          PY
+          export RESULTS="$PWD/results"
+          python3 /tmp/offline.py bash -euo pipefail <<'SH'
+          python3 -IB /tmp/anonymous-deposit/restore-trinity-accord.py --deposit-dir /tmp/anonymous-deposit --output-dir /tmp/public-restored
+          cp /tmp/public-restored/recovery-report.json "$RESULTS"/
+          cd /tmp/public-restored/repository
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TREE"
+          /tmp/venv/bin/python -IB - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          results = Path(os.environ['RESULTS'])
+          report = json.loads((results/'recovery-report.json').read_bytes())
+          assert report['result'] == 'pass' and report['git_tree_oid'] == os.environ['TREE']
+          assert report['source_git_commit_sha'] == os.environ['SOURCE']
+          assert report['package_identity_sha256'] == os.environ['PACKAGE']
+          summary = {'network': 'socket creation blocked by seccomp', 'verified': {}}
+          for name, script, count in [('bitcoin-inscription-proof-annex-v2','verify_annex.py',12),
+                                       ('ethereum-evidence-annex-v1','verify_annex.py',12),
+                                       ('nft-proof-annex-v1','verify_nft_proof_annex.py',175)]:
+              base = Path('evidence') / name
+              data = json.loads(subprocess.check_output([sys.executable, '-B', str(base/'verification'/script)]))
+              expected = (base/'reports/OFFLINE-VERIFICATION.json').read_bytes()
+              assert data == json.loads(expected) and data['result'] == 'PASS'
+              assert len(data['L2_EXECUTION_INCLUSION']['checks'] if count == 175 else data['l2_checks']) == count
+              summary['verified'][name] = {'records': count, 'report_sha256': hashlib.sha256(expected).hexdigest()}
+              print('MATCHED', name, count, flush=True)
+          subprocess.run([sys.executable,'-IB','scripts/verify_chronicle_mint_logs.py'],check=True)
+          replay = json.loads(subprocess.check_output([sys.executable,'-IB','audit/chronicle-logs/replay.py']))
+          assert replay['status'] == 'PASS' and replay['receipt_roots'] == 175 and replay['identity_differences'] == 0
+          print('REPLAY', replay, flush=True)
+          summary['receipt_reconstruction'] = replay
+          (results/'offline-recheck.json').write_text(json.dumps(summary, indent=2)+'\n')
+          PY
+          python3 -IB - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os
+          HOME = Path("/tmp/portable-test")
+          HOME.mkdir()
+          (HOME / "receipts").symlink_to(Path(os.environ['RESULTS']).resolve())
+          def check(test, reason):
+              if not test:
+                  raise SystemExit("FAIL: " + reason)
+
+          def digest(path):
+              with path.open("rb") as f:
+                  return hashlib.file_digest(f, "sha256").hexdigest()
+
+          def verify_deposit(folder):
+              """Check the eight separately downloaded files against our independent public readback."""
+              check(folder.is_dir(), "specify the directory containing the downloaded Zenodo files")
+              receipt = json.loads((HOME / "receipts/public-files.json").read_bytes())
+              recovery = json.loads((HOME / "receipts/recovery-report.json").read_bytes())
+              check(str(receipt["record_id"]) == "25320371" and receipt["doi"] == "10.5281/zenodo.25320371"
+                    and recovery["result"] == "pass" and recovery["source_git_commit_sha"] == receipt["source"]
+                    == "2702de30a03f941295311335d1283871fd394330" and recovery["git_tree_oid"] == receipt["tree"]
+                    == "eb3ad3c0ea7ab645a06087a7e252bdd58145c833" and recovery["package_identity_sha256"]
+                    == "4718dbb5deccecce71329874938179e6435797682a058046b1ce935d2ecc96e8",
+                    "independent Zenodo readback identity")
+              names = {"README.txt", "checksums.sha256", "preservation-manifest.json", "restore-trinity-accord.py",
+                       "tracked-files.json", "trinity-accord-recovery.bundle", "trinity-accord-source.tar.gz",
+                       "zenodo-metadata.json"}
+              check(set(receipt["files"]) == names, "Zenodo file inventory")
+              for name in sorted(names):
+                  spec = receipt["files"][name]
+                  f = folder / name
+                  check(f.is_file() and not f.is_symlink() and f.stat().st_size == spec["size"]
+                        and digest(f) == spec["sha256"], "Zenodo file " + name)
+                  print("PASS", name, flush=True)
+              print("PASS 8 public deposit file hashes. File check only. See START-HERE.txt to restore.")
+
+          verify_deposit(Path('/tmp/anonymous-deposit'))
+          PY
+          SH
+      - name: Retain the small verification receipts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
-          name: public-sidechain-readback
-          path: archive-readback.json
+          name: zenodo-chronicle-offline-check
+          path: results/
           retention-days: 14
