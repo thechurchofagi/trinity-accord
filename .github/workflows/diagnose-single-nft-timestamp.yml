@@ -23,13 +23,9 @@ on:
         description: "eth_getLogs block chunk size"
         required: false
         default: "5000"
-      apply:
-        description: "Apply recovered/diagnostic result into repo JSON files"
-        required: false
-        default: "true"
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   INPUT_CONTRACT: ${{ github.event.inputs.contract }}
@@ -37,7 +33,6 @@ env:
   INPUT_START_BLOCK: ${{ github.event.inputs.start_block }}
   INPUT_END_BLOCK: ${{ github.event.inputs.end_block }}
   INPUT_CHUNK: ${{ github.event.inputs.chunk }}
-  INPUT_APPLY: ${{ github.event.inputs.apply }}
 
 jobs:
   diagnose:
@@ -45,13 +40,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
 
       - name: Record toolchain provenance
         run: |
           python3 scripts/toolchain_provenance.py > toolchain-provenance.json
           cat toolchain-provenance.json
 
-      - name: Authorize write workflow actor
+      - name: Authorize diagnostic workflow actor
         env:
           ACTOR: ${{ github.actor }}
           EVENT_NAME: ${{ github.event_name }}
@@ -63,7 +60,7 @@ jobs:
               echo "Authorized actor: $ACTOR"
               ;;
             *)
-              echo "Unauthorized actor for write workflow: $ACTOR"
+              echo "Unauthorized actor for diagnostic workflow: $ACTOR"
               exit 1
               ;;
           esac
@@ -80,36 +77,14 @@ jobs:
             --end-block "$INPUT_END_BLOCK"
             --chunk "$INPUT_CHUNK"
           )
-          if [ "$INPUT_APPLY" = "true" ]; then
-            args+=(--apply)
-          fi
-          set +e
+          set -euo pipefail
           python3 scripts/diagnose_single_nft_timestamp.py "${args[@]}" 2>&1 | tee diagnosis-output.log
-          echo "Exit code: ${PIPESTATUS[0]}" >> diagnosis-output.log
-          echo "Exit code: ${PIPESTATUS[0]}"
 
       - name: Upload diagnosis artifacts
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: single-token-timestamp-diagnosis
           path: |
             diagnosis-output.log
-            nft-text-descriptions/single-token-timestamp-diagnosis.json
-            nft-text-descriptions/eth-mint-timestamps.json
-            nft-text-descriptions/missing-timestamps.json
-            nft-text-descriptions/timestamp-enrichment-report.json
-            nft-text-descriptions/index.json
-
-      - name: Commit and push if changed
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add nft-text-descriptions/single-token-timestamp-diagnosis.json \
-                  nft-text-descriptions/eth-mint-timestamps.json \
-                  nft-text-descriptions/missing-timestamps.json \
-                  nft-text-descriptions/timestamp-enrichment-report.json \
-                  nft-text-descriptions/index.json
-          git diff --cached --quiet && echo "No changes" && exit 0
-          git commit -m "fix: diagnose missing NFT timestamp"
-          git push
+            build/nft-timestamp-diagnostics/single-token-timestamp-diagnosis.json

@@ -17,7 +17,9 @@
    - expected root CIDs
    - CAR SHA-256 digests and sizes
 
-The canonical NFT identity is the chain, contract address and token ID together. A mint transaction hash is a direct evidence link, but it is not sufficient by itself because one transaction can mint multiple NFTs. The `log_index` (and `batch_index` for ERC-1155 batch events) identifies the exact mint event within that transaction.
+The canonical NFT identity is the chain, contract address and token ID together. A mint transaction hash is a direct evidence link, but it is not sufficient by itself because one transaction can mint multiple NFTs. The `mint.log_index` field gives the zero-based position of the event across the entire block. The receipt-local position counts only logs within the transaction. For ERC-1155 batches, `batch_index` selects the item within the event.
+
+The [17 December 2026 reconciliation](audit/chronicle-logs/README.md) verified all 175 positions against ordered block receipts. Use this identity index or the [machine-readable crosswalk](audit/chronicle-logs/resolution.json) for event lookup. The older timestamp export retains 173 historical log numbers that point to other transactions.
 
 ## Storage boundary
 
@@ -25,7 +27,7 @@ This repository stores the structured identity index because it is small, review
 
 ## Regeneration
 
-Set `ETH_RPC_URL` to an Ethereum-compatible JSON-RPC endpoint and run:
+To reproduce the historical generator, use a disposable checkout. The generator writes an identity index. Keep the committed evidence intact. Set `ETH_RPC_URL` to an Ethereum-compatible JSON-RPC endpoint and run:
 
 ```bash
 node scripts/generate_nft_identity_index.mjs

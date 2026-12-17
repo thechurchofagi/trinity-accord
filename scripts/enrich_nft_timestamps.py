@@ -10,79 +10,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Progress log file — also written to GITHUB_STEP_SUMMARY if available
-PROGRESS_LOG = ROOT / "nft-text-descriptions" / "enrichment-progress.log"
-SUMMARY_FILE = os.environ.get("GITHUB_STEP_SUMMARY")
+if __package__:
+    from .verify_chronicle_mint_logs import check_scan, reported_log_index, scan_directory, verify
+else:
+    from verify_chronicle_mint_logs import check_scan, reported_log_index, scan_directory, verify
 
-# GitHub API progress push (for real-time monitoring)
-GH_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-GH_REPO = os.environ.get("GITHUB_REPOSITORY")  # e.g. "owner/repo"
-GH_PROGRESS_BRANCH = os.environ.get("PROGRESS_BRANCH", "enrich-progress")
-_last_push = 0
+PROGRESS_LOG = None
 
-def _push_progress_to_api():
-    """Push progress log to GitHub via Contents API (every 60s)."""
-    global _last_push
-    now = time.time()
-    if now - _last_push < 60:
-        return
-    _last_push = now
-    if not GH_TOKEN or not GH_REPO:
-        return
-    if not PROGRESS_LOG.exists():
-        return
-    try:
-        import base64
-        content_b64 = base64.b64encode(PROGRESS_LOG.read_bytes()).decode()
-        # Get current file SHA if exists
-        url = f"https://api.github.com/repos/{GH_REPO}/contents/nft-text-descriptions/enrichment-progress.log?ref={GH_PROGRESS_BRANCH}"
-        req = urllib.request.Request(url, headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {GH_TOKEN}",
-            "User-Agent": "trinity-accord-enricher/1.0",
-        })
-        sha = None
-        try:
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                sha = json.loads(resp.read()).get("sha")
-        except Exception:
-            pass
-        # Create or update
-        body = {
-            "message": "progress update",
-            "content": content_b64,
-            "branch": GH_PROGRESS_BRANCH,
-        }
-        if sha:
-            body["sha"] = sha
-        put_url = f"https://api.github.com/repos/{GH_REPO}/contents/nft-text-descriptions/enrichment-progress.log"
-        data = json.dumps(body).encode()
-        req2 = urllib.request.Request(put_url, data=data, method="PUT", headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {GH_TOKEN}",
-            "Content-Type": "application/json",
-            "User-Agent": "trinity-accord-enricher/1.0",
-        })
-        with urllib.request.urlopen(req2, timeout=15) as resp:
-            pass  # success
-    except Exception as e:
-        print(f"  [api-push-warn] {e}", file=sys.stderr)
 
 def log_progress(msg: str):
-    """Write progress to stdout, log file, GITHUB_STEP_SUMMARY, and push via API."""
+    """Keep diagnostics in the scan directory, outside the historical records."""
     print(msg)
-    try:
-        with open(PROGRESS_LOG, "a", encoding="utf-8") as f:
-            f.write(msg + "\n")
-    except Exception:
-        pass
-    if SUMMARY_FILE:
-        try:
-            with open(SUMMARY_FILE, "a", encoding="utf-8") as f:
-                f.write(msg + "\n")
-        except Exception:
-            pass
-    _push_progress_to_api()
+    if PROGRESS_LOG is not None:
+        with PROGRESS_LOG.open("a", encoding="utf-8") as f:
+            print(msg, file=f)
+
 
 ERC721_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 ERC1155_TRANSFER_SINGLE_TOPIC = "0xc3d58168c5ae7397731d063d5bbf3d657854427343f4c083240f7aacaa2d0f62"
@@ -242,7 +184,7 @@ def log_to_record(rpcs, log, status, method, block_cache, extra=None):
         "timestamp": ts,
         "datetime": utc_iso(ts),
         "tx_hash": log.get("transactionHash"),
-        "log_index": int(log.get("logIndex", "0x0"), 16),
+        "log_index": reported_log_index(log),
         "status": status,
         "method": method,
     }
@@ -360,41 +302,25 @@ def find_erc1155_batch_mints(rpcs, contract, token_ids, start_block, end_block, 
         cur = to_block + 1
     return results
 
-def update_index(index_path, timestamp_entries):
-    if not index_path.exists():
-        return
-    index = json.loads(index_path.read_text(encoding="utf-8"))
-    ts_map = {(x["contract"].lower(), x["token_id"]): x for x in timestamp_entries}
-    for item in index:
-        key = (item["contract"].lower(), item["token_id"])
-        enriched = ts_map.get(key)
-        if not enriched:
-            continue
-        item["block"] = enriched.get("block")
-        item["timestamp"] = enriched.get("timestamp")
-        item["datetime"] = enriched.get("datetime")
-        item["timestamp_status"] = enriched.get("status")
-        item["timestamp_method"] = enriched.get("method")
-        if enriched.get("tx_hash"):
-            item["mint_or_first_transfer_tx_hash"] = enriched.get("tx_hash")
-    index.sort(key=lambda x: (x.get("timestamp") is None, x.get("timestamp") or 10**18, x.get("contract", ""), x.get("token_id", "")))
-    index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--token-index", default="token_index.json")
-    parser.add_argument("--output-dir", default="nft-text-descriptions")
+    parser.add_argument("--output-dir", default="build/nft-timestamp-diagnostics")
     parser.add_argument("--start-block", type=int, default=int(os.getenv("ETH_START_BLOCK", "18000000")))
     parser.add_argument("--end-block", default=os.getenv("ETH_END_BLOCK", "latest"))
     parser.add_argument("--chunk", type=int, default=int(os.getenv("ETH_LOG_CHUNK", "50000")))
     parser.add_argument("--rpc", action="append", default=[])
     args = parser.parse_args()
+    if args.chunk < 1:
+        parser.error("--chunk must be positive")
 
     rpcs = args.rpc or [x.strip() for x in os.getenv("ETH_RPC_URLS", "").split(",") if x.strip()] or DEFAULT_RPCS
 
     token_index_path = ROOT / args.token_index
-    output_dir = ROOT / args.output_dir
-    output_dir.mkdir(parents=True, exist_ok=True)
+    global PROGRESS_LOG
+    output_dir = scan_directory(args.output_dir)
+    PROGRESS_LOG = output_dir / "enrichment-progress.log"
+    reference = verify()
 
     token_index = json.loads(token_index_path.read_text(encoding="utf-8"))
     flat = flatten_token_index(token_index)
@@ -502,6 +428,8 @@ def main():
 
     timestamp_entries.sort(key=lambda x: (x.get("timestamp") is None, x.get("timestamp") or 10**18, x["contract"], x["token_id"]))
 
+    # Validate the final selection outside the per-stage RPC exception handlers.
+    check_scan(timestamp_entries, reference)
     (output_dir / "eth-mint-timestamps.json").write_text(
         json.dumps(timestamp_entries, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -535,8 +463,6 @@ def main():
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-
-    update_index(output_dir / "index.json", timestamp_entries)
 
     print(json.dumps(report, indent=2, ensure_ascii=False))
     if report["timestamps_found"] == 0:

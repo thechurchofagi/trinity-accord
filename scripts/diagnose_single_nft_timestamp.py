@@ -11,7 +11,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "nft-text-descriptions"
 INDEX = DIR / "index.json"
-DIAGNOSIS_OUT = DIR / "single-token-timestamp-diagnosis.json"
+if __package__:
+    from .verify_chronicle_mint_logs import check_scan, reported_log_index, scan_directory, verify
+else:
+    from verify_chronicle_mint_logs import check_scan, reported_log_index, scan_directory, verify
 
 # --- Constants ---
 ERC165_SUPPORTS_INTERFACE_SELECTOR = "0x01ffc9a7"
@@ -153,8 +156,12 @@ def main():
     parser.add_argument("--start-block", type=int, default=18000000)
     parser.add_argument("--end-block", default="latest")
     parser.add_argument("--chunk", type=int, default=5000)
-    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--output-dir", default="build/nft-timestamp-diagnostics")
     args = parser.parse_args()
+    if args.chunk < 1:
+        parser.error("--chunk must be positive")
+    output = scan_directory(args.output_dir) / "single-token-timestamp-diagnosis.json"
+    reference = verify()
 
     rpcs = get_rpcs()
     if not rpcs:
@@ -245,7 +252,7 @@ def main():
         recovered_record = {
             "tx_hash": log.get("transactionHash"),
             "block": int(log.get("blockNumber", "0x0"), 16),
-            "log_index": int(log.get("logIndex", "0x0"), 16),
+            "log_index": reported_log_index(log),
             "method": "erc721_transfer_from_zero_topic3",
             "status": "mint"
         }
@@ -269,7 +276,7 @@ def main():
             recovered_record = {
                 "tx_hash": log.get("transactionHash"),
                 "block": int(log.get("blockNumber", "0x0"), 16),
-                "log_index": int(log.get("logIndex", "0x0"), 16),
+                "log_index": reported_log_index(log),
                 "method": "erc721_transfer_any_topic3",
                 "status": "mint" if is_mint else "first_transfer_not_zero_mint"
             }
@@ -300,7 +307,7 @@ def main():
             recovered_record = {
                 "tx_hash": log.get("transactionHash"),
                 "block": int(log.get("blockNumber", "0x0"), 16),
-                "log_index": int(log.get("logIndex", "0x0"), 16),
+                "log_index": reported_log_index(log),
                 "method": "erc1155_transfer_single_from_zero",
                 "status": "mint"
             }
@@ -330,7 +337,7 @@ def main():
             recovered_record = {
                 "tx_hash": log.get("transactionHash"),
                 "block": int(log.get("blockNumber", "0x0"), 16),
-                "log_index": int(log.get("logIndex", "0x0"), 16),
+                "log_index": reported_log_index(log),
                 "method": "erc1155_transfer_batch_from_zero",
                 "status": "mint"
             }
@@ -345,6 +352,9 @@ def main():
             recovered_record["timestamp"] = ts
             recovered_record["datetime"] = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             print(f"  Block timestamp: {ts} ({recovered_record['datetime']})")
+
+    if recovered_record:
+        check_scan([dict(recovered_record, contract=args.contract, token_id=args.token_id)], reference)
 
     # Determine final status
     if recovered:
@@ -385,70 +395,8 @@ def main():
         ]
     }
 
-    DIAGNOSIS_OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Diagnosis written to {DIAGNOSIS_OUT}")
-
-    # Apply logic
-    if args.apply and recovered and recovered_record:
-        print("Applying recovered timestamp...")
-        # Update eth-mint-timestamps.json
-        ts_path = DIR / "eth-mint-timestamps.json"
-        ts_data = json.loads(ts_path.read_text(encoding="utf-8"))
-        for entry in ts_data:
-            if (entry.get("contract", "").lower() == args.contract.lower()
-                    and str(entry.get("token_id", "")) == args.token_id):
-                from datetime import datetime, timezone
-                entry["block"] = recovered_record["block"]
-                entry["tx_hash"] = recovered_record["tx_hash"]
-                entry["log_index"] = recovered_record["log_index"]
-                entry["status"] = recovered_record["status"]
-                entry["method"] = recovered_record["method"]
-                # Get timestamp from block (use RPC)
-                block_data = rpc_call(rpcs, "eth_getBlockByNumber", [hex(recovered_record["block"]), False])
-                if block_data and "timestamp" in block_data:
-                    ts = int(block_data["timestamp"], 16)
-                    entry["timestamp"] = ts
-                    entry["datetime"] = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                break
-        ts_path.write_text(json.dumps(ts_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-        # Update index.json
-        idx_data = json.loads(INDEX.read_text(encoding="utf-8"))
-        for entry in idx_data:
-            if (entry.get("contract", "").lower() == args.contract.lower()
-                    and str(entry.get("token_id", "")) == args.token_id):
-                entry["block"] = recovered_record["block"]
-                entry["timestamp"] = recovered_record.get("timestamp")
-                entry["datetime"] = recovered_record.get("datetime")
-                entry["timestamp_status"] = recovered_record["status"]
-                entry["timestamp_method"] = recovered_record["method"]
-                break
-        INDEX.write_text(json.dumps(idx_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-        # Update missing-timestamps.json
-        missing_path = DIR / "missing-timestamps.json"
-        if missing_path.exists():
-            missing = json.loads(missing_path.read_text(encoding="utf-8"))
-            missing = [m for m in missing if not (
-                m.get("contract", "").lower() == args.contract.lower()
-                and str(m.get("token_id", "")) == args.token_id
-            )]
-            missing_path.write_text(json.dumps(missing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-        print("Applied. Timestamps should now be 175/175.")
-
-    elif args.apply and not recovered:
-        print("Not recovered. Updating missing-timestamps.json with diagnostic status...")
-        missing_path = DIR / "missing-timestamps.json"
-        if missing_path.exists():
-            missing = json.loads(missing_path.read_text(encoding="utf-8"))
-            for m in missing:
-                if (m.get("contract", "").lower() == args.contract.lower()
-                        and str(m.get("token_id", "")) == args.token_id):
-                    m["diagnostic_status"] = final_status
-                    m["diagnostic_report"] = str(DIAGNOSIS_OUT.relative_to(ROOT))
-                    break
-            missing_path.write_text(json.dumps(missing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Diagnosis written to {output}")
 
     return 0
 
