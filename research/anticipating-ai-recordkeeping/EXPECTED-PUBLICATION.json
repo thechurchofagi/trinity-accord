@@ -1,0 +1,75 @@
+{
+  "title": "When the Recorder Expects a Successor: Anticipated AI Recordkeeping in the Trinity Accord Chronicle",
+  "report_number": "TA-TR-2026-32",
+  "version": "1.0",
+  "doi": "10.5281/zenodo.25314696",
+  "record_id": 25314696,
+  "file_count": 13,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 884,
+      "sha256": "88dff88c9c7c561b93a117395c7ad61b8facc80b4ab4b3b06ed38ce2b50fcb20"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1825,
+      "sha256": "15f8370c6a5eaaa5e2497544b791c5524de1ae0b0188e231633c53825b565cc5"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 2648,
+      "sha256": "fa643c2200ae3acf501b4d0f58ad8e00c1128c1b9dc2425b339c756cd253e4dd"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1020,
+      "sha256": "6ee14ad0e452d254c4648f3f9e0aed4e3237cafa9c207933835b5b1e36216401"
+    },
+    {
+      "name": "anticipating-ai-recordkeeping-v1.0.pdf",
+      "bytes": 135213,
+      "sha256": "7afa70bb0d067fcfc2911397f4cf62f5e5f5c0a8aa90d6903fc0d4ab4298eca8"
+    },
+    {
+      "name": "anticipating-ai-recordkeeping-v1.0.tex",
+      "bytes": 22711,
+      "sha256": "dead50054bb808693fc38a26345fd1ea72c7f2fbcc6e309e76943de0ec34968c"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 467,
+      "sha256": "40ecf749429abdf293eb0d53585b22aa366b653b68f75a64f72269db7a56dda1"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 552,
+      "sha256": "033dfe92b0e2e56b54039b63b039276e425e62f62e271c42533c29e523261c0f"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 353,
+      "sha256": "8d2143659363df70eb500456f0e5477c4972e20bfb017f165e4132587cf60426"
+    },
+    {
+      "name": "ledger.csv",
+      "bytes": 5228,
+      "sha256": "9bd35d20fcb6850553c4dfb33ded3cc63dac546454cfc3acc9c603add6d7c797"
+    },
+    {
+      "name": "results.json",
+      "bytes": 11571,
+      "sha256": "86cf452ad4072561d6a66acccaaabbcb743dcdacaf358a81868f6cb4a81df533"
+    },
+    {
+      "name": "sources.json",
+      "bytes": 5490,
+      "sha256": "73e5e9d87e314a073e3ac2611a2d7a2d4e9b22231bcaa2f74644486703c3c7dc"
+    },
+    {
+      "name": "trace.py",
+      "bytes": 6221,
+      "sha256": "cf7966920bd0164e6d73c9f7d688706568eea64abb6b81a11af524ea29350af8"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "TA-TR-2026-32",
+  "type": "report",
+  "title": "When the Recorder Expects a Successor: Anticipated AI Recordkeeping in the Trinity Accord Chronicle",
+  "author": [
+    {
+      "family": "Liu",
+      "given": "Hongju"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        12,
+        17
+      ]
+    ]
+  },
+  "genre": "Research preprint",
+  "number": "TA-TR-2026-32",
+  "publisher": "Zenodo",
+  "DOI": "10.5281/zenodo.25314696",
+  "URL": "https://doi.org/10.5281/zenodo.25314696",
+  "version": "1.0",
+  "language": "en"
+}

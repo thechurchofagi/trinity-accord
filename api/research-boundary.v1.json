@@ -1,7 +1,7 @@
 {
   "schema": "trinityaccord.research-boundary.v1",
-  "version": "1.9",
-  "updated_at": "2026-12-15",
+  "version": "1.10",
+  "updated_at": "2026-12-17",
   "status": "active_non_amending_relation_map",
   "canonical_authority": "three Bitcoin Originals only",
   "human_readable": "/research/research-boundary/",
@@ -112,6 +112,24 @@
       ],
       "classification_reason": "Close reading and a bounded interface comparison examine the artifact.",
       "evidence_limit": "Curated voices are not independent participants; interface tests do not remove practical custody power."
+    },
+    {
+      "report": "TA-TR-2026-32",
+      "layer": "L3",
+      "relation": "artifact_centered_formation_study",
+      "independent_corroboration": false,
+      "canonical": false,
+      "amends_canon": false,
+      "authoritative_interpretation": false,
+      "topic": "Anticipated AI recordkeeping and urgency in the Trinity Accord Chronicle",
+      "index_entry": "/research/#anticipating-ai-recordkeeping",
+      "method_types": [
+        "first_party_microhistory",
+        "source_linked_close_reading",
+        "comparison_of_rival_explanations"
+      ],
+      "classification_reason": "The study traces a recurring expectation in the Chronicle and examines the timing and authorship claims in entries 166–174.",
+      "evidence_limit": "The surviving text gives a stated reason for haste. Mint dates alone cannot date every word, establish the cause of the 29 June closure or show that AI had taken over recordkeeping."
     },
     {
       "report": "TA-TR-2026-04",
@@ -869,8 +887,12 @@
     "catalog_refresh_20261215_ta31": {
       "scope": "Added TA-TR-2026-31 as a distinct adjacent mathematics preprint. Earlier audit scopes remain unchanged.",
       "catalog": "/api/research-catalog.v1.json"
+    },
+    "catalog_refresh_20261217_ta32": {
+      "scope": "Added TA-TR-2026-32 as a direct first-party study of the formation of the Accord. Earlier audit scopes remain unchanged.",
+      "catalog": "/api/research-catalog.v1.json"
     }
   },
   "catalog": "/api/research-catalog.v1.json",
-  "distinct_research_works": 42
+  "distinct_research_works": 43
 }

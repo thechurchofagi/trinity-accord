@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-17-paper32-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-32",
+      "record_id": 25314696,
+      "doi": "10.5281/zenodo.25314696",
+      "version": "1.0",
+      "title": "When the Recorder Expects a Successor: Anticipated AI Recordkeeping in the Trinity Accord Chronicle",
+      "receipt_path": "research/anticipating-ai-recordkeeping/publication-record.json",
+      "pdfs": [
+        {
+          "name": "anticipating-ai-recordkeeping-v1.0.pdf",
+          "bytes": 135213,
+          "sha256": "7afa70bb0d067fcfc2911397f4cf62f5e5f5c0a8aa90d6903fc0d4ab4298eca8",
+          "role": "Complete English research preprint"
+        }
+      ]
+    }
+  ]
+}

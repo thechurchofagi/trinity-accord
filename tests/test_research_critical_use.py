@@ -51,7 +51,8 @@ class CriticalUseTests(unittest.TestCase):
         self.assertEqual(adjacent_count, sum(p['relation'] == 'adjacent_first_party_research' for p in self.papers))
         self.assertIn(f'{direct_count} First-party Accord Studies and {adjacent_count} papers in the Adjacent Research Program', self.index)
         direct = {p['work_id'] for p in self.papers if p['relation'] == 'first_party_accord_study'}
-        self.assertEqual(direct, {'TA-TR-2026-01', 'TA-TR-2026-02', 'TA-TR-2026-03'})
+        self.assertEqual(direct, {'TA-TR-2026-01', 'TA-TR-2026-02', 'TA-TR-2026-03', 'TA-TR-2026-32'})
+        self.assertEqual(len(direct), direct_count)
 
     def test_indexed_distinct_paper_sections_have_their_own_current_dois(self):
         section_rows = re.findall(r'^## ([^\n]+)\n(.*?)(?=^## |\Z)', self.index, re.M | re.S)

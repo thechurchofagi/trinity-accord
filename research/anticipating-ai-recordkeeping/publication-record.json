@@ -1,0 +1,112 @@
+{
+  "state": "PUBLISHED_AND_PUBLIC_READBACK_PASS",
+  "report_number": "TA-TR-2026-32",
+  "title": "When the Recorder Expects a Successor: Anticipated AI Recordkeeping in the Trinity Accord Chronicle",
+  "version": "1.0",
+  "record_id": 25314696,
+  "doi": "10.5281/zenodo.25314696",
+  "record_url": "https://zenodo.org/records/25314696",
+  "submitted": true,
+  "file_count": 13,
+  "files": [
+    {
+      "name": "AUDIT-RECEIPT.json",
+      "bytes": 884,
+      "sha256": "88dff88c9c7c561b93a117395c7ad61b8facc80b4ab4b3b06ed38ce2b50fcb20",
+      "public_url": "https://zenodo.org/api/records/25314696/files/AUDIT-RECEIPT.json/content"
+    },
+    {
+      "name": "README-LICENSE.txt",
+      "bytes": 1825,
+      "sha256": "15f8370c6a5eaaa5e2497544b791c5524de1ae0b0188e231633c53825b565cc5",
+      "public_url": "https://zenodo.org/api/records/25314696/files/README-LICENSE.txt/content"
+    },
+    {
+      "name": "REVIEW-AND-SOURCES.md",
+      "bytes": 2648,
+      "sha256": "fa643c2200ae3acf501b4d0f58ad8e00c1128c1b9dc2425b339c756cd253e4dd",
+      "public_url": "https://zenodo.org/api/records/25314696/files/REVIEW-AND-SOURCES.md/content"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1020,
+      "sha256": "6ee14ad0e452d254c4648f3f9e0aed4e3237cafa9c207933835b5b1e36216401",
+      "public_url": "https://zenodo.org/api/records/25314696/files/SHA256SUMS.txt/content"
+    },
+    {
+      "name": "anticipating-ai-recordkeeping-v1.0.pdf",
+      "bytes": 135213,
+      "sha256": "7afa70bb0d067fcfc2911397f4cf62f5e5f5c0a8aa90d6903fc0d4ab4298eca8",
+      "public_url": "https://zenodo.org/api/records/25314696/files/anticipating-ai-recordkeeping-v1.0.pdf/content"
+    },
+    {
+      "name": "anticipating-ai-recordkeeping-v1.0.tex",
+      "bytes": 22711,
+      "sha256": "dead50054bb808693fc38a26345fd1ea72c7f2fbcc6e309e76943de0ec34968c",
+      "public_url": "https://zenodo.org/api/records/25314696/files/anticipating-ai-recordkeeping-v1.0.tex/content"
+    },
+    {
+      "name": "citation.bib",
+      "bytes": 467,
+      "sha256": "40ecf749429abdf293eb0d53585b22aa366b653b68f75a64f72269db7a56dda1",
+      "public_url": "https://zenodo.org/api/records/25314696/files/citation.bib/content"
+    },
+    {
+      "name": "citation.csl.json",
+      "bytes": 552,
+      "sha256": "033dfe92b0e2e56b54039b63b039276e425e62f62e271c42533c29e523261c0f",
+      "public_url": "https://zenodo.org/api/records/25314696/files/citation.csl.json/content"
+    },
+    {
+      "name": "citation.ris",
+      "bytes": 353,
+      "sha256": "8d2143659363df70eb500456f0e5477c4972e20bfb017f165e4132587cf60426",
+      "public_url": "https://zenodo.org/api/records/25314696/files/citation.ris/content"
+    },
+    {
+      "name": "ledger.csv",
+      "bytes": 5228,
+      "sha256": "9bd35d20fcb6850553c4dfb33ded3cc63dac546454cfc3acc9c603add6d7c797",
+      "public_url": "https://zenodo.org/api/records/25314696/files/ledger.csv/content"
+    },
+    {
+      "name": "results.json",
+      "bytes": 11571,
+      "sha256": "86cf452ad4072561d6a66acccaaabbcb743dcdacaf358a81868f6cb4a81df533",
+      "public_url": "https://zenodo.org/api/records/25314696/files/results.json/content"
+    },
+    {
+      "name": "sources.json",
+      "bytes": 5490,
+      "sha256": "73e5e9d87e314a073e3ac2611a2d7a2d4e9b22231bcaa2f74644486703c3c7dc",
+      "public_url": "https://zenodo.org/api/records/25314696/files/sources.json/content"
+    },
+    {
+      "name": "trace.py",
+      "bytes": 6221,
+      "sha256": "cf7966920bd0164e6d73c9f7d688706568eea64abb6b81a11af524ea29350af8",
+      "public_url": "https://zenodo.org/api/records/25314696/files/trace.py/content"
+    }
+  ],
+  "expected_manifest_sha256": "707906e71614dc5893435b3ffd67b2a2290ca6dd394582fe73c1caf7ac4cc3c0",
+  "public_readback_authenticated": false,
+  "public_file_readback_pass": true,
+  "doi_resolution_pass": true,
+  "doi_resolver": {
+    "state": "RESOLVER_PASS",
+    "http_status": 200,
+    "final_url": "https://zenodo.org/records/25314696",
+    "matches_record": true
+  },
+  "source_commit": "2b764687bd309ae48f91c9e7b40370f8c6ad8951",
+  "workflow_run_id": "49973089014",
+  "prior_doi_records_modified": false,
+  "bitcoin_originals_modified": false,
+  "peer_reviewed": false,
+  "global_originality_certified": false,
+  "manuscript_language": "eng",
+  "public_description_contact": true,
+  "orcid_status": "PENDING_VERIFICATION",
+  "landing_contact": "PASS",
+  "openalex": "PENDING_INDEXING"
+}

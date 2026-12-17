@@ -1,9 +1,9 @@
 # Paper publication fees use the independent strict 0.1 AR budget.
-name: Research Paper 31 v1.0 OTS and Arweave Scheduler
+name: Research Papers 31 and 32 v1.0 OTS and Arweave Scheduler
 
 on:
   push:
-    branches: [main, research/limits-of-evaluating-superintelligence-v1-20261215]
+    branches: [main, research/anticipating-ai-recordkeeping-v1-20261217]
     paths:
       - .github/workflows/research-paper-31-v10-ots-arweave-scheduler.yml
   schedule:
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   preserve:
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_name == 'research/limits-of-evaluating-superintelligence-v1-20261215')
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_name == 'research/anticipating-ai-recordkeeping-v1-20261217')
     env:
       TARGET_BRANCH: ${{ github.ref_name }}
     runs-on: ubuntu-24.04
@@ -33,6 +33,11 @@ jobs:
           - batch: 2026-12-15-paper31-v10
             report: TA-TR-2026-31
             doi: 10.5281/zenodo.25219474
+            record_id: 25219474
+          - batch: 2026-12-17-paper32-v10
+            report: TA-TR-2026-32
+            doi: 10.5281/zenodo.25314696
+            record_id: 25314696
     steps:
       - name: Authorize write workflow actor
         if: github.event_name == 'workflow_dispatch'
@@ -94,18 +99,18 @@ jobs:
         run: |
           python3 - <<'PYDOI'
           import json, pathlib, urllib.error, urllib.request, urllib.parse
-          result={'doi':'10.5281/zenodo.25219474','record_id':25219474,'authenticated':False,'state':'RESOLVER_CHECK_PENDING','matches_record':False}
+          result={'doi':'${{ matrix.doi }}','record_id':${{ matrix.record_id }},'authenticated':False,'state':'RESOLVER_CHECK_PENDING','matches_record':False}
           try:
-              req=urllib.request.Request('https://doi.org/10.5281/zenodo.25219474',headers={'User-Agent':'TA31-Public-DOI-Check/1.0.0'})
+              req=urllib.request.Request('https://doi.org/${{ matrix.doi }}',headers={'User-Agent':'TA-Public-DOI-Check/1.0.0'})
               with urllib.request.urlopen(req,timeout=30) as response:
                   p=urllib.parse.urlsplit(response.url)
-                  ok=response.status==200 and p.hostname=='zenodo.org' and p.path.rstrip('/') in ('/records/25219474','/record/25219474')
+                  ok=response.status==200 and p.hostname=='zenodo.org' and p.path.rstrip('/') in ('/records/${{ matrix.record_id }}','/record/${{ matrix.record_id }}')
                   result.update(state='RESOLVER_PASS' if ok else 'RESOLVER_TARGET_MISMATCH',matches_record=ok,http_status=response.status,final_url=response.url)
           except urllib.error.HTTPError as exc:
               result.update(error_type=type(exc).__name__, http_status=exc.code)
           except Exception as exc:
               result['error_type']=type(exc).__name__
-          pathlib.Path('research/paper-timestamps/2026-12-15-paper31-v10/doi-resolution.json').write_text(json.dumps(result,indent=2)+'\n')
+          pathlib.Path('research/paper-timestamps/${{ matrix.batch }}/doi-resolution.json').write_text(json.dumps(result,indent=2)+'\n')
           print(json.dumps(result))
           if result['state'] != 'RESOLVER_PASS' or result['matches_record'] is not True:
               raise SystemExit('Public DOI resolver has not verified the exact record; preservation remains pending.')
@@ -135,7 +140,7 @@ jobs:
             exit 0
           fi
           python3 scripts/bitcoin_esplora_rpc_proxy.py --host 127.0.0.1 --port 18443 \
-            --trace "$RUNNER_TEMP/paper31-v10-ots-proxy.jsonl" --timeout 20 > "$RUNNER_TEMP/paper31-v10-ots-proxy.log" 2>&1 &
+            --trace "$RUNNER_TEMP/${{ matrix.batch }}-ots-proxy.jsonl" --timeout 20 > "$RUNNER_TEMP/${{ matrix.batch }}-ots-proxy.log" 2>&1 &
           proxy_pid=$!
           cleanup_proxy() {
             if kill -0 "$proxy_pid" 2>/dev/null; then kill "$proxy_pid"; fi
@@ -211,7 +216,7 @@ jobs:
           name: research-${{ matrix.batch }}-ots-${{ github.run_id }}
           path: |
             research/paper-timestamps/${{ matrix.batch }}/
-            ${{ runner.temp }}/paper31-v10-ots-proxy.jsonl
+            ${{ runner.temp }}/${{ matrix.batch }}-ots-proxy.jsonl
           retention-days: 90
           if-no-files-found: error
 
