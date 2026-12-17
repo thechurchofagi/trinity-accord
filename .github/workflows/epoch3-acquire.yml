@@ -1,0 +1,33 @@
+name: Epoch III public research corpus inventory
+on:
+  push:
+    branches: [preservation/harvard-epoch-iii-20261217]
+    paths: ['.github/workflows/epoch3-acquire.yml','preservation/epoch-iii/build/acquire.py']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Confirm fixed research tree
+        run: |
+          test "$(git hash-object api/research-catalog.v1.json)" = ac22615b971176667d7190eaf397695b473406af
+          python3 -u preservation/epoch-iii/build/acquire.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch3-inventory
+          path: ${{ runner.temp }}/collection/receipts
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: epoch3-objects
+          path: ${{ runner.temp }}/collection/assets
+          retention-days: 7
+          if-no-files-found: error
