@@ -1,0 +1,23 @@
+{
+  "schema": "trinityaccord.paper-ots-targets.v1",
+  "batch": "2026-12-17-paper33-v10",
+  "paper_count": 1,
+  "papers": [
+    {
+      "report": "TA-TR-2026-33",
+      "record_id": 25317834,
+      "doi": "10.5281/zenodo.25317834",
+      "version": "1.0",
+      "title": "Reading the Chronicle Against the Record: A Source-Critical Audit of the Trinity Accord AI Chronicle",
+      "receipt_path": "research/chronicle-source-audit/publication-record.json",
+      "pdfs": [
+        {
+          "name": "chronicle-source-audit-v1.0.pdf",
+          "bytes": 157566,
+          "sha256": "0275f79ac3666a717a1faf69fbbe385b48e63e0bba4b5cde0988683313f39726",
+          "role": "Complete English research preprint"
+        }
+      ]
+    }
+  ]
+}

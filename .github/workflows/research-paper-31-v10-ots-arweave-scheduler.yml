@@ -1,9 +1,9 @@
 # Paper publication fees use the independent strict 0.1 AR budget.
-name: Research Papers 31 and 32 v1.0 OTS and Arweave Scheduler
+name: Research Paper 33 v1.0 OTS and Arweave Scheduler
 
 on:
   push:
-    branches: [main, research/anticipating-ai-recordkeeping-v1-20261217]
+    branches: [main, research/chronicle-source-audit-v1-20261217]
     paths:
       - .github/workflows/research-paper-31-v10-ots-arweave-scheduler.yml
   schedule:
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   preserve:
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_name == 'research/anticipating-ai-recordkeeping-v1-20261217')
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_name == 'research/chronicle-source-audit-v1-20261217')
     env:
       TARGET_BRANCH: ${{ github.ref_name }}
     runs-on: ubuntu-24.04
@@ -30,14 +30,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - batch: 2026-12-15-paper31-v10
-            report: TA-TR-2026-31
-            doi: 10.5281/zenodo.25219474
-            record_id: 25219474
-          - batch: 2026-12-17-paper32-v10
-            report: TA-TR-2026-32
-            doi: 10.5281/zenodo.25314696
-            record_id: 25314696
+          - batch: 2026-12-17-paper33-v10
+            report: TA-TR-2026-33
+            doi: 10.5281/zenodo.25317834
+            record_id: 25317834
     steps:
       - name: Authorize write workflow actor
         if: github.event_name == 'workflow_dispatch'
