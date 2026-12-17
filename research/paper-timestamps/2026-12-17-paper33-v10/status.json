@@ -1,23 +1,30 @@
 {
+  "arweave_tx_id": "B4CcFAt-C84aTqfvpuWDaGz5pklkzH54UTAftQQfy9w",
+  "arweave_url": "https://arweave.net/B4CcFAt-C84aTqfvpuWDaGz5pklkzH54UTAftQQfy9w",
   "batch": "2026-12-17-paper33-v10",
+  "bundle_sha256": "c164a2c231e8b8dec933302393f8bf663fc5b19a1b04f5dd646a9f71b6708cbe",
   "files": [
     {
-      "bitcoin_heights": [],
+      "bitcoin_heights": [
+        980525,
+        980530,
+        980550
+      ],
       "bytes": 157566,
       "doi": "10.5281/zenodo.25317834",
       "name": "chronicle-source-audit-v1.0.pdf",
       "pending_calendar_attestations": 4,
       "proof": "research/paper-timestamps/2026-12-17-paper33-v10/proofs/TA-TR-2026-33/chronicle-source-audit-v1.0.pdf.ots",
-      "proof_sha256": "e96d2e3b0d49c3ee4fde1bb22dcff598dfd4d10ee40d076d2ed91c76e5c37bdd",
+      "proof_sha256": "e6aac83cd31012a4007317331b3ef579a75921575b6fc8583a2fe26182696837",
       "report": "TA-TR-2026-33",
       "role": "Complete English research preprint",
       "sha256": "0275f79ac3666a717a1faf69fbbe385b48e63e0bba4b5cde0988683313f39726",
-      "state": "PENDING_BITCOIN"
+      "state": "BITCOIN_VERIFIED_REMOTE_HEADERS"
     }
   ],
   "paper_count": 1,
   "pdf_count": 1,
   "schema": "trinityaccord.paper-ots-status.v1",
-  "state": "WAITING",
+  "state": "ARWEAVE_READBACK_PASS",
   "verification_model": "OTS cryptography plus agreeing Blockstream/mempool headers; not local full-node consensus"
 }

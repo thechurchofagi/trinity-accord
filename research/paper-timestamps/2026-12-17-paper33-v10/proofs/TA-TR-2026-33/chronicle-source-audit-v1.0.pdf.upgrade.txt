@@ -1,5 +1,5 @@
-Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain
-Calendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain
-Calendar https://bob.btc.calendar.opentimestamps.org: Timestamped by transaction 289d9781f3672e419f1d8178040468bb4021ac640c24f01793b00668ea10337e; waiting for 6 confirmations
-Calendar https://alice.btc.calendar.opentimestamps.org: Timestamped by transaction 68954533e4eefaefdbb5434da667aeec3d496365e2dbd1861a810160d817a105; waiting for 6 confirmations
-Failed! Timestamp not complete
+Got 1 attestation(s) from https://finney.calendar.eternitywall.com
+Got 1 attestation(s) from https://btc.calendar.catallaxy.com
+Got 1 attestation(s) from https://bob.btc.calendar.opentimestamps.org
+Got 1 attestation(s) from https://alice.btc.calendar.opentimestamps.org
+Success! Timestamp complete
