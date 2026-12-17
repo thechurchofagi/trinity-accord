@@ -1,29 +1,51 @@
-name: Reconstruct Chronicle mint log positions
+name: Verify live Chronicle correction and unchanged source bytes
 on:
   push:
     branches: [audit/chronicle-mint-logs-20261217]
-    paths: ['audit/chronicle-logs/*.py', '.github/workflows/reconcile-chronicle-mint-logs.yml']
-permissions:
-  contents: write
+    paths: ['.github/workflows/reconcile-chronicle-mint-logs.yml']
+permissions: {}
 jobs:
-  inspect:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Check dependencies of the legacy reader
+      - name: Compare public bytes to pinned digests without repository access
         run: |
-          git grep -lE 'enrich_nft_timestamps|enrich-nft-timestamps|eth-mint-timestamps|nft-text-descriptions/README.md' -- '*.py' '*.yml' '*.sh' '*.mjs' '*.js' | head -100
-          git ls-files | grep -iE '/?nft-identity-index.md$|run-current-tests|AGENTS.md$' | head -100
-      - run: python3 -m pip install 'trie==3.1.0' 'eth-hash[pycryptodome]==0.7.1' 'rlp==4.1.0'
-      - run: python3 -u audit/chronicle-logs/replay.py --collect
-      - run: python3 -u audit/chronicle-logs/replay.py
-      - name: Save self-contained block witnesses on audit branch
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          du -sh audit/chronicle-logs/blocks
-          git add -f -- audit/chronicle-logs/blocks
-          git commit -qm 'audit: retain ordered Ethereum receipts for offline replay [skip ci]'
-          git push origin HEAD:audit/chronicle-mint-logs-20261217
+          python3 -u - <<'PY'
+          import hashlib, json, time, urllib.request
+
+          site = 'https://www.trinityaccord.org/'
+          raw = 'https://raw.githubusercontent.com/thechurchofagi/trinity-accord/428d0ae399d6011478fcfb19def477a37375ecdd/'
+          def checked(url, expected):
+              req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'ChronicleLogReadback/1.0'})
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  data = response.read()
+              digest = hashlib.sha256(data).hexdigest()
+              print(url, len(data), digest)
+              if digest != expected:
+                  raise ValueError('wrong SHA-256 for ' + url)
+              return data
+
+          for attempt in range(12):
+              try:
+                  idx = json.loads(checked(site+'api/corrections-index.json', '8cdffc1218d9a1352923979b823166fc4b9869046f02de2f71e3be72756ff4b6'))
+                  item, = [x for x in idx['records'] if x['id'] == 'repo-2026-12-17-chronicle-mint-log-positions']
+                  assert item['non_amending'] and item['resolution_url'] == raw + 'audit/chronicle-logs/resolution.json'
+                  checked(raw + 'audit/chronicle-logs/README.md', item['sha256'])
+                  view = json.loads(checked(item['resolution_url'], item['resolution_sha256']))
+                  tables = {}
+                  for path in ('nft-text-descriptions/eth-mint-timestamps.json', 'nft-identity-index.json', 'nft-text-descriptions/chronicle-index.json'):
+                      tables[path] = json.loads(checked(site+path, view['source_sha256'][path]))
+                  identity = {a['mint']['transaction_hash']:int(a['mint']['log_index']) for a in tables['nft-identity-index.json']['assets']}
+                  source = {a['tx_hash']:a['log_index'] for a in tables[item['legacy_source']]}
+                  assert len(view['entries']) == len(identity) == len(source) == 175
+                  assert all(source[r['tx_hash']] == r['legacy_log_index'] and identity[r['tx_hash']] == r['log_index'] for r in view['entries'])
+                  assert sum(source[k] != identity[k] for k in identity) == 173
+                  print('LIVE PASS. Three unchanged source files. 175 resolved. 173 legacy differences. 0 identity differences.')
+                  break
+              except Exception as exc:
+                  print('Attempt', attempt + 1, exc)
+                  if attempt == 11:
+                      raise
+                  time.sleep(18)
+          PY
