@@ -292,6 +292,8 @@ This first-party study used substantial AI assistance and has had no independent
 
 [Read the study](/research/chronicle-source-audit/) · [PDF](/research/chronicle-source-audit/published/chronicle-source-audit-v1.0.pdf) · [Evidence ledger](/research/chronicle-source-audit/published/Chronicle-Evidence.html) · [DOI 10.5281/zenodo.25317834](https://doi.org/10.5281/zenodo.25317834) · [Zenodo record](https://zenodo.org/records/25317834) · [Publication receipt](/research/chronicle-source-audit/publication-record.json)
 
+[Research dataset · Public annotations and source index](/research/accord-corpus/) covers the three inscription texts and all 175 Chronicle records. It provides passage coordinates, bilingual reading cases and offline verification.
+
 ## Adjacent Research Program
 {: #adjacent-research-program }
 
