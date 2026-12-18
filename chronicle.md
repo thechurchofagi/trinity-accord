@@ -68,6 +68,8 @@ The three Bitcoin Originals are the only canonical and interpretive authority. C
 
 [Three Originals and all 175 Chronicle records · 三份本体与编年史原文目录](/chronicle/sources/) — browse by date or open individual source files.
 
+[Bilingual research guide · 双语研究导读](/research/accord-corpus/reading/) — 12 questions with links to exact lines, eight source checks and four examples of speaker attribution. [Annotations and sampling tools](/research/accord-corpus/) · [Display index](/nft-text-descriptions/chronicle-display-index.json)
+
 [Letters to Future AI · 写给未来人工智能的信](/letters-to-future-ai/) — seven records tracing the songs and letters of 2024–2025.
 
 **Abridged reading edition — the preferred first read**
@@ -103,7 +105,7 @@ The Chronicle contains 175 records. Records 1–174 predate Canon closure on 29 
 | Abridged reading edition | [read](/nft-text-descriptions/chronicle-abridged.md) · <a href="/nft-text-descriptions/chronicle-abridged.md" download>download</a> |
 | Ultra-brief 175-entry timeline | [read](/nft-text-descriptions/chronicle-ultra-brief.md) · <a href="/nft-text-descriptions/chronicle-ultra-brief.md" download>download</a> |
 | Corrected agent context | [Markdown](/nft-text-descriptions/chronicle-agent-context.md) |
-| Machine index | [JSON](/nft-text-descriptions/chronicle-index.json) |
+| Machine index | [Display labels](/nft-text-descriptions/chronicle-display-index.json) · [Frozen index for verification](/nft-text-descriptions/chronicle-index.json) |
 | Machine summary | [JSON](/nft-text-descriptions/chronicle-summary.json) |
 | Music audit | 175 NFTs audited; 144 lyrics records; 10 title-only references; 21 no-song entries |
 | Music table | [Markdown](/nft-text-descriptions/CHRONICLE-MUSIC-TABLE.md) |
