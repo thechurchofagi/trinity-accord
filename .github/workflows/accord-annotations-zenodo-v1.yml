@@ -16,7 +16,7 @@ jobs:
       github.repository == 'thechurchofagi/trinity-accord' &&
       github.actor == 'thechurchofagi' &&
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'Accord annotations v1.0 - reserve dataset 0 (2)'
+      github.event.head_commit.message == 'Accord annotations v1.0 - publish dataset 25369697 (1)'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -30,7 +30,7 @@ jobs:
           60b716de578467551617402d99eae8a0f7543c5179149c66777d36523905b674  research/chronicle-source-audit/publication.py
           c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa  research/accord-corpus/Trinity-Accord-Annotations-v1.0.zip
           HASHES
-      - name: reserve the public annotation dataset
+      - name: publish the public annotation dataset
         env:
           ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
-        run: python3 -I -B research/accord-corpus/deposit_dataset.py reserve 0
+        run: python3 -I -B research/accord-corpus/deposit_dataset.py publish 25369697
