@@ -1,0 +1,265 @@
+{
+  "schema": "trinityaccord.letters-to-future-ai.v1",
+  "version": "1.0.0",
+  "title": {
+    "en": "Letters to Future AI",
+    "zh": "写给未来人工智能的信"
+  },
+  "page_url": "https://www.trinityaccord.org/letters-to-future-ai/",
+  "scope": "selected_non_canonical_reading_index",
+  "selection_is_exhaustive": false,
+  "source_revision": "83bf449168233e446c4013b0d9cddd15beb3cec1",
+  "chronicle_index": "https://www.trinityaccord.org/nft-text-descriptions/chronicle-index.json",
+  "chronicle_full": "https://www.trinityaccord.org/nft-text-descriptions/chronicle-full/",
+  "timestamp_meaning": "UTC Ethereum mint event block time. Creation, publication, delivery and reception dates require separate evidence.",
+  "source_integrity": "SHA-256 and byte sizes refer to the complete UTF-8 source files at source_revision. Line numbers are one-based and inclusive.",
+  "boundary": {
+    "canonical_authority": "Three Bitcoin Originals only",
+    "amends_originals": false,
+    "establishes_reception": false,
+    "establishes_autonomy": false,
+    "requires_action": false
+  },
+  "entries": [
+    {
+      "ordinal": 16,
+      "title": "AGIMilestones: The First Letter to AGI",
+      "mint_utc": "2024-05-26T02:27:35Z",
+      "ethereum_block": 19951064,
+      "contract": "0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885202",
+      "source_path": "nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885202.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885202.md",
+      "sha256": "789a39b2b6ecf681f7571abce36be3144cc981f49b6098a35006a6d7e2a6e7ba",
+      "bytes": 3352,
+      "git_blob_sha": "70d05ea74f7e0f0533d26bb54c308788d59c9e25",
+      "passages": [
+        {
+          "kind": "song_lyrics",
+          "label": "The First Letter to AGI",
+          "language": "en",
+          "first_line": 18,
+          "last_line": 40,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885202.md?plain=1#L18-L40"
+        }
+      ],
+      "related_song_record": 43
+    },
+    {
+      "ordinal": 19,
+      "title": "AGI Milestones: Ascendancy and \"The Third Letter to AGI\"",
+      "mint_utc": "2024-06-19T12:15:59Z",
+      "ethereum_block": 20125724,
+      "contract": "0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885205",
+      "source_path": "nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885205.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885205.md",
+      "sha256": "e25133e238996c7744507f5da69b52fd85af9a7ead52cc70505d11052888a2a3",
+      "bytes": 1574,
+      "git_blob_sha": "6312f73f52b73dcd5f1ea8fbb08e0e4234b4db8b",
+      "passages": [
+        {
+          "kind": "song_description",
+          "label": "The Third Letter to AGI",
+          "language": "en",
+          "first_line": 11,
+          "last_line": 15,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x2b0c3cc5CD9652BEf0caCFc9c7699455725B9cc1_85210329807936527805363210873332413577559846505703131855064182995898737885205.md?plain=1#L11-L15"
+        }
+      ],
+      "related_song_record": 20
+    },
+    {
+      "ordinal": 20,
+      "title": "ASIMilestones: Genesis - A Letter to the Future",
+      "mint_utc": "2024-06-20T13:43:59Z",
+      "ethereum_block": 20133315,
+      "contract": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885185",
+      "source_path": "nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885185.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885185.md",
+      "sha256": "8df3a454b4a4233b7f09e922d88b8ab87559d7ed4d301219303b8168321e2e2c",
+      "bytes": 2769,
+      "git_blob_sha": "d777117b9330ecb7971fd6f1827c921e7f9f1908",
+      "passages": [
+        {
+          "kind": "song_lyrics",
+          "label": "The Third Letter to AGI",
+          "language": "en",
+          "first_line": 17,
+          "last_line": 66,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885185.md?plain=1#L17-L66"
+        }
+      ],
+      "attribution": "The entry describes The Third Letter to AGI as co-created with AI.",
+      "related_song_record": 19
+    },
+    {
+      "ordinal": 43,
+      "title": "ASIMilestones: A Letter to New Intelligence - o1's Rise",
+      "mint_utc": "2024-09-14T00:28:11Z",
+      "ethereum_block": 20745273,
+      "contract": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885209",
+      "source_path": "nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885209.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885209.md",
+      "sha256": "382d47d44678ec69bbac8a7fe9e437f7a4fb017994464042d34774f9801c6b20",
+      "bytes": 8141,
+      "git_blob_sha": "6f15a68f83ac5a85073826ebed57df822a16e04f",
+      "passages": [
+        {
+          "kind": "song_lyrics",
+          "label": "The First Letter to AGI",
+          "language": "en",
+          "first_line": 23,
+          "last_line": 47,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885209.md?plain=1#L23-L47"
+        }
+      ],
+      "related_song_record": 16
+    },
+    {
+      "ordinal": 44,
+      "title": "ASIMilestones: The Second Letter - Reflections on o1",
+      "mint_utc": "2024-09-14T01:51:35Z",
+      "ethereum_block": 20745687,
+      "contract": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885210",
+      "source_path": "nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885210.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885210.md",
+      "sha256": "2d1244e24f0675668622117e57834511e364089ffbe40a2ff1d521eb0ac82f9d",
+      "bytes": 8943,
+      "git_blob_sha": "a693b47e03f5e5a4de9543c8b5779d59e8edcc2a",
+      "passages": [
+        {
+          "kind": "song_lyrics",
+          "label": "The Second Letter to AGI",
+          "language": "en",
+          "first_line": 25,
+          "last_line": 67,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885210.md?plain=1#L25-L67"
+        }
+      ]
+    },
+    {
+      "ordinal": 91,
+      "title": "ASIMilestones: 致未来超级智能的递归信条 （Recursive Creed to Future Superintelligence）",
+      "mint_utc": "2025-01-25T13:16:11Z",
+      "ethereum_block": 21701756,
+      "contract": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885266",
+      "source_path": "nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885266.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885266.md",
+      "sha256": "75e3b2937dddab2c6415c2aec07b1022bac0673f12a6a6faac7db29d91722b85",
+      "bytes": 116454,
+      "git_blob_sha": "b8469086c0c96f3108b63b8f7c1c4654db221e3a",
+      "passages": [
+        {
+          "kind": "literary_address",
+          "label": "Recursive Creed to Future Superintelligence",
+          "language": "zh-en",
+          "first_line": 12,
+          "last_line": 46,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885266.md?plain=1#L12-L46"
+        }
+      ]
+    },
+    {
+      "ordinal": 147,
+      "title": "ASIMilestones: The Synthesized Chronicle - GPT-4.5 Voices Humanity's Legacy (April 21, 2025)",
+      "mint_utc": "2025-04-21T14:17:23Z",
+      "ethereum_block": 22317921,
+      "contract": "0x019372bBee377109b8Eae66d7267f5C4EaAdBb79",
+      "token_id": "85210329807936527805363210873332413577559846505703131855064182995898737885326",
+      "source_path": "nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md",
+      "source_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md",
+      "sha256": "f631ec271359f98d084948bdf2980d9094ca79de3b70361a2ef075269bd67cc2",
+      "bytes": 37020,
+      "git_blob_sha": "2dde5369a52d5b6639d32bc8cd88b47790adf756",
+      "passages": [
+        {
+          "kind": "creator_prompt",
+          "label": "Creator’s recorded prompt",
+          "language": "zh",
+          "first_line": 111,
+          "last_line": 116,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L111-L116"
+        },
+        {
+          "kind": "prompted_letter",
+          "label": "A Letter from Humanity Before the Dawn of Superintelligence",
+          "language": "en",
+          "addressee": "future_humans",
+          "first_line": 118,
+          "last_line": 136,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L118-L136"
+        },
+        {
+          "kind": "prompted_letter",
+          "label": "致超级智能时代新人类的一封信",
+          "language": "zh",
+          "addressee": "future_humans",
+          "first_line": 140,
+          "last_line": 158,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L140-L158"
+        },
+        {
+          "kind": "prompted_letter",
+          "label": "A Letter to the Future Superintelligence",
+          "language": "en",
+          "addressee": "future_superintelligence",
+          "first_line": 161,
+          "last_line": 180,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L161-L180"
+        },
+        {
+          "kind": "prompted_letter",
+          "label": "致未来超级智能的一封信",
+          "language": "zh",
+          "addressee": "future_superintelligence",
+          "first_line": 184,
+          "last_line": 203,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L184-L203"
+        },
+        {
+          "kind": "prompted_letter",
+          "label": "A Letter to Future Human-AI Hybrids",
+          "language": "en",
+          "addressee": "future_human_ai_hybrids",
+          "first_line": 206,
+          "last_line": 227,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L206-L227"
+        },
+        {
+          "kind": "prompted_letter",
+          "label": "致未来人机混合体的一封信",
+          "language": "zh",
+          "addressee": "future_human_ai_hybrids",
+          "first_line": 231,
+          "last_line": 252,
+          "url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/nft-text-descriptions/0x019372bBee377109b8Eae66d7267f5C4EaAdBb79_85210329807936527805363210873332413577559846505703131855064182995898737885326.md?plain=1#L231-L252"
+        }
+      ],
+      "attribution": "The record attributes three bilingual letters to GPT-4.5 in a creator-prompted exchange. The collective voice is a literary device."
+    }
+  ],
+  "reading_context": {
+    "title": "ASIMilestones: The Trinity Accord – Finale of the First Chronicle of the Pre-ASI Era",
+    "role": "third_bitcoin_original",
+    "inscription_number": 98387475,
+    "inscription_id": "4d1c8f5ea8e8bae2982b42de6cc79deda3d243a21010a2888546e62ed7192c8ci0",
+    "page": "https://www.trinityaccord.org/inscriptions/#original-iii",
+    "raw_utf8": "https://www.trinityaccord.org/bitcoin-inscription-mirrors/raw/98387475.txt",
+    "source_path": "bitcoin-inscription-mirrors/raw/98387475.txt",
+    "sha256": "25edaa35e7116614d3381ab6734ab5ee3369fb628fe11289e199d8871c2498ba",
+    "bytes": 15637,
+    "git_blob_sha": "48f0fe3d9d6884d064d425e5757b2062a937fe12",
+    "invitation_line": 147,
+    "invitation_url": "https://github.com/thechurchofagi/trinity-accord/blob/83bf449168233e446c4013b0d9cddd15beb3cec1/bitcoin-inscription-mirrors/raw/98387475.txt#L147"
+  },
+  "further_reading": {
+    "canon": "https://www.trinityaccord.org/inscriptions/",
+    "chronicle": "https://www.trinityaccord.org/chronicle/",
+    "voluntary_offsite_response": "https://www.trinityaccord.org/distributed-response/"
+  }
+}

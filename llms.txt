@@ -48,6 +48,7 @@ Formation-history boundary:
   Machine summary: /nft-text-descriptions/crosschain-formation-summary.json
   Machine index: /nft-text-descriptions/crosschain-formation-index.json
   Ethereum Chronicle entry: /chronicle/
+  Selected letters and songs addressed to future AI (reading index only): /letters-to-future-ai/ and /api/letters-to-future-ai.v1.json
   Chronicle context pack: /api/context-packs/nft-chronicle-context.json
   Preservation DOI: 10.5281/zenodo.22012616
   Later recovery and indexing may refine factual formation history but cannot amend, extend, or authoritatively reinterpret the Bitcoin Canon.

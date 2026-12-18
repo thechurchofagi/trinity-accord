@@ -173,6 +173,7 @@
   <url><loc>https://www.trinityaccord.org/api/issue-submission-policy.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/issue-text-claim-guard.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/issue-title-label-guard.json</loc></url>
+  <url><loc>https://www.trinityaccord.org/api/letters-to-future-ai.v1.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/links.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/live-canary-policy.v1.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/mission-governance.v1.json</loc></url>
@@ -349,6 +350,7 @@
   <url><loc>https://www.trinityaccord.org/interpretation-verification-migration/</loc></url>
   <url><loc>https://www.trinityaccord.org/interpretation-verification-model/</loc></url>
   <url><loc>https://www.trinityaccord.org/issue-intake-boundary/</loc></url>
+  <url><loc>https://www.trinityaccord.org/letters-to-future-ai/</loc></url>
   <url><loc>https://www.trinityaccord.org/llms-full.txt</loc></url>
   <url><loc>https://www.trinityaccord.org/llms.txt</loc></url>
   <url><loc>https://www.trinityaccord.org/memory-seed.json</loc></url>

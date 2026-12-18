@@ -66,6 +66,8 @@ The three Bitcoin Originals are the only canonical and interpretive authority. C
 ### Recommended for human readers
 {: #recommended-for-human-readers }
 
+[Letters to Future AI · 写给未来人工智能的信](/letters-to-future-ai/) — seven records tracing the songs and letters of 2024–2025.
+
 **Abridged reading edition — the preferred first read**
 
 - [Read the rendered Markdown on GitHub](https://github.com/thechurchofagi/trinity-accord/blob/main/nft-text-descriptions/chronicle-abridged.md)
