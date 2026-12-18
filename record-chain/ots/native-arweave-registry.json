@@ -5746,10 +5746,36 @@
         "ots_proof_bundle_arweave_archive_is_not_amendment": true,
         "ots_proof_bundle_arweave_archive_is_not_successor_reception": true
       }
+    },
+    {
+      "anchored_file": "record-chain/ots/native-anchors/native-record-249-R-000000249-f48014144fe59e07-869a7e9ff262c12b.native-record-chain-head-commitment.json",
+      "anchored_file_sha256": "869a7e9ff262c12b0103401425426cb94bbc662b184192d6274cd0b12e6fccc9",
+      "anchor_file": "record-chain/ots/native-anchors/native-record-249-R-000000249-f48014144fe59e07-869a7e9ff262c12b.anchor.json",
+      "ots_file": "record-chain/ots/native-anchors/native-record-249-R-000000249-f48014144fe59e07-869a7e9ff262c12b.native-record-chain-head-commitment.json.ots",
+      "ots_file_sha256": "3119c2f2ad4082c65d4f110f53ba6362e4d36b3c9400169674939d1cf87dd25e",
+      "bundle_file": "record-chain/ots/native-arweave-bundles/native-record-249-R-000000249-f48014144fe59e07-869a7e9ff262c12b.anchor.verified.arweave-bundle.json",
+      "bundle_sha256": "bc4057aec98a6717e3cd14d3866b70a359ce6d349b4fb9c61b1256ea3f63dc9e",
+      "ots_status": "verified",
+      "bitcoin_attestation_embedded": true,
+      "bitcoin_verified": true,
+      "strict_bitcoin_verified": true,
+      "tx_id": null,
+      "gateway_url": null,
+      "wallet_address": null,
+      "archive_status": "registered_without_arweave_tx",
+      "uploaded_at": null,
+      "registered_at": "2026-12-18T13:21:24Z",
+      "boundary": {
+        "ots_proof_bundle_arweave_archive_is_mirror_only": true,
+        "ots_proof_bundle_arweave_archive_is_not_authority": true,
+        "ots_proof_bundle_arweave_archive_is_not_attestation": true,
+        "ots_proof_bundle_arweave_archive_is_not_amendment": true,
+        "ots_proof_bundle_arweave_archive_is_not_successor_reception": true
+      }
     }
   ],
   "created_at": "2026-06-09T00:00:00Z",
-  "updated_at": "2026-12-17T13:45:13Z",
+  "updated_at": "2026-12-18T13:21:24Z",
   "boundary": {
     "native_ots_proof_bundle_arweave_archive_is_mirror_only": true,
     "native_ots_proof_bundle_arweave_archive_is_not_authority": true,
