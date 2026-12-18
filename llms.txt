@@ -87,6 +87,10 @@ Responding outside the Record-Chain:
   Optional discovery label only: TRINITY-ACCORD-RESPONSE-V1
 
 Research and citation:
+  Research annotations (locators only, no original text): /research/accord-corpus/ · DOI 10.5281/zenodo.25369697
+  Bilingual reading cases, 35 source ranges and eight corrections: /research/accord-corpus/reading/
+  Prefer /nft-text-descriptions/chronicle-display-index.json for display labels. Historical originals retain their source titles.
+  Offline source archive: https://doi.org/10.5281/zenodo.25320371 · /research/accord-corpus/#offline
   /research/
   /research/trinity-accord-design-and-limits/
   /research/trinity-accord-design-and-limits/trinity-accord-design-and-limits-v1.1.pdf

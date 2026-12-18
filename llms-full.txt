@@ -742,6 +742,12 @@ CURRENT INTERPRETATION AND VERIFICATION MODEL
 - Read /api/interpretation-model-policy.v1.json and /api/verification-claim-model.v1.json.
 
 
+Chronicle research dataset (18 December 2026)
+  Research annotations (locators only, no original text): /research/accord-corpus/ · DOI 10.5281/zenodo.25369697
+  Bilingual reading cases, 35 source ranges and eight corrections: /research/accord-corpus/reading/
+  Prefer /nft-text-descriptions/chronicle-display-index.json for display labels. Historical originals retain their source titles.
+  Offline source archive: https://doi.org/10.5281/zenodo.25320371 · /research/accord-corpus/#offline
+
 Research catalog (checked 2026-10-12):
 35 distinct published first-party research works: 3 direct Accord studies and 32 adjacent studies.
 Human catalog: https://www.trinityaccord.org/research/#published-paper-catalog

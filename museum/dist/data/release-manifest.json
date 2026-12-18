@@ -12,8 +12,8 @@
     },
     {
       "path": "archive.html",
-      "bytes": 141497,
-      "sha256": "d334a62a50168f474ccfe5c002cf519126b9415f3e4da6f07b3db06aff607ec2"
+      "bytes": 141421,
+      "sha256": "8c3a63dad379cbbb66094fbc564b668bc254fd399af8a47ca044660547bfd7d5"
     },
     {
       "path": "assets/core-object-alpha.jpg",
@@ -1048,7 +1048,7 @@
     {
       "path": "boot-loader.js",
       "bytes": 1625,
-      "sha256": "b13595a948221a318bfb4bb59bd6585768749c2ebd79d081f204a2970c5629c6"
+      "sha256": "3465353da72ba8e4e080786566c1ed6d45378e28927c65872d43b90880512ffb"
     },
     {
       "path": "caption-utils.js",
@@ -1642,8 +1642,8 @@
     },
     {
       "path": "edition-data.js",
-      "bytes": 484201,
-      "sha256": "972dd5026df01c32bd5ca360360a3889ca5e75a5d9b5d7b8eda9b3d668a8dc5f"
+      "bytes": 484173,
+      "sha256": "168abbd717364b0ab80ac10586618d4c6e7bcf693b8e3003498be38c61244f35"
     },
     {
       "path": "exhibit-label.js",
@@ -1668,7 +1668,7 @@
     {
       "path": "index.html",
       "bytes": 6227,
-      "sha256": "848e7d2f0097b6d317b3318af8e73c378b98f9cfe32f404ff118747d22b47e59"
+      "sha256": "3c7128013dedfb44c4792726a09befadc71e068036f2f89581a40835725ae92e"
     },
     {
       "path": "language-preference.js",
@@ -1697,8 +1697,8 @@
     },
     {
       "path": "museum.bundle.js",
-      "bytes": 1266866,
-      "sha256": "e36b32c11226eb60adde676ba2d14eaef2d5012d80f1487c10fc7a3bcde086ce"
+      "bytes": 1266832,
+      "sha256": "203f044d3e1e40538efedcb0d3aa5bd36e92c53423efdf5476347be247e21576"
     },
     {
       "path": "museum.css",

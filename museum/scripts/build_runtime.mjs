@@ -7,6 +7,12 @@ import {build,version} from 'esbuild';
 const root=fileURLToPath(new URL('../',import.meta.url)),dist=path.join(root,'dist');
 const names={rooms:'rooms.json',sources:'sources.json',layout:'gallery-layout.json',illustrations:'curatorial-illustrations.json',curation:'curation.json',stars:'bright-stars.json',lyrics:'lyrics-index.json',guides:'guide-audio.json'};
 const data=Object.fromEntries(Object.entries(names).map(([key,name])=>[key,JSON.parse(fs.readFileSync(path.join(dist,'data',name),'utf8'))]));
+// Project only the display label. The pinned source index and record bytes stay untouched.
+for (const item of data.sources.items) {
+  if (item.id==='eth-083' || item.id==='eth-084') {
+    item.title='[Display label] ASIMilestones | Education and future assistants (C'+item.id.slice(-3)+')';
+  }
+}
 // Bind mutable 3D assets to this runtime, so old mobile cache entries cannot mix editions.
 const modelPaths=['assets/gallery/memory-gallery.glb','assets/crystal/core-object-alpha.glb'];
 data.modelHashes=Object.fromEntries(modelPaths.map(p=>[p,crypto.createHash('sha256').update(fs.readFileSync(path.join(dist,p))).digest('hex')]));

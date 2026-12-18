@@ -7360,7 +7360,7 @@ I.
 
 ---
 
-### 83. 2025-01-12T04:46:35Z — ASIMilestones: Elon's Vision - Humanity's Tech Odyssey at CES 2025(For My son David Only))
+### 83. 2025-01-12T04:46:35Z — ASIMilestones | Education and future assistants (C083)
 
 - Period: `2025-Q1`
 - Categories: address_to_future_intelligence, agents_autonomy_and_embodiment, archive_memory_and_trinity_accord, creative_work_and_displacement, human_family_and_personal_witness, reasoning_science_and_medicine, safety_alignment_and_control
@@ -7430,7 +7430,7 @@ I.
 
 ---
 
-### 84. 2025-01-12T04:49:35Z — ASIMilestones: Elon's Vision - Humanity's Tech Odyssey at CES 2025（For my daughter Kewei Only）
+### 84. 2025-01-12T04:49:35Z — ASIMilestones | Education and future assistants (C084)
 
 - Period: `2025-Q1`
 - Categories: address_to_future_intelligence, agents_autonomy_and_embodiment, archive_memory_and_trinity_accord, creative_work_and_displacement, human_family_and_personal_witness, reasoning_science_and_medicine, safety_alignment_and_control

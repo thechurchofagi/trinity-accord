@@ -132,6 +132,8 @@ ROOT_JSON_INCLUDE = [
 # 175 Markdown files in the complete sitemap, outside the short core list.
 SOURCE_ROUTES = [
     "/chronicle/sources/",
+    "/research/accord-corpus/",
+    "/research/accord-corpus/reading/",
     "/nft-text-descriptions/chronicle-full/",
     "/nft-text-descriptions/chronicle-full.md",
     "/nft-text-descriptions/chronicle-index.json",

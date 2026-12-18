@@ -511,6 +511,18 @@ def main() -> int:
         path = DIR / filename
         fail(f"missing NFT description file: {filename}") if not path.exists() else None
         md_text = path.read_text(encoding="utf-8", errors="replace").strip()
+        # The display catalogue uses the neutral public annotation labels for
+        # two records. Their historical headings still belong to the frozen
+        # index and full edition used by earlier studies and evidence checks.
+        display_name = source["name"]
+        archive_name = display_name
+        if ordinal in (83, 84):
+            if display_name != f"ASIMilestones | Education and future assistants (C{ordinal:03d})":
+                fail(f"entry {ordinal}: expected the public display label")
+            heading = md_text.splitlines()[0]
+            if not heading.startswith("# "):
+                fail(f"entry {ordinal}: missing original title")
+            archive_name = heading[2:]
         description = extract_description(md_text)
         analysis = analyze_description(description)
         processed.append(
@@ -522,7 +534,8 @@ def main() -> int:
                 "timestamp_method": source["timestamp_method"],
                 "contract": source["contract"],
                 "token_id": str(source["token_id"]),
-                "name": source["name"],
+                "name": archive_name,
+                "_display_name": display_name,
                 "file": filename,
                 "description_char_count": len(description),
                 "description_word_count_estimate": len(description.split()),
@@ -627,6 +640,22 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    display_index = {
+        "display_note": (
+            "Entries 83 and 84 use neutral navigation labels. "
+            "Use the original files for source titles and chronicle-index.json for historical checks."
+        ),
+        **chronicle_index,
+        "entries": [
+            {**entry, "name": item["_display_name"]}
+            for entry, item in zip(index_entries, processed)
+        ],
+    }
+    (DIR / "chronicle-display-index.json").write_text(
+        json.dumps(display_index, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
     full = ["# NFT Chronicle — Full Text Edition", ""]
     append_boundary(full)
     full.extend(
@@ -707,7 +736,7 @@ def main() -> int:
         abr = item["abridgment"]
         abridged.extend(
             [
-                f"### {item['ordinal']}. {item['datetime']} — {item['name']}",
+                f"### {item['ordinal']}. {item['datetime']} — {item['_display_name']}",
                 "",
                 f"- Period: `{item['calendar_period']}`",
                 f"- Categories: {', '.join(item['categories']) or 'none detected'}",
@@ -811,7 +840,7 @@ def main() -> int:
                 f"{abr['omitted_source_char_count']} chars omitted in abridged"
             )
         ultra.append(
-            f"| {item['ordinal']} | {item['datetime']} | {table_escape(item['name'])} | "
+            f"| {item['ordinal']} | {item['datetime']} | {table_escape(item['_display_name'])} | "
             f"{item['calendar_period']} | {table_escape(item['brief'])} | "
             f"{table_escape(' / '.join(indicators) or '—')} |"
         )
@@ -886,7 +915,7 @@ def main() -> int:
     )
     for item in processed:
         context.append(
-            f"| {item['ordinal']} | {item['datetime']} | {table_escape(item['name'])} | "
+            f"| {item['ordinal']} | {item['datetime']} | {table_escape(item['_display_name'])} | "
             f"{item['calendar_period']} | {table_escape(', '.join(item['categories']) or 'none')} | "
             f"{table_escape(item['brief'])} |"
         )
