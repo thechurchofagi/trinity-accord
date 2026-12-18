@@ -3,7 +3,7 @@ from pathlib import Path
 from hashlib import sha256, md5
 from urllib.parse import urlsplit, urlencode, quote
 from urllib.error import HTTPError
-import json, importlib.util, sys, time
+import json, importlib.util, sys, time, urllib.request, datetime, email.utils
 NAME = "Trinity-Accord-Annotations-v1.0.zip"
 DIGEST = "c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa"
 TITLE = "The Trinity Accord Research Corpus: Public Annotations and Source Index"
@@ -46,6 +46,9 @@ def get_client():
     spec=importlib.util.spec_from_file_location("existing_publication_tools",PRIOR)
     tools=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tools)
+    opener=urllib.request.build_opener()
+    opener.addheaders=[("User-Agent","TrinityAccordAnnotations/1.0 (+https://www.trinityaccord.org/research/accord-corpus/; liuhongju3@163.com)")]
+    urllib.request.install_opener(opener)
     return tools.client()
 
 def match(dep):
@@ -78,12 +81,15 @@ def run(stage,expected=0):
     client=get_client()
     base="/deposit/depositions"
     previous=client.request(base+"/25317834")
+    time.sleep(2)
     need(previous.get("submitted") and previous["id"]==25317834 and previous["metadata"]["creators"][0]["name"]==AUTHOR,"Author account")
     if stage=="reserve":
         candidates=client.request(base+"?"+urlencode({"q":'"'+TITLE+'"',"size":100}))
         need(isinstance(candidates,list) and len(candidates)<100,"Incomplete lookup")
         hits=[r for r in candidates if r.get("metadata",{}).get("title")==TITLE]
         need(len(hits)<=1,"Multiple matches")
+        print("Exact matches",len(hits),flush=True)
+        time.sleep(3)
         if hits:
             dep=hits[0]
         else:
@@ -99,8 +105,9 @@ def run(stage,expected=0):
     if dep.get("submitted"):
         print("Already published. Readback only.")
     else:
+        time.sleep(2)
         files=client.request(path+"/files")
-        if not files and stage=="reserve" and not hits:
+        if not files and stage=="reserve":
             bucket=dep["links"]["bucket"]
             u=urlsplit(bucket)
             need(u.scheme=="https" and u.netloc=="zenodo.org" and u.path.startswith("/api/files/") and not u.query and not u.fragment,"Upload destination")
@@ -134,7 +141,23 @@ def run(stage,expected=0):
 
 if __name__=="__main__":
     try:
-        run(sys.argv[1],int(sys.argv[2]))
+        for attempt in range(3):
+            try:
+                run(sys.argv[1],int(sys.argv[2]))
+                break
+            except HTTPError as exc:
+                if exc.code!=429 or attempt==2:
+                    raise
+                retry=exc.headers.get("Retry-After","")
+                secs=75*(attempt+1)
+                if retry.isdigit():
+                    secs=max(secs,int(retry)+3)
+                elif retry:
+                    secs=max(secs,int(email.utils.parsedate_to_datetime(retry).timestamp()-time.time())+4)
+                print("Zenodo response 429. Delay before state reconciliation",secs,flush=True)
+                if secs>320:
+                    raise
+                time.sleep(secs)
     except HTTPError as e:
         print("Zenodo response",e.code)
         if e.code in (400,422):

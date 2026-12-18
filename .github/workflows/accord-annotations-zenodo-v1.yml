@@ -16,7 +16,7 @@ jobs:
       github.repository == 'thechurchofagi/trinity-accord' &&
       github.actor == 'thechurchofagi' &&
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'Accord annotations v1.0 - reserve dataset 0 (1)'
+      github.event.head_commit.message == 'Accord annotations v1.0 - reserve dataset 0 (2)'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -26,7 +26,7 @@ jobs:
       - name: Verify pinned client and approved dataset
         run: |
           sha256sum --check <<'HASHES'
-          0a6595b7284a4f7990e3b436662c319baad1a61daca60e60b7a138a952f8efa4  research/accord-corpus/deposit_dataset.py
+          ed423773c627313ecc5c31d705d38f3577eeffa064a3b942d707cac56329482d  research/accord-corpus/deposit_dataset.py
           60b716de578467551617402d99eae8a0f7543c5179149c66777d36523905b674  research/chronicle-source-audit/publication.py
           c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa  research/accord-corpus/Trinity-Accord-Annotations-v1.0.zip
           HASHES
