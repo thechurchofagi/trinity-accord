@@ -1,0 +1,36 @@
+name: Accord dataset v1.0 source reference
+on:
+  push:
+    branches: [research/annotation-recovery-link-20261218]
+    paths:
+      - .github/workflows/annotations-snapshot-link.yml
+      - research/accord-corpus/link_snapshot.py
+permissions:
+  contents: read
+concurrency:
+  group: accord-annotations-zenodo-publication-v1
+  cancel-in-progress: false
+jobs:
+  dataset:
+    if: >-
+      github.repository == 'thechurchofagi/trinity-accord' &&
+      github.actor == 'thechurchofagi' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'Link the frozen 178-source archive to annotations dataset 25369697 (1)'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify pinned client and approved dataset
+        run: |
+          sha256sum --check <<'HASHES'
+          978e38f40b1b17e9fe8d4a28b56e4a4f3e1626e991832b5a16ffeb4fbaf0cee7  research/accord-corpus/link_snapshot.py
+          60b716de578467551617402d99eae8a0f7543c5179149c66777d36523905b674  research/chronicle-source-audit/publication.py
+          c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa  research/accord-corpus/Trinity-Accord-Annotations-v1.0.zip
+          HASHES
+      - name: Connect existing records, preserving the original files
+        env:
+          ZENODO_ACCESS_TOKEN: ${{ secrets.ZENODO_ACCESS_TOKEN }}
+        run: python3 -I -B research/accord-corpus/link_snapshot.py
