@@ -9,6 +9,7 @@ pass without removing any historical URL from the complete sitemap.
 Inputs:
   - All .md files with front matter (permalink)
   - api/**/*.json files
+  - Original text mirrors and the indexed Chronicle source files
   - Root special files (llms.txt, ai.txt, etc.)
 
 Outputs:
@@ -127,7 +128,22 @@ ROOT_JSON_INCLUDE = [
 
 # Current, high-signal discovery set. Historical and compatibility resources
 # remain discoverable in sitemap.xml but are deliberately excluded here.
+# A direct route to the three text mirrors and the full Chronicle. Keep the
+# 175 Markdown files in the complete sitemap, outside the short core list.
+SOURCE_ROUTES = [
+    "/chronicle/sources/",
+    "/nft-text-descriptions/chronicle-full/",
+    "/nft-text-descriptions/chronicle-full.md",
+    "/nft-text-descriptions/chronicle-index.json",
+    "/bitcoin-inscription-mirrors/raw/97631551.txt",
+    "/bitcoin-inscription-mirrors/raw/98369145.txt",
+    "/bitcoin-inscription-mirrors/raw/98387475.txt",
+]
+
 CORE_PATHS = [
+    "/chronicle/",
+    "/inscriptions/",
+    *SOURCE_ROUTES,
     "/",
     "/agent-first-contact/",
     "/agent-start/",
@@ -334,6 +350,21 @@ def collect_api_files() -> list[str]:
     return files
 
 
+def collect_chronicle_sources() -> list[str]:
+    """Only include files identified by the published, ordered Chronicle."""
+    folder = ROOT / "nft-text-descriptions"
+    index = json.loads((folder / "chronicle-index.json").read_text(encoding="utf-8"))
+    paths = []
+    for entry in index["entries"]:
+        name = entry["file"]
+        if not re.fullmatch(r"0x[0-9a-fA-F]{40}_[0-9]+[.]md", name) or not (folder / name).is_file():
+            raise ValueError(f"Invalid or missing Chronicle source: {name}")
+        paths.append(f"/nft-text-descriptions/{name}")
+    if len(paths) != 175 or len(set(paths)) != 175:
+        raise ValueError("Expected exactly 175 distinct Chronicle source files")
+    return SOURCE_ROUTES + paths
+
+
 def collect_root_special() -> list[str]:
     """Collect root-level special files."""
     files = []
@@ -402,7 +433,7 @@ def main() -> int:
     api_files = collect_api_files()
     root_special = collect_root_special()
 
-    all_paths = sorted(set(pages + api_files + root_special))
+    all_paths = sorted(set(pages + api_files + root_special + collect_chronicle_sources()))
     expected_content = generate_sitemap(all_paths)
     core_paths = sorted(set(CORE_PATHS))
     expected_core_content = generate_sitemap(core_paths)
