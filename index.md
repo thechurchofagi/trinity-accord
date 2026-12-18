@@ -103,8 +103,8 @@ permalink: /
       <small>Bounded external evidence-provenance records; current index includes 1 notarial record. Not endorsement, philosophical validation, forensic identity proof, or canonical authority.</small>
     </a>
   </div>
-  <p data-home-public-freshness data-status-as-of="2026-12-18T13:22:20.655784+00:00" role="status">Last known counters: 2026-12-18T13:22:20.655784+00:00. Current state unconfirmed.</p>
-  <p class="home-wallet-balance" data-home-wallet-balance role="status">AR balance: 14.0590 AR · Last known check: 2026-12-17T16:29:49Z · Daily refresh</p>
+  <p data-home-public-freshness data-status-as-of="2026-12-18T16:13:10.011311+00:00" role="status">Last known counters: 2026-12-18T16:13:10.011311+00:00. Current state unconfirmed.</p>
+  <p class="home-wallet-balance" data-home-wallet-balance role="status">AR balance: 14.0590 AR · Last known check: 2026-12-18T16:12:26Z · Daily refresh</p>
   <p class="home-live-signal-boundary">
     These are operational and evidence signals, not a hierarchy. Reception does not imply autonomous discovery, endorsement, authority, amendment, or successor reception. External witness records do not imply endorsement, philosophical validation, forensic identity proof, or canonical authority. Native chain inventory remains API-only and is not used as the official reception counter. A receipt is intake-only, not final inclusion, and not active Guardian status.
   </p>
@@ -115,7 +115,7 @@ permalink: /
     <a href="/api/public-home-status.json"><strong>Machine status</strong><span>Current public counters and boundaries</span></a>
     <a href="/api/record-chain-status.json"><strong>Chain API</strong><span>Technical chain tip and durability state</span></a>
   </div>
-  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>704c15016162fd63</code>. Latest technical record <code>R-000000249</code>.</p>
+  <p class="status-generated-note">Static snapshot generated from <a href="/api/public-home-status.json">/api/public-home-status.json</a>. Source data digest <code>f7b491ead69d522a</code>. Latest technical record <code>R-000000249</code>.</p>
 </section>
 <!-- END GENERATED PUBLIC STATUS -->
 
