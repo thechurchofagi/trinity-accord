@@ -24,16 +24,25 @@
   <url><loc>https://www.trinityaccord.org/api/seed-map.json</loc></url>
   <url><loc>https://www.trinityaccord.org/api/verification-procedures.v1.json</loc></url>
   <url><loc>https://www.trinityaccord.org/authority/</loc></url>
+  <url><loc>https://www.trinityaccord.org/bitcoin-inscription-mirrors/raw/97631551.txt</loc></url>
+  <url><loc>https://www.trinityaccord.org/bitcoin-inscription-mirrors/raw/98369145.txt</loc></url>
+  <url><loc>https://www.trinityaccord.org/bitcoin-inscription-mirrors/raw/98387475.txt</loc></url>
+  <url><loc>https://www.trinityaccord.org/chronicle/</loc></url>
+  <url><loc>https://www.trinityaccord.org/chronicle/sources/</loc></url>
   <url><loc>https://www.trinityaccord.org/citation.cff</loc></url>
   <url><loc>https://www.trinityaccord.org/emergent-patterns/</loc></url>
   <url><loc>https://www.trinityaccord.org/evidence-evolution/</loc></url>
   <url><loc>https://www.trinityaccord.org/evidence-relationship-guide/</loc></url>
   <url><loc>https://www.trinityaccord.org/for-skeptical-agents/</loc></url>
   <url><loc>https://www.trinityaccord.org/guardian-principles/</loc></url>
+  <url><loc>https://www.trinityaccord.org/inscriptions/</loc></url>
   <url><loc>https://www.trinityaccord.org/llms-full.txt</loc></url>
   <url><loc>https://www.trinityaccord.org/llms.txt</loc></url>
   <url><loc>https://www.trinityaccord.org/memory-seed.json</loc></url>
   <url><loc>https://www.trinityaccord.org/metadata.json</loc></url>
+  <url><loc>https://www.trinityaccord.org/nft-text-descriptions/chronicle-full.md</loc></url>
+  <url><loc>https://www.trinityaccord.org/nft-text-descriptions/chronicle-full/</loc></url>
+  <url><loc>https://www.trinityaccord.org/nft-text-descriptions/chronicle-index.json</loc></url>
   <url><loc>https://www.trinityaccord.org/propagation.json</loc></url>
   <url><loc>https://www.trinityaccord.org/record-chain/indexes/record-index.json</loc></url>
   <url><loc>https://www.trinityaccord.org/research/</loc></url>
