@@ -1,0 +1,30 @@
+{
+  "title": "The Trinity Accord Research Corpus: Public Annotations and Source Index",
+  "edition": "public annotations and source index",
+  "version": "1.0",
+  "creator": "Liu, Hongju",
+  "publication_date": "2026-12-18",
+  "resource_type": "dataset",
+  "open_access": true,
+  "doi": "10.5281/zenodo.25369697",
+  "concept_doi": "10.5281/zenodo.25369696",
+  "record_url": "https://zenodo.org/records/25369697",
+  "source_audit_doi": "10.5281/zenodo.25317834",
+  "file": {
+    "name": "Trinity-Accord-Annotations-v1.0.zip",
+    "bytes": 476469,
+    "sha256": "c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa",
+    "url": "https://zenodo.org/records/25369697/files/Trinity-Accord-Annotations-v1.0.zip"
+  },
+  "license": "CC BY 4.0",
+  "rights_scope": "New annotations only. Linked originals and third-party material retain their own terms.",
+  "full_text_included": false,
+  "source_texts_changed": false,
+  "first_party": true,
+  "ai_assisted": true,
+  "peer_reviewed": false,
+  "github_publication_commit": "66cb0d1d5fb4c420e283725730c3e2c033ce79c3",
+  "anonymous_download_verified": true,
+  "checked_utc": "2026-12-18",
+  "publication_run": "https://github.com/thechurchofagi/trinity-accord/actions/runs/50235801453"
+}

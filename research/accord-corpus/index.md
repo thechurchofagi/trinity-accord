@@ -28,12 +28,17 @@ permalink: /research/accord-corpus/
     "contentSize": "476469 bytes",
     "sha256": "c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa"
   },
-  "license": "https://creativecommons.org/licenses/by/4.0/"
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "identifier": "https://doi.org/10.5281/zenodo.25369697",
+  "sameAs": "https://zenodo.org/records/25369697",
+  "datePublished": "2026-12-18"
 }</script>
 
 # The Trinity Accord Research Corpus
 
 **Public annotations and source index** · Version 1.0 · Hongju Liu · 18 December 2026
+
+[Dataset DOI 10.5281/zenodo.25369697](https://doi.org/10.5281/zenodo.25369697) · [Zenodo record](https://zenodo.org/records/25369697) · [Publication receipt](/research/accord-corpus/publication-record.json)
 
 [Download the dataset (476 kB, ZIP)](/research/accord-corpus/Trinity-Accord-Annotations-v1.0.zip) · [Browse the source directory](/chronicle/sources/) · [Read the source audit](/research/chronicle-source-audit/)
 
@@ -51,6 +56,10 @@ Unzip the download and run `python3 verify.py` from the extracted folder for int
 **ZIP SHA-256**
 
 `c139bfbb17abf3080b6b38ed83872114c052f34c4be4500d4bcf61caf778c0fa`
+
+## How to cite this dataset
+
+Liu, Hongju (2026). *The Trinity Accord Research Corpus: Public Annotations and Source Index* (Version 1.0) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.25369697](https://doi.org/10.5281/zenodo.25369697)
 
 ## Scope and attribution
 
