@@ -37,7 +37,11 @@ def render():
         segment = b"".join(body.splitlines(keepends=True)[lo-1:hi])
         if hashlib.sha256(body).hexdigest()!=d["sha256"] or hashlib.sha256(segment).hexdigest()!=a["sha256"]:
             raise ValueError(key+" source changed")
-        url = d["source_url"]+f"#L{lo}"+(f"-L{hi}" if lo!=hi else "")
+        # On GitHub a rendered Markdown preview has no stable line numbers.
+        base = d["source_url"]
+        if base.endswith(".md"):
+            base += "?plain=1"
+        url = base+f"#L{lo}"+(f"-L{hi}" if lo!=hi else "")
         label = key+f" · L{lo}"+(f"–{hi}" if lo!=hi else "")
         return f'<a class="rg-ref" data-source="{kind}" href="{esc(url)}">{label}</a>'
     out = ["""---
@@ -136,6 +140,12 @@ permalink: /research/accord-corpus/reading/
         for i,url in enumerate(c["references"],1):
             if urlsplit(url).scheme not in ("https","http"):raise ValueError(key)
             links.append(link(url,str(i)+" · "+urlsplit(url).hostname.removeprefix('www.')))
+        if key=="C118-P":
+            # Preserve both historical citations and label the separate reading aid.
+            links.append(link(
+                "https://spaceflightnow.com/2025/05/23/faa-clears-spacex-to-launch-its-9th-starship-super-heavy-rocket-while-flight-8-mishap-investigation-continues/",
+                "Additional report · Spaceflight Now 补充报道"
+            ))
         out.append('<div class="rg-links">'+"".join(links)+'</div></article>')
     out.append('</section>'+back+"""<section id="reuse"><h2>Check and reuse · 复核与取样</h2>""")
     out.append(pair("For independent checks, pair the annotation file with the preserved source snapshot. The sampler keeps repeated content from appearing on both sides of an event-based split. Review translations and partial quotations separately.","可将标注包与原文快照配对，离线核对定位。取样工具按事件分组，隔离跨组完全相同的片段。翻译、近似文本和局部引文仍需另行判断。"))
