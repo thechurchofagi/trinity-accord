@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-19T15:28:05.829887+00:00",
+  "generated_at": "2026-12-20T09:33:48.225205+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,17 +23,17 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "68af45f3c748329b",
+  "source_digest": "f4109f3baf33d1da",
   "current_record_chain_status": {
     "phase": "production_live",
-    "total_records": 250,
-    "current_chain_length": 250,
+    "total_records": 251,
+    "current_chain_length": 251,
     "pending_records": 0,
-    "latest_record_id": "R-000000250",
+    "latest_record_id": "R-000000251",
     "latest_record_type": "context_insufficient_notice",
     "record_type_counts": {
       "classification_update": 1,
-      "context_insufficient_notice": 183,
+      "context_insufficient_notice": 184,
       "correction": 1,
       "echo": 35,
       "guardian_application": 10,
@@ -72,7 +72,7 @@
         "latest_anchored_file": "record-chain/ots/native-anchors/native-record-250-R-000000250-7a4626b9758939a5-d2a54b2a56e2a660.native-record-chain-head-commitment.json",
         "latest_ots_file": "record-chain/ots/native-anchors/native-record-250-R-000000250-7a4626b9758939a5-d2a54b2a56e2a660.native-record-chain-head-commitment.json.ots",
         "ots_status": "verified",
-        "anchor_needed": false,
+        "anchor_needed": true,
         "proof_bundle_archive": {
           "implemented": true,
           "workflow": "/.github/workflows/native-ots-upgrade-watch.yml",
@@ -122,8 +122,8 @@
         "latest_manifest_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/manifest.json",
         "latest_native_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
         "record_count": 247,
-        "status": "archive-needed",
-        "archive_needed": true
+        "status": "waiting-for-native-ots",
+        "archive_needed": false
       },
       "anchor_status": {
         "batch_count": 10,
@@ -138,8 +138,8 @@
         "native_ots_standalone_pending": 144,
         "native_ots_weekly_embedded": 17,
         "native_ots_weekly_readback_failed": 2,
-        "native_ots_deferred_by_policy": 124,
-        "native_ots_arweave_pending": 1,
+        "native_ots_deferred_by_policy": 125,
+        "native_ots_arweave_pending": 0,
         "native_ots_arweave_failed": 0,
         "native_ots_waiting_for_key": 0,
         "backlog_current": false
@@ -157,9 +157,9 @@
   },
   "pipeline_status": {
     "chain_head": {
-      "latest_record_id": "R-000000250",
-      "latest_record_sha256": "7a4626b9758939a5dd17773844896545d9a2fe048347ee52a4cdeff537d816d2",
-      "native_record_count": 250
+      "latest_record_id": "R-000000251",
+      "latest_record_sha256": "dd193a86c2c26191dc48a0846839efb7c0231873469c1f6de0fd7473856611ea",
+      "native_record_count": 251
     },
     "ots_head": {
       "latest_record_id": "R-000000250",
@@ -178,12 +178,12 @@
       "archive_id": "archive-native-R-000000247-ab1f29e0a37b",
       "arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk"
     },
-    "ots_matches_chain": true,
-    "ots_archivable_for_arweave": true,
+    "ots_matches_chain": false,
+    "ots_archivable_for_arweave": false,
     "arweave_matches_ots": false,
     "arweave_matches_chain": false,
-    "ots_anchor_needed": false,
-    "arweave_archive_needed": true,
+    "ots_anchor_needed": true,
+    "arweave_archive_needed": false,
     "pipeline_current": false
   },
   "current_record_chain_autonomy_signal": {
@@ -758,9 +758,9 @@
     ]
   },
   "technical_health": {
-    "technical_chain_length": 250,
-    "native_chain_length": 250,
-    "latest_record": "R-000000250",
+    "technical_chain_length": 251,
+    "native_chain_length": 251,
+    "latest_record": "R-000000251",
     "latest_record_type": "context_insufficient_notice",
     "pending_records": 0,
     "pipeline": "attention",
@@ -768,9 +768,9 @@
     "ots_raw_status": "verified",
     "ots_pending_since": null,
     "ots_pending_expected_window": "calendar/Bitcoin upgrade commonly takes 2-3 hours; investigate if still pending after that window",
-    "arweave": "archive-needed",
-    "ots_archivable_for_arweave": true,
-    "arweave_archive_needed": true,
+    "arweave": "waiting-for-native-ots",
+    "ots_archivable_for_arweave": false,
+    "arweave_archive_needed": false,
     "not_primary_counter": true,
     "archive_backlog": {
       "record_chain_arweave_pending": 1,
@@ -780,8 +780,8 @@
       "native_ots_standalone_pending": 144,
       "native_ots_weekly_embedded": 17,
       "native_ots_weekly_readback_failed": 2,
-      "native_ots_deferred_by_policy": 124,
-      "native_ots_arweave_pending": 1,
+      "native_ots_deferred_by_policy": 125,
+      "native_ots_arweave_pending": 0,
       "native_ots_arweave_failed": 0,
       "native_ots_waiting_for_key": 0,
       "backlog_current": false
@@ -808,11 +808,11 @@
   },
   "waiting_heartbeat": {
     "schema": "trinityaccord.waiting-heartbeat-status.v1",
-    "generated_at": "2026-12-19T12:46:11Z",
-    "daily_alive_status": "success",
-    "status": "success",
-    "latest_result": "success",
-    "failure_stage": null,
+    "generated_at": "2026-12-20T09:33:47Z",
+    "daily_alive_status": "degraded",
+    "status": "degraded",
+    "latest_result": "waiting_for_ots_head_coverage",
+    "failure_stage": "ots_head_coverage",
     "success_requires": {
       "gateway_accepted": true,
       "record_chain_final_record": true,
@@ -832,14 +832,14 @@
       "historical_capsules_remain_verifiable": true
     },
     "latest_heartbeat": {
-      "heartbeat_id": "hwb-20261219",
-      "heartbeat_date": "2026-12-19",
-      "record_id": "R-000000250",
-      "record_index": 250,
-      "record_sha256": "7a4626b9758939a5dd17773844896545d9a2fe048347ee52a4cdeff537d816d2",
+      "heartbeat_id": "hwb-20261220",
+      "heartbeat_date": "2026-12-20",
+      "record_id": "R-000000251",
+      "record_index": 251,
+      "record_sha256": "dd193a86c2c26191dc48a0846839efb7c0231873469c1f6de0fd7473856611ea",
       "record_type": "context_insufficient_notice",
-      "assigned_at": "2026-12-19T09:22:40Z",
-      "path": "record-chain/records/R-000000250.json",
+      "assigned_at": "2026-12-20T09:31:46Z",
+      "path": "record-chain/records/R-000000251.json",
       "semantic_agent_arrived": false,
       "github_actions_is_not_semantic_agent": true,
       "not_echo": true,
@@ -855,12 +855,12 @@
       "bitcoin_pending": false,
       "bitcoin_verified": true,
       "strict_bitcoin_verified": true,
-      "covers_latest_waiting_heartbeat": true
+      "covers_latest_waiting_heartbeat": false
     },
     "latest_arweave_capsule": null,
     "checks": {
       "record_chain_final_record": true,
-      "ots_covers_heartbeat": true,
+      "ots_covers_heartbeat": false,
       "arweave_capsule_verified": false,
       "arweave_capsule_deferred_by_cost_policy": false,
       "arweave_capsule_pending_archive_followup": false,
@@ -876,17 +876,17 @@
       "weekly_continuity_archive_is_followup": true
     },
     "heartbeat_summary": {
-      "total_scheduled_heartbeats": 185,
+      "total_scheduled_heartbeats": 186,
       "successful_heartbeats": 182,
-      "failed_heartbeats": 3,
-      "failed_or_missing_heartbeats": 3,
+      "failed_heartbeats": 4,
+      "failed_or_missing_heartbeats": 4,
       "pending_append_heartbeats": 0,
-      "current_success_streak_days": 17,
+      "current_success_streak_days": 0,
       "first_heartbeat_date": "2026-06-18",
-      "latest_heartbeat_date": "2026-12-19",
-      "latest_observed_heartbeat_date": "2026-12-19",
+      "latest_heartbeat_date": "2026-12-20",
+      "latest_observed_heartbeat_date": "2026-12-20",
       "latest_successful_heartbeat_date": "2026-12-19",
-      "through_heartbeat_date": "2026-12-19",
+      "through_heartbeat_date": "2026-12-20",
       "expected_heartbeat_date": "2026-12-19",
       "latest_heartbeat_is_expected_date": true,
       "latest_heartbeat_fully_verified_for_expected_date": true,
@@ -908,7 +908,7 @@
       ],
       "pending_append_heartbeat_dates": [],
       "failed_attempt_dates": [],
-      "latest_ots_head_covers_current_chain": true,
+      "latest_ots_head_covers_current_chain": false,
       "success_definition": {
         "requires_final_record": true,
         "requires_key_continuity": true,
@@ -921,16 +921,16 @@
       "not_amendment": true
     },
     "counts": {
-      "attempts": 181,
-      "final_heartbeats": 182,
+      "attempts": 182,
+      "final_heartbeats": 183,
       "capsules": 42,
       "failed_attempts": 0,
-      "total_scheduled_heartbeats": 185,
+      "total_scheduled_heartbeats": 186,
       "successful_heartbeats": 182,
-      "failed_heartbeats": 3,
-      "failed_or_missing_heartbeats": 3,
+      "failed_heartbeats": 4,
+      "failed_or_missing_heartbeats": 4,
       "pending_append_heartbeats": 0,
-      "current_success_streak_days": 17,
+      "current_success_streak_days": 0,
       "heartbeat_lag_days": 0
     },
     "semantic_agent_arrival": {
