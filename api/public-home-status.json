@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-20T09:36:14.857854+00:00",
+  "generated_at": "2026-12-20T10:53:38.458786+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,7 +23,7 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "457447ea31377533",
+  "source_digest": "8c09c1e350267cc9",
   "current_record_chain_status": {
     "phase": "production_live",
     "total_records": 251,
@@ -808,7 +808,7 @@
   },
   "waiting_heartbeat": {
     "schema": "trinityaccord.waiting-heartbeat-status.v1",
-    "generated_at": "2026-12-20T09:36:14Z",
+    "generated_at": "2026-12-20T10:53:38Z",
     "daily_alive_status": "success",
     "status": "success",
     "latest_result": "success",
@@ -867,7 +867,7 @@
       "waiting_heartbeat_key_continuity_ok": true,
       "expected_waiting_heartbeat_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30",
       "actual_waiting_heartbeat_public_key_sha256": "d1dabed936ba60980b51032bee61f61678421da4430558380bd44f90d06c9a30",
-      "expected_heartbeat_date": "2026-12-19",
+      "expected_heartbeat_date": "2026-12-20",
       "heartbeat_lag_days": 0,
       "latest_heartbeat_is_expected_date": true,
       "latest_heartbeat_fully_verified_for_expected_date": true,
@@ -887,7 +887,7 @@
       "latest_observed_heartbeat_date": "2026-12-20",
       "latest_successful_heartbeat_date": "2026-12-20",
       "through_heartbeat_date": "2026-12-20",
-      "expected_heartbeat_date": "2026-12-19",
+      "expected_heartbeat_date": "2026-12-20",
       "latest_heartbeat_is_expected_date": true,
       "latest_heartbeat_fully_verified_for_expected_date": true,
       "expected_heartbeat_pending_append": false,
