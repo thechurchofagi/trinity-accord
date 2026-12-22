@@ -1,27 +1,27 @@
 {
   "schema": "trinityaccord.record-chain-arweave-backlog.v1",
-  "updated_at": "2026-12-21T16:11:46Z",
+  "updated_at": "2026-12-22T14:37:44Z",
   "items": [
     {
-      "key": "612ccdc90728bb70276b7f288504e6d97fbb47878f8f6372d28cf210aff7c584",
+      "key": "426cc36f817083757e8264500829bc34bc904a7066c7920dbe4d5ef42eea0642",
       "kind": "record_chain_arweave",
-      "archive_status": "pending_upload",
-      "latest_record_id": "R-000000252",
-      "latest_record_sha256": "4c3b04b04a6da46409bac45fb90c643b5ebd76cddc713a6cbb61e23aa080199f",
-      "native_record_count": 252,
+      "archive_status": "waiting_for_ots_upgrade",
+      "latest_record_id": "R-000000253",
+      "latest_record_sha256": "a476485adefe447eee7725d9f92dc35cf63a140bbc99cd8818baa317902e5790",
+      "native_record_count": 253,
       "tx_id": null,
       "retry_count": 0,
       "last_attempt_at": null,
       "last_error": null,
-      "next_action": "upload_record_chain_archive"
+      "next_action": "wait_for_native_ots_upgrade"
     }
   ],
   "summary": {
-    "pending_upload_count": 1,
+    "pending_upload_count": 0,
     "failed_upload_count": 0,
     "readback_failed_count": 0,
     "waiting_for_key_count": 0,
-    "waiting_for_ots_upgrade_count": 0,
+    "waiting_for_ots_upgrade_count": 1,
     "archived_count": 0,
     "backlog_current": false
   },
