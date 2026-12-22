@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.waiting-heartbeat-status.v1",
-  "generated_at": "2026-12-22T11:50:27Z",
+  "generated_at": "2026-12-22T14:39:24Z",
   "daily_alive_status": "success",
   "status": "success",
   "latest_result": "success",
@@ -43,10 +43,10 @@
     "latest_record_id": "R-000000253",
     "latest_record_sha256": "a476485adefe447eee7725d9f92dc35cf63a140bbc99cd8818baa317902e5790",
     "native_record_count": 253,
-    "ots_status": "pending",
+    "ots_status": "upgraded",
     "bitcoin_pending": true,
     "bitcoin_verified": false,
-    "strict_bitcoin_verified": null,
+    "strict_bitcoin_verified": false,
     "covers_latest_waiting_heartbeat": true
   },
   "latest_arweave_capsule": null,
