@@ -21,8 +21,8 @@
       "latest_manifest_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/manifest.json",
       "latest_native_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
       "record_count": 247,
-      "status": "archive-needed",
-      "archive_needed": true
+      "status": "waiting-for-native-ots",
+      "archive_needed": false
     },
     "batch_manifests": {
       "automated_workflow": "/.github/workflows/record-chain-anchor.yml",
@@ -48,7 +48,7 @@
       "latest_anchored_file": "record-chain/ots/native-anchors/native-record-252-R-000000252-4c3b04b04a6da464-b8e45ce2c2912cc2.native-record-chain-head-commitment.json",
       "latest_ots_file": "record-chain/ots/native-anchors/native-record-252-R-000000252-4c3b04b04a6da464-b8e45ce2c2912cc2.native-record-chain-head-commitment.json.ots",
       "ots_status": "verified",
-      "anchor_needed": false,
+      "anchor_needed": true,
       "proof_bundle_archive": {
         "implemented": true,
         "workflow": "/.github/workflows/native-ots-upgrade-watch.yml",
@@ -108,7 +108,7 @@
     "legacy_jsonl_height": 15,
     "main_chain_jsonl_is_legacy_view": true,
     "main_chain_jsonl_is_not_current_native_head_source": true,
-    "native_record_count": 252,
+    "native_record_count": 253,
     "status": "non_blocking_post_m9_maintenance"
   },
   "ots_stamp_storage": "record-chain/ots-stamps/",
@@ -148,11 +148,11 @@
   "post_m9_status": {
     "m9_archive_status": "backlog",
     "m9_arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
-    "m9_latest_record_id": "R-000000252",
-    "m9_native_record_count": 252,
+    "m9_latest_record_id": "R-000000253",
+    "m9_native_record_count": 253,
     "m9_ots_status": "verified-bitcoin",
     "m9_status": "backlog",
-    "m9_latest_record_sha256": "4c3b04b04a6da46409bac45fb90c643b5ebd76cddc713a6cbb61e23aa080199f",
+    "m9_latest_record_sha256": "a476485adefe447eee7725d9f92dc35cf63a140bbc99cd8818baa317902e5790",
     "m9_arweave_archive_id": "archive-native-R-000000247-ab1f29e0a37b",
     "m9_arweave_manifest_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/manifest.json"
   },
@@ -227,30 +227,30 @@
     "chain_integrity_status": "healthy",
     "chain_type": "append_only_native_record_chain",
     "correction_policy": "later_records_may_correct_earlier_records",
-    "current_chain_length": 252,
+    "current_chain_length": 253,
     "hash_algorithm": "sha256",
     "immutability_policy": "append_only_no_deletion_no_mutation",
-    "last_integrity_check_at": "2026-12-21T10:48:27Z",
-    "latest_record_created_at": "2026-12-21T10:47:24.650Z",
-    "latest_record_id": "R-000000252",
-    "latest_record_index": 252,
-    "latest_record_sha256": "4c3b04b04a6da46409bac45fb90c643b5ebd76cddc713a6cbb61e23aa080199f",
+    "last_integrity_check_at": "2026-12-22T10:25:37Z",
+    "latest_record_created_at": "2026-12-22T10:24:53.795Z",
+    "latest_record_id": "R-000000253",
+    "latest_record_index": 253,
+    "latest_record_sha256": "a476485adefe447eee7725d9f92dc35cf63a140bbc99cd8818baa317902e5790",
     "latest_record_type": "context_insufficient_notice",
     "legacy_main_chain_jsonl_is_not_current_source": true,
-    "native_record_count": 252,
+    "native_record_count": 253,
     "record_index": "record-chain/indexes/record-index.json",
     "source_of_current_head": "record-chain/chain-tip.json",
     "latest_batch_id": "batch-000010",
     "latest_batch_manifest_sha256": "1f08fac86d5d211c1951ba3e9c33c74d2142e5c362f60294bed7a538da160a17",
     "last_integrity_check_at_semantics": "deterministic lower bound from the latest verified record timestamp; the publication workflow runs a full chain verification immediately before generation",
-    "integrity_verified_through_record_id": "R-000000252",
-    "integrity_verified_through_record_index": 252,
-    "integrity_verified_through_record_sha256": "4c3b04b04a6da46409bac45fb90c643b5ebd76cddc713a6cbb61e23aa080199f"
+    "integrity_verified_through_record_id": "R-000000253",
+    "integrity_verified_through_record_index": 253,
+    "integrity_verified_through_record_sha256": "a476485adefe447eee7725d9f92dc35cf63a140bbc99cd8818baa317902e5790"
   },
   "record_type_counts": {
     "batch_anchor": 0,
     "classification_update": 1,
-    "context_insufficient_notice": 185,
+    "context_insufficient_notice": 186,
     "correction": 1,
     "echo": 35,
     "guardian_application": 10,
@@ -306,14 +306,14 @@
     }
   },
   "schema": "trinityaccord.record-chain-status.v1",
-  "source_digest": "4c3b04b04a6da464",
+  "source_digest": "a476485adefe447e",
   "status": "production_live",
-  "updated_at": "2026-12-21T10:47:24.650Z",
+  "updated_at": "2026-12-22T10:24:53.795Z",
   "pipeline_status": {
     "chain_head": {
-      "latest_record_id": "R-000000252",
-      "latest_record_sha256": "4c3b04b04a6da46409bac45fb90c643b5ebd76cddc713a6cbb61e23aa080199f",
-      "native_record_count": 252
+      "latest_record_id": "R-000000253",
+      "latest_record_sha256": "a476485adefe447eee7725d9f92dc35cf63a140bbc99cd8818baa317902e5790",
+      "native_record_count": 253
     },
     "ots_head": {
       "latest_record_id": "R-000000252",
@@ -332,12 +332,12 @@
       "archive_id": "archive-native-R-000000247-ab1f29e0a37b",
       "arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk"
     },
-    "ots_matches_chain": true,
-    "ots_archivable_for_arweave": true,
+    "ots_matches_chain": false,
+    "ots_archivable_for_arweave": false,
     "arweave_matches_ots": false,
     "arweave_matches_chain": false,
-    "ots_anchor_needed": false,
-    "arweave_archive_needed": true,
+    "ots_anchor_needed": true,
+    "arweave_archive_needed": false,
     "pipeline_current": false
   },
   "archive_backlog": {
@@ -348,8 +348,8 @@
     "native_ots_standalone_pending": 146,
     "native_ots_weekly_embedded": 17,
     "native_ots_weekly_readback_failed": 2,
-    "native_ots_deferred_by_policy": 126,
-    "native_ots_arweave_pending": 1,
+    "native_ots_deferred_by_policy": 127,
+    "native_ots_arweave_pending": 0,
     "native_ots_arweave_failed": 0,
     "native_ots_waiting_for_key": 0,
     "backlog_current": false
@@ -393,7 +393,7 @@
     "active_guardian_status_is_not_successor_reception": true,
     "active_guardian_status_is_not_amendment": true
   },
-  "total_records": 252,
-  "committed_records": 252,
+  "total_records": 253,
+  "committed_records": 253,
   "pending_records": 0
 }
