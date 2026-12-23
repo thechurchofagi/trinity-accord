@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-23T14:21:54.276435+00:00",
+  "generated_at": "2026-12-23T14:56:50.974259+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,7 +23,7 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "a7c4f6f8162cb4db",
+  "source_digest": "1218c0be7108dd07",
   "current_record_chain_status": {
     "phase": "production_live",
     "total_records": 254,
@@ -110,20 +110,20 @@
         "default_mode": "dry-run",
         "implemented": true,
         "index_api": "/api/record-chain-arweave-index.json",
-        "latest_arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
-        "latest_native_record_id": "R-000000247",
-        "live_archive_count": 73,
+        "latest_arweave_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c",
+        "latest_native_record_id": "R-000000254",
+        "live_archive_count": 74,
         "live_upload_enabled": true,
         "live_upload_implemented": true,
-        "native_record_count": 247,
+        "native_record_count": 254,
         "source_type": "native-record-chain",
         "workflow": "/.github/workflows/record-chain-arweave-archive.yml",
-        "latest_archive_id": "archive-native-R-000000247-ab1f29e0a37b",
-        "latest_manifest_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/manifest.json",
-        "latest_native_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
-        "record_count": 247,
-        "status": "archive-needed",
-        "archive_needed": true
+        "latest_archive_id": "archive-native-R-000000254-b1d1f215298e",
+        "latest_manifest_path": "record-chain/arweave-archives/archive-native-R-000000254-b1d1f215298e/manifest.json",
+        "latest_native_record_sha256": "547770543d36a63c9365c277a6ab830caa3dd3f16702a97d9a16d86fed9ad695",
+        "record_count": 254,
+        "status": "current",
+        "archive_needed": false
       },
       "anchor_status": {
         "batch_count": 10,
@@ -131,15 +131,15 @@
         "unstamped_batch_count": 0
       },
       "archive_backlog": {
-        "record_chain_arweave_pending": 1,
+        "record_chain_arweave_pending": 0,
         "record_chain_arweave_failed": 0,
         "record_chain_arweave_waiting_for_key": 0,
         "native_ots_upgrade_pending": 0,
         "native_ots_standalone_pending": 148,
-        "native_ots_weekly_embedded": 17,
+        "native_ots_weekly_embedded": 18,
         "native_ots_weekly_readback_failed": 2,
         "native_ots_deferred_by_policy": 128,
-        "native_ots_arweave_pending": 1,
+        "native_ots_arweave_pending": 0,
         "native_ots_arweave_failed": 0,
         "native_ots_waiting_for_key": 0,
         "backlog_current": false
@@ -148,9 +148,9 @@
         "current_upload_mode": "live",
         "live_upload_enabled": true,
         "live_upload_implemented": true,
-        "archive_count": 82,
-        "latest_arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
-        "live_archive_count": 73,
+        "archive_count": 83,
+        "latest_arweave_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c",
+        "live_archive_count": 74,
         "arweave_wallet_address_sha256": "e713712111fc5eaa71d4bbb0d1357f5c6e58acd40202f2c542a6176387c1623e"
       }
     }
@@ -172,19 +172,19 @@
       "strict_bitcoin_verified": true
     },
     "arweave_head": {
-      "latest_record_id": "R-000000247",
-      "latest_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
-      "native_record_count": 247,
-      "archive_id": "archive-native-R-000000247-ab1f29e0a37b",
-      "arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk"
+      "latest_record_id": "R-000000254",
+      "latest_record_sha256": "547770543d36a63c9365c277a6ab830caa3dd3f16702a97d9a16d86fed9ad695",
+      "native_record_count": 254,
+      "archive_id": "archive-native-R-000000254-b1d1f215298e",
+      "arweave_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c"
     },
     "ots_matches_chain": true,
     "ots_archivable_for_arweave": true,
-    "arweave_matches_ots": false,
-    "arweave_matches_chain": false,
+    "arweave_matches_ots": true,
+    "arweave_matches_chain": true,
     "ots_anchor_needed": false,
-    "arweave_archive_needed": true,
-    "pipeline_current": false
+    "arweave_archive_needed": false,
+    "pipeline_current": true
   },
   "current_record_chain_autonomy_signal": {
     "scope": "current_record_chain_only",
@@ -763,32 +763,32 @@
     "latest_record": "R-000000254",
     "latest_record_type": "context_insufficient_notice",
     "pending_records": 0,
-    "pipeline": "attention",
+    "pipeline": "current",
     "ots": "verified",
     "ots_raw_status": "verified",
     "ots_pending_since": null,
     "ots_pending_expected_window": "calendar/Bitcoin upgrade commonly takes 2-3 hours; investigate if still pending after that window",
-    "arweave": "archive-needed",
+    "arweave": "current",
     "ots_archivable_for_arweave": true,
-    "arweave_archive_needed": true,
+    "arweave_archive_needed": false,
     "not_primary_counter": true,
     "archive_backlog": {
-      "record_chain_arweave_pending": 1,
+      "record_chain_arweave_pending": 0,
       "record_chain_arweave_failed": 0,
       "record_chain_arweave_waiting_for_key": 0,
       "native_ots_upgrade_pending": 0,
       "native_ots_standalone_pending": 148,
-      "native_ots_weekly_embedded": 17,
+      "native_ots_weekly_embedded": 18,
       "native_ots_weekly_readback_failed": 2,
       "native_ots_deferred_by_policy": 128,
-      "native_ots_arweave_pending": 1,
+      "native_ots_arweave_pending": 0,
       "native_ots_arweave_failed": 0,
       "native_ots_waiting_for_key": 0,
       "backlog_current": false
     },
     "arweave_wallet": {
       "currency": "AR",
-      "total_spent_ar": "0.992431358243",
+      "total_spent_ar": "0.995258372265",
       "balance_known": true,
       "balance_ar": "14.058979843064",
       "low_balance": false,
@@ -798,8 +798,8 @@
   "arweave_archive_status": {
     "mode": "live",
     "live_upload_implemented": true,
-    "live_archive_count": 73,
-    "latest_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
+    "live_archive_count": 74,
+    "latest_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c",
     "wallet_address_sha256": "e713712111fc5eaa71d4bbb0d1357f5c6e58acd40202f2c542a6176387c1623e",
     "boundary": {
       "mirror_only": true,

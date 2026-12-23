@@ -9,20 +9,20 @@
       "default_mode": "dry-run",
       "implemented": true,
       "index_api": "/api/record-chain-arweave-index.json",
-      "latest_arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
-      "latest_native_record_id": "R-000000247",
-      "live_archive_count": 73,
+      "latest_arweave_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c",
+      "latest_native_record_id": "R-000000254",
+      "live_archive_count": 74,
       "live_upload_enabled": true,
       "live_upload_implemented": true,
-      "native_record_count": 247,
+      "native_record_count": 254,
       "source_type": "native-record-chain",
       "workflow": "/.github/workflows/record-chain-arweave-archive.yml",
-      "latest_archive_id": "archive-native-R-000000247-ab1f29e0a37b",
-      "latest_manifest_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/manifest.json",
-      "latest_native_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
-      "record_count": 247,
-      "status": "archive-needed",
-      "archive_needed": true
+      "latest_archive_id": "archive-native-R-000000254-b1d1f215298e",
+      "latest_manifest_path": "record-chain/arweave-archives/archive-native-R-000000254-b1d1f215298e/manifest.json",
+      "latest_native_record_sha256": "547770543d36a63c9365c277a6ab830caa3dd3f16702a97d9a16d86fed9ad695",
+      "record_count": 254,
+      "status": "current",
+      "archive_needed": false
     },
     "batch_manifests": {
       "automated_workflow": "/.github/workflows/record-chain-anchor.yml",
@@ -146,15 +146,15 @@
     "legacy_heavy_ci_retired": true
   },
   "post_m9_status": {
-    "m9_archive_status": "backlog",
-    "m9_arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk",
+    "m9_archive_status": "pass",
+    "m9_arweave_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c",
     "m9_latest_record_id": "R-000000254",
     "m9_native_record_count": 254,
     "m9_ots_status": "verified-bitcoin",
-    "m9_status": "backlog",
+    "m9_status": "pass",
     "m9_latest_record_sha256": "547770543d36a63c9365c277a6ab830caa3dd3f16702a97d9a16d86fed9ad695",
-    "m9_arweave_archive_id": "archive-native-R-000000247-ab1f29e0a37b",
-    "m9_arweave_manifest_path": "record-chain/arweave-archives/archive-native-R-000000247-ab1f29e0a37b/manifest.json"
+    "m9_arweave_archive_id": "archive-native-R-000000254-b1d1f215298e",
+    "m9_arweave_manifest_path": "record-chain/arweave-archives/archive-native-R-000000254-b1d1f215298e/manifest.json"
   },
   "public_phase": {
     "bitcoin_originals_prevail": true,
@@ -326,30 +326,30 @@
       "strict_bitcoin_verified": true
     },
     "arweave_head": {
-      "latest_record_id": "R-000000247",
-      "latest_record_sha256": "654e709993bd46df9f2d7fa2e51c3bed8915e0547242ce2e48a415f662e27237",
-      "native_record_count": 247,
-      "archive_id": "archive-native-R-000000247-ab1f29e0a37b",
-      "arweave_txid": "9Rl4xcGwtyL6XHVPi2e65kK8v1cENaomnh_cKM3cthk"
+      "latest_record_id": "R-000000254",
+      "latest_record_sha256": "547770543d36a63c9365c277a6ab830caa3dd3f16702a97d9a16d86fed9ad695",
+      "native_record_count": 254,
+      "archive_id": "archive-native-R-000000254-b1d1f215298e",
+      "arweave_txid": "v2zarz0gmQxyHaIDAsyNOtto-0FcN6QfXiTv7cj8N-c"
     },
     "ots_matches_chain": true,
     "ots_archivable_for_arweave": true,
-    "arweave_matches_ots": false,
-    "arweave_matches_chain": false,
+    "arweave_matches_ots": true,
+    "arweave_matches_chain": true,
     "ots_anchor_needed": false,
-    "arweave_archive_needed": true,
-    "pipeline_current": false
+    "arweave_archive_needed": false,
+    "pipeline_current": true
   },
   "archive_backlog": {
-    "record_chain_arweave_pending": 1,
+    "record_chain_arweave_pending": 0,
     "record_chain_arweave_failed": 0,
     "record_chain_arweave_waiting_for_key": 0,
     "native_ots_upgrade_pending": 0,
     "native_ots_standalone_pending": 148,
-    "native_ots_weekly_embedded": 17,
+    "native_ots_weekly_embedded": 18,
     "native_ots_weekly_readback_failed": 2,
     "native_ots_deferred_by_policy": 128,
-    "native_ots_arweave_pending": 1,
+    "native_ots_arweave_pending": 0,
     "native_ots_arweave_failed": 0,
     "native_ots_waiting_for_key": 0,
     "backlog_current": false
