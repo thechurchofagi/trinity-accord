@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.public-home-status.v3",
-  "generated_at": "2026-12-23T14:56:50.974259+00:00",
+  "generated_at": "2026-12-23T17:13:32.544897+00:00",
   "generated_from": [
     "/api/record-chain-status.json",
     "/api/record-chain-anchor-status.json",
@@ -23,7 +23,7 @@
     "/api/agent-declared-verification-index.json",
     "/api/waiting-heartbeat-status.json"
   ],
-  "source_digest": "1218c0be7108dd07",
+  "source_digest": "ce76f5258eb0e8cf",
   "current_record_chain_status": {
     "phase": "production_live",
     "total_records": 254,
@@ -790,7 +790,7 @@
       "currency": "AR",
       "total_spent_ar": "0.995258372265",
       "balance_known": true,
-      "balance_ar": "14.058979843064",
+      "balance_ar": "14.056152829042",
       "low_balance": false,
       "needs_recharge": false
     }
