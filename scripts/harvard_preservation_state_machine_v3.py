@@ -243,15 +243,15 @@ def write_v10_record(
 
 
 def run_v3(output_dir: Path, state_path: Path) -> int:
-    token = os.environ.get("HD_API_TOKEN", "").strip()
-    if not token:
-        raise impl.StateMachineError("HD_API_TOKEN is missing")
-
     previous = load_previous_state(state_path)
+    completed = (previous or {}).get("status") == "complete"
+    token = None if completed else os.environ.get("HD_API_TOKEN", "").strip()
+    if not completed and not token:
+        raise impl.StateMachineError("HD_API_TOKEN is missing")
 
     with httpx.Client(
         headers={"User-Agent": impl.USER_AGENT},
-        follow_redirects=True,
+        follow_redirects=False,
         timeout=httpx.Timeout(120.0, read=300.0),
     ) as client:
         data = impl.get_dataset(client, token)
@@ -289,6 +289,9 @@ def run_v3(output_dir: Path, state_path: Path) -> int:
                 "v1.0-only policy forbids creating or continuing a v1.1 mutation"
             )
 
+        if completed and state != "RELEASED":
+            raise impl.StateMachineError("completed Harvard v1.0 is no longer RELEASED")
+
         if state == "RELEASED":
             if can_short_circuit_complete(
                 previous,
@@ -305,11 +308,13 @@ def run_v3(output_dir: Path, state_path: Path) -> int:
                 )
                 return 0
 
-        if state != "DRAFT":
             # Any mismatch in the completion guard deliberately falls back to a
             # fresh full public-byte readback. The underlying implementation marks
             # the released v1.0 complete without uploading anything to Harvard.
-            return ORIGINAL_RUN(output_dir, state_path)
+            return ORIGINAL_RUN(output_dir, state_path, public_only=True)
+
+        if state != "DRAFT" or not token:
+            raise impl.StateMachineError(f"unsupported Harvard versionState={state!r}")
 
         record = impl.base_state(dataset_id, version)
         record["archive_file_id"] = archive_file_id
