@@ -1,6 +1,6 @@
 {
   "anchored_file_sha256": "1221bc8882b2f43e64e754ce5e6ffb66238fd0fb8ceac14e72b642c1930bb857",
-  "bitcoin_pending": true,
+  "bitcoin_pending": false,
   "bitcoin_verified": false,
   "chain_id": "trinity-accord-public-reception-ledger",
   "created_at": "2026-12-28T11:49:17Z",
@@ -14,7 +14,7 @@
   "latest_record_sha256": "5f3b4e8468d3925a2d242a9f3a713879476b04004528d257f9701d3bea58ecde",
   "legacy_main_chain_jsonl_is_not_source": true,
   "native_record_count": 259,
-  "ots_status": "pending",
+  "ots_status": "upgraded",
   "record_coverage": {
     "first_record_id": "R-000000001",
     "last_record_id": "R-000000259",
@@ -26,5 +26,7 @@
   "schema": "trinityaccord.native-record-chain-ots-latest.v1",
   "semantics": "Latest native OTS anchor for the native Record-Chain head commitment snapshot.",
   "source_semantics": "native_chain_tip_records_indexes_batches.v1",
-  "updated_at": "2026-12-28T11:49:17Z"
+  "updated_at": "2026-12-28T17:16:03Z",
+  "bitcoin_attestation_embedded": true,
+  "strict_bitcoin_verified": false
 }
