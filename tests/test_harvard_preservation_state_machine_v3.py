@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import httpx
 import pytest
 
 
@@ -249,15 +250,97 @@ def test_complete_guard_mismatch_falls_back_to_full_verification(
         "get_dataset",
         lambda *_args: dataset(state="RELEASED"),
     )
-    fallbacks: list[tuple[Path, Path]] = []
+    fallbacks: list[tuple[Path, Path, bool]] = []
     monkeypatch.setattr(
         v3,
         "ORIGINAL_RUN",
-        lambda output, state: fallbacks.append((output, state)) or 0,
+        lambda output, state, *, public_only: fallbacks.append((output, state, public_only)) or 0,
     )
 
     assert v3.run_v3(tmp_path / "out", state_path) == 0
-    assert fallbacks == [(tmp_path / "out", state_path)]
+    assert fallbacks == [(tmp_path / "out", state_path, True)]
+
+
+@pytest.mark.parametrize("with_token", [False, True])
+def test_complete_uses_public_metadata_even_when_a_token_is_available(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, with_token: bool
+) -> None:
+    if with_token:
+        monkeypatch.setenv("HD_API_TOKEN", "unused")
+    else:
+        monkeypatch.delenv("HD_API_TOKEN", raising=False)
+    path = tmp_path / "state.json"
+    write_state(path, completed_state())
+    before = path.read_bytes()
+    requests = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        assert request.method == "GET"
+        assert request.url.params["persistentId"] == impl.PID
+        assert "X-Dataverse-key" not in request.headers
+        return httpx.Response(200, json={"status": "OK", "data": dataset(state="RELEASED")})
+
+    transport = httpx.MockTransport(respond)
+    client = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(transport=transport, **kw))
+    assert v3.run_v3(tmp_path, path) == 0
+    assert len(requests) == 1 and path.read_bytes() == before
+
+
+@pytest.mark.parametrize("status", [302, 403, 504, 200])
+def test_unavailable_metadata_never_follows_redirect_or_reports_success(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, status: int
+) -> None:
+    monkeypatch.setenv("HD_API_TOKEN", "unused")
+    path = tmp_path / "state.json"
+    write_state(path, completed_state())
+    before = path.read_bytes()
+    requests = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(status, text="<html>Unavailable</html>", headers={
+            "Content-Type": "text/html", "Location": "https://support.dataverse.harvard.edu/status",
+        })
+
+    transport = httpx.MockTransport(respond)
+    client = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(transport=transport, **kw))
+    with pytest.raises(impl.StateMachineError, match="live metadata unavailable"):
+        v3.run_v3(tmp_path, path)
+    assert len(requests) == 1 and path.read_bytes() == before
+
+
+def test_an_authenticated_lookup_stops_at_the_first_redirect() -> None:
+    def respond(request: httpx.Request) -> httpx.Response:
+        assert request.url.host == "dataverse.harvard.edu"
+        assert request.headers["X-Dataverse-key"] == "fixture"
+        return httpx.Response(302, headers={"Location": "https://support.dataverse.harvard.edu/status"})
+
+    with httpx.Client(transport=httpx.MockTransport(respond), follow_redirects=True) as client:
+        with pytest.raises(impl.StateMachineError, match="HTTP 302"):
+            impl.get_dataset(client, "fixture")
+
+
+def test_public_fallback_cannot_resubmit_if_release_becomes_draft(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    install_client(monkeypatch)
+    previous = completed_state()
+    previous["public_readback_sha256"] = "0" * 64
+    path = tmp_path / "state.json"
+    write_state(path, previous)
+    observations = iter([dataset(state="RELEASED"), dataset()])
+
+    def lookup(_client: object, token: str | None) -> dict[str, object]:
+        assert token is None
+        return next(observations)
+
+    monkeypatch.setattr(impl, "get_dataset", lookup)
+    with pytest.raises(impl.StateMachineError, match="cannot advance"):
+        v3.run_v3(tmp_path, path)
+    assert json.loads(path.read_text()) == previous
 
 
 def test_released_v10_public_readback_completes_without_harvard_mutation(

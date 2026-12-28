@@ -97,13 +97,20 @@ def require(response: httpx.Response, allowed: tuple[int, ...], label: str) -> N
         raise StateMachineError(f"{label}: HTTP {response.status_code}: {body}")
 
 
-def get_dataset(client: httpx.Client, token: str) -> dict[str, Any]:
+def get_dataset(client: httpx.Client, token: str | None) -> dict[str, Any]:
     response = client.get(
         f"{SERVER}/api/datasets/:persistentId/",
-        headers=hd_headers(token),
+        headers=hd_headers(token) if token else {"User-Agent": USER_AGENT},
         params={"persistentId": PID},
+        # A maintenance redirect is not dataset metadata. Never forward an
+        # X-Dataverse-key header to the support site.
+        follow_redirects=False,
     )
-    require(response, (200,), "Harvard Dataset lookup")
+    if response.status_code != 200 or "text/html" in response.headers.get("content-type", "").lower():
+        raise StateMachineError(
+            f"Harvard Dataset lookup: HTTP {response.status_code}; live metadata unavailable. "
+            "No release or review outcome inferred. See https://support.dataverse.harvard.edu/status"
+        )
     payload = response.json()
     if payload.get("status") not in (None, "OK"):
         raise StateMachineError(f"Harvard Dataset lookup returned status={payload.get('status')!r}")
@@ -317,9 +324,9 @@ def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def run(output_dir: Path, state_path: Path) -> int:
-    token = os.environ.get("HD_API_TOKEN", "").strip()
-    if not token:
+def run(output_dir: Path, state_path: Path, *, public_only: bool = False) -> int:
+    token = None if public_only else os.environ.get("HD_API_TOKEN", "").strip()
+    if not public_only and not token:
         raise StateMachineError("HD_API_TOKEN is missing")
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -356,6 +363,8 @@ def run(output_dir: Path, state_path: Path) -> int:
         record["archive_file_id"] = archive_file_id
 
         if state == "DRAFT":
+            if public_only:
+                raise StateMachineError("public readback cannot advance a Harvard draft")
             # The authenticated readback proves the registered v1.0 bytes before
             # handing publication control to Harvard staff.
             rb_bytes, rb_sha = verify_archive_bytes(
