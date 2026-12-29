@@ -1,0 +1,66 @@
+/- Apache-2.0. The initial vertex trial satisfies all three quadratic bounds. -/
+import SampleGap
+import SampleProjector
+import SampleMean
+import BadTail
+import WalshChoice
+import SampleLocal
+
+namespace Erdos585.Common
+open Energy Bands Finset SimpleGraph Matrix
+noncomputable section
+variable {V : Type*} [Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [DecidableRel G.Adj] {S X : Finset V}
+  {right : V → Prop} [DecidablePred right] {C D : ℝ}
+
+theorem initial_trial {s n : ℕ} {L : (V → ℝ) → V → ℝ}
+    (hs : ∀ v u, G.Adj v u → (right v ↔ ¬right u))
+    (hd : (2:ℝ)^2000 ≤ D) (hn : D ≤ (2:ℝ)^n)
+    (hdeg : ∀ v, D/3 ≤ (G.degree v:ℝ) ∧ (G.degree v:ℝ) ≤ D)
+    (P : Matrix (Links G right) (Links G right) ℝ)
+    (hfix : ∀ f, P *ᵥ grad (Bands.leftEnd (G:=G) (right:=right)) Bands.rightEnd (L f) = grad (Bands.leftEnd (G:=G) (right:=right)) Bands.rightEnd (L f))
+    (hp : ∀ i, ∑ t, (P i t)^2 ≤ 4/((2:ℝ)^s)^13)
+    (hh : ∀ v, ∑ i, ((P *ᵥ v) i)^2 ≤ v ⬝ᵥ v)
+    (hsize : 8*Fintype.card (Links G right) ≤ 2^(2^(s+4)))
+    (hb : 3*width D n ≤ 2^s)
+    (hc : 8*(↑(2^(s+4):ℕ):ℝ)*spreadCost (width D n) (width D n)
+      (4/((2:ℝ)^s)^13) ≤ allowance (width D n) ^ 2) :
+    ∃ X, Initial G right L D X := by
+  have hD : 0 < D := lt_of_lt_of_le (by positivity) hd
+  have he (i) : 1/3 ≤ (G.degree i:ℝ)/D ∧ (G.degree i:ℝ)/D ≤ 1 :=
+    ⟨(le_div_iff₀ hD).mpr (by linarith only [(hdeg i).1]),(inv_bounds G hd hdeg i).1.2⟩
+  have hpos (v) : 0 < G.degree v := by
+    exact_mod_cast (lt_of_lt_of_le (by positivity : 0 < D/3) (hdeg v).1)
+  obtain ⟨U,hu,hm⟩ := cube_sample hd (fun i => (G.degree i:ℝ)/D) he n hn
+  have hz := zone_bound G hd (fun v => (hdeg v).2) U (bad_tail G hd hdeg U hu hm)
+  obtain ⟨Q,hq,hmat⟩ := array_local G right hs hd hdeg U hu
+  obtain ⟨w,hw⟩ := simultaneous _ hmat hq hp hh hsize hb hc
+  refine ⟨U w,?_⟩
+  intro a
+  let f := L a
+  let v := grad (Bands.leftEnd (G:=G) (right:=right)) Bands.rightEnd f
+  have hv : v ⬝ᵥ v = baseEn G right f := by simp only [v,dotProduct,grad,baseEn,sq]
+  have htest (l : Fin 3) := hw l v (hfix a)
+  have h₀ := htest 0
+  have h₁ := htest 1
+  have h₂ := htest 2
+  have heval (u) (l : Fin 3) : v ⬝ᵥ (sampleArray G right D l (U u) *ᵥ v) =
+      if l=0 then trialEnergy G (invRate G D) (U u) f
+      else if l=1 then zoneMass G (repairZone G D (U u)) f else driftCost G (invRate G D) (U u) f :=
+    sample_eval G right hs hpos D (U u) f l
+  simp only [heval,hv,ite_true,show (1:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 0 by decide,
+    show (2:Fin 3) ≠ 1 by decide,ite_false] at h₀ h₁ h₂
+  obtain ⟨htl,htu⟩ := abs_le.mp (trial_mean G right hs hd hdeg U hu hm f)
+  obtain ⟨hwl,hwu⟩ := abs_le.mp h₀
+  have hnn : 0 ≤ baseEn G right f := sum_nonneg fun _ _ => sq_nonneg _
+  unfold baseEn at hnn hwl hwu h₁ h₂
+  dsimp only [baseEn]
+  refine ⟨?_,?_,?_,?_⟩
+  · linarith only [hnn,htl,hwl]
+  · linarith only [hnn,htu,hwu]
+  · linarith only [(abs_le.mp h₂).2,drift_mean G right hs hd hdeg U hu hm f]
+  · linarith only [(abs_le.mp h₁).2,zone_mean G right hs hd U hz f]
+
+#print axioms initial_trial
+end
+end Erdos585.Common

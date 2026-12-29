@@ -1,0 +1,39 @@
+Erdős 585 | local verification record | 2026-12-29
+Project lead: Hongju Liu (刘烘炬)
+Proof engineering and local testing: OpenAI Codex
+
+Lean 4.37.1, x86_64-unknown-linux-gnu, 6be762c4573d467cf3159beda61a8e74cc269a36
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+All eight dependency checkouts matched the mathlib manifest and had clean working trees.
+Proof tree (Git object): 7b4ca8e7cf9b7bf6c239020f95bb1e7179b3596c
+
+Local rebuild with an initially empty proof output directory passed. Each source was
+compiled in dependency order using lean -DwarningAsError=true -o OUT/M.olean M.lean,
+with only OUT and mathlib's lake env LEAN_PATH on the search path.
+The working project had one additional, unimported file (FastPass), omitted here.
+Audit585 reaches all 565 published Lean modules. Their build products were identical
+byte for byte to the corresponding incremental build products used for replay.
+The 1,040 reports in _proof/checks.txt are the output of the published modules.
+All named targets depend only on propext, Classical.choice and Quot.sound.
+The verifier includes a check of the reconstructed local dependency graph and the log.
+The separate namespace test in Audit585 is part of this local verification.
+No independent third-party review is represented.
+
+Fresh kernel replay of the audited entry and its imports completed without diagnostics.
+Command: leanchecker -v --fresh Audit585
+Local transcript (elapsed times are machine-dependent)
+replaying Audit585 with --fresh
+
+real	7m54.148s
+user	7m42.212s
+sys	0m8.010s
+
+Optional corroboration for the finite expression: python3 crosscheck.py
+n=0  a[n,0..0]=[1]  total=1
+n=1  a[n,0..0]=[1]  total=1
+n=2  a[n,0..1]=[1, 1]  total=2
+n=3  a[n,0..3]=[1, 3, 3, 1]  total=8
+n=4  a[n,0..6]=[1, 6, 15, 20, 15, 6, 1]  total=64
+n=5  a[n,0..10]=[1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 0]  total=1023
+n=6  a[n,0..15]=[1, 15, 105, 455, 1365, 3003, 5005, 6435, 6435, 5005, 2997, 1335, 380, 0, 0, 0]  total=32536
+All layers agree. Every allowed graph passes the four-set inequality.
