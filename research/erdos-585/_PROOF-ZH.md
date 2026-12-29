@@ -13,6 +13,8 @@ $$M(n)=\Theta(n\log\log n).$$
 
 ## 怎样让同一个 U 同时满足两类条件
 
+`SampleAt` 中的 $k$ 用来设定度数 $d=9k$。原论文定理 1.1 中的 $k$ 表示圈的个数，本项目取两个圈。
+
 [Sampled 的定义](_proof/LoomReserve.lean) 先给定图和合格的低频算子 $F$，再选二分方向和非空点集 $U$。选定后，对每个向量以及每个符合 [Leftover](_proof/WireResult.lean) 的后续删点集 $B$ 都必须成立。允许 $U$ 依赖 $F$，禁止它依赖后来选取的 $B$。任意无条件删点不在结论内。
 
 1. **共用一次符号选择。** [PickJoint.lean](_proof/PickJoint.lean) 把作用于两个不同边空间的检验都写成同一布尔立方体上的非负代价。每项平均代价至多 $1/8$，故存在一个符号串使总代价小于 1。两项代价都小于 1，两个检验同时通过。这里不要求两个好事件独立，也不逐个枚举割。
@@ -36,4 +38,6 @@ $$a_m=\sum_{J\subseteq\mathcal B}(-1)^{|J|}\binom{N-u(J)}{m-u(J)},\qquad M(n)=\s
 
 从空的本地证明输出目录，用 Lean 4.37.1 和固定版本的 mathlib 编译。最终依赖闭包含 565 个模块，54,245 行 Lean 源码。[1,040 条公理输出](_proof/checks.txt) 均仅列出 `propext`、`Classical.choice`、`Quot.sound`。[Audit585.lean](_proof/Audit585.lean) 在另一命名空间按 Formal Conjectures 的定义复述题意，直接用本项目的证明项核对。没有在上游仓库进行合并或评审。
 
-数学解答归 Xiaolin Wang、Guangmiao Yu，见[预印本定理 1.1](https://arxiv.org/abs/2612.05410v1) 的两个圈情形。下界沿用 Pyber、Rödl、Szemerédi 的工作，Lean 下界改编自 [Hong Haomiao 的项目](https://github.com/dumbjack/erdos-585-lower-bound-lean)，保留其对 Gemini Neon 的说明。题目定义和五点例子来源于 [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/585.lean)。刘烘炬发起和指导本次形式化工作，OpenAI Codex 编写、调整并测试代码。公开此项材料不代表第三方认可、优先权裁定或奖金确认。
+数学解答归 Xiaolin Wang、Guangmiao Yu，见 [Hexagon 预印本 2612.05410v1](https://hexagonmath.org/2612.05410v1)（2026 年 12 月 21 日）[第 1 页定理 1.1](https://hexagonmath.org/pdf/2612.05410v1) 的两个圈情形。下界沿用 Pyber、Rödl、Szemerédi 的工作，Lean 下界改编自 [Hong Haomiao 的项目](https://github.com/dumbjack/erdos-585-lower-bound-lean)，保留其对 Gemini Neon 的说明。题目定义和五点例子来源于 [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/585.lean)。刘烘炬发起和指导本次形式化工作，OpenAI Codex 编写、调整并测试代码。公开此项材料不代表第三方认可、优先权裁定或奖金确认。
+
+**2026 年 12 月 29 日勘误**　[首次发布的说明](https://github.com/thechurchofagi/trinity-accord/commit/394b2dec55d827b21fb0e7dad69e99910a71ddd7)中，论文标题误链至其他平台。英文说明中的 PDF 链接正确。此次只更正说明，`_proof` 目录中的文件均未改动。

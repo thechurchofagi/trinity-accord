@@ -21,7 +21,7 @@ All names in this table have prefix `Erdos585.`. The theorem statements have no 
 | `upper_sharp` | At least C n log log n edges force the cycles for all sufficiently large n | [Submission](_proof/Submission.lean) |
 | `erdos_585.variants.upper_bound` | The weaker polylogarithmic threshold, with exponent 1 | [Submission](_proof/Submission.lean) |
 | `erdos_585.variants.lower_bound` | Large avoiding graphs | [LowerPRS](_proof/LowerPRS.lean) |
-| `sample_at` | A common sample for all admissible subsequent deletions, for every sufficiently large k | [Solution585](_proof/Solution585.lean), [PickSample](_proof/PickSample.lean) |
+| `sample_at` | A common sample for all admissible subsequent deletions, for every sufficiently large degree parameter k (d = 9k) | [Solution585](_proof/Solution585.lean), [PickSample](_proof/PickSample.lean) |
 
 [Audit585](_proof/Audit585.lean) restates the graph definitions in a separate namespace, `Check585`, and uses the proof terms directly against those statements. The benchmark is [Formal Conjectures, 585.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/585.lean), Git blob `de5b0cbcde9fa7c41d07167f12b80e6fd34d9614`. The answer functions are filled in, annotations are omitted and a stronger forcing test is included. This is a standalone check against the definitions. It does not import or modify the benchmark repository. The five-vertex example appears in Submission.
 
@@ -54,7 +54,9 @@ The local build with pinned dependencies produced 1,040 axiom reports. Every rep
 
 ## Credits and scope
 
-- **Mathematical solution.** Xiaolin Wang and Guangmiao Yu, [A Solution to Erdős’s Problem on Edge-Disjoint Cycles](https://arxiv.org/abs/2612.05410v1), Theorem 1.1 at k = 2, with the Hamiltonicity argument of Theorem 1.2. [PDF mirror](https://hexagonmath.org/pdf/2612.05410v1). Their forcing threshold is one more than the avoiding maximum in the asymptotic range.
+**Citation correction, 29 December 2026.** The [original release](https://github.com/thechurchofagi/trinity-accord/commit/394b2dec55d827b21fb0e7dad69e99910a71ddd7) linked the paper title to the wrong archive. The PDF link was correct. The proof files under `_proof` are unchanged.
+
+- **Mathematical solution.** Xiaolin Wang and Guangmiao Yu, [A Solution to Erdős’s Problem on Edge-Disjoint Cycles](https://hexagonmath.org/2612.05410v1), Hexagon preprint 2612.05410v1 (21 December 2026), Theorem 1.1 at k = 2, with the Hamiltonicity argument of Theorem 1.2. [PDF](https://hexagonmath.org/pdf/2612.05410v1). Their forcing threshold is one more than the avoiding maximum in the asymptotic range.
 - **Lower bound.** L. Pyber, V. Rödl and E. Szemerédi, *Dense graphs without 3-regular subgraphs*, JCTB 63 (1995), 41–54. [LowerPRS](_proof/LowerPRS.lean) adapts Hong Haomiao’s [Lean development](https://github.com/dumbjack/erdos-585-lower-bound-lean), source blob `473b0812d794fb085848f9b1fd31ac1b4247fc0b`, including its credit to Gemini Neon. The source header records modifications.
 - **Formalization project.** Hongju Liu initiated and directed the project, selected proof goals and guided the iterative work on the common sample and the final integration. OpenAI Codex generated and revised proofs and scripts, integrated the components and ran the checks. Prior work is credited above. The graph definitions and five-vertex test are adapted from the Formal Conjectures Authors. The project does not claim authorship of the Wang–Yu mathematical solution or independent external review.
 - **License.** [Apache License 2.0](_proof/LICENSE) for this proof package, retaining the upstream notices. The license does not extend to other materials in the host repository.
