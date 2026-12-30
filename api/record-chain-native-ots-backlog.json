@@ -1,6 +1,6 @@
 {
   "schema": "trinityaccord.native-ots-backlog.v1",
-  "updated_at": "2026-12-29T15:26:21Z",
+  "updated_at": "2026-12-30T14:42:26Z",
   "items": [
     {
       "key": "9500673381367a9c586dcac6cc6994383dca1993e92d9ae11cf9f183c8878b22",
@@ -2465,27 +2465,43 @@
       "last_attempt_at": null,
       "last_error": null,
       "next_action": "upload_native_ots_bundle"
+    },
+    {
+      "key": "b7dec6acdb1305509e702d84199b33a1303e7d60a83acc21723f1dbe0db63b3c",
+      "kind": "native_ots_bundle",
+      "record_index": 261,
+      "archive_status": "pending_upload",
+      "anchored_file_sha256": "13e863ca8e6226ef13b1c787167447a0cbf8a2d0b4414224ec84166f00cba9fb",
+      "ots_status": "verified",
+      "anchor_file": "record-chain/ots/native-anchors/native-record-261-R-000000261-fbf1a9449add5024-13e863ca8e6226ef.anchor.json",
+      "bundle_file": "record-chain/ots/native-arweave-bundles/native-record-261-R-000000261-fbf1a9449add5024-13e863ca8e6226ef.anchor.verified.arweave-bundle.json",
+      "bundle_sha256": "6e1f0e1076a56b096df6e87fe1ebcd5ce48bbc123f44e40428db4ebe9d3d3a7d",
+      "tx_id": null,
+      "retry_count": 0,
+      "last_attempt_at": null,
+      "last_error": null,
+      "next_action": "upload_native_ots_bundle"
     }
   ],
   "summary": {
     "waiting_for_upgrade_count": 0,
     "upgrade_due_count": 0,
     "upgrade_failed_count": 0,
-    "pending_upload_count": 154,
+    "pending_upload_count": 155,
     "failed_upload_count": 0,
     "readback_failed_count": 0,
     "waiting_for_key_count": 0,
     "archived_count": 0,
-    "open_item_count": 154,
+    "open_item_count": 155,
     "first_open_record_index": 107,
     "backlog_current": false,
     "scan_scope": "all_native_anchors",
-    "native_anchor_count": 228,
+    "native_anchor_count": 229,
     "native_anchor_pending_count": 0,
     "native_anchor_upgraded_count": 108,
-    "native_anchor_verified_count": 120,
-    "native_anchor_upgraded_or_verified_count": 228,
-    "upgrade_completed_prefix_record_index": 260,
+    "native_anchor_verified_count": 121,
+    "native_anchor_upgraded_or_verified_count": 229,
+    "upgrade_completed_prefix_record_index": 261,
     "arweave_archive_completed_prefix_record_index": 106
   },
   "boundary": {
